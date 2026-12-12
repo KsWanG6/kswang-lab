@@ -1,0 +1,356 @@
+/**
+ * Scroll-driven scenes for the home page, modelled on apple.com product pages:
+ *  1. HeroZoom      – headline, then a framed image expands to full bleed as you scroll
+ *  2. ScrubStatement – a statement whose words light up one by one with scroll
+ *  3. ThemeChapters – a pinned stage that cross-fades between the three research themes
+ *  4. StatsRow      – counted-up publication numbers
+ * With reduced motion every scene collapses to plain static content.
+ */
+import React, { useEffect, useRef } from 'react'
+import {
+  motion,
+  MotionValue,
+  transform,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react'
+import { useLang } from '../../lib/i18n'
+import { CountUp, EASE, Reveal } from '../motion/primitives'
+
+
+/**
+ * Scroll-linked value computed in JS. A plain `useTransform(p, [a, b], [x, y])` can be handed to the
+ * browser's native scroll timeline, which drifted out of sync with the other values on this page;
+ * the function form always runs on the main thread, so every value reads the same progress.
+ */
+function useMap<T extends number | string>(p: MotionValue<number>, input: number[], output: T[]) {
+  return useTransform(p, (v) => transform(v, input, output as never) as T)
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Hero zoom                                                        */
+/* ------------------------------------------------------------------ */
+
+interface HeroZoomProps {
+  image: string
+  onNavigate?: (section: string) => void
+}
+
+export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
+  const reduce = useReducedMotion()
+  const { t } = useLang()
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+
+  const titleOpacity = useMap(p, [0, 0.3], [1, 0])
+  const titleY = useMap(p, [0, 0.3], [0, -70])
+  const clip = useMap(p, [0, 0.72],
+    ['inset(54% 10% 6% 10% round 38px)', 'inset(0% 0% 0% 0% round 0px)'],
+  )
+  const imgScale = useMap(p, [0, 0.72], [1.18, 1])
+  const capOpacity = useMap(p, [0.5, 0.75], [0, 1])
+  const capY = useMap(p, [0.5, 0.75], [30, 0])
+
+  const heading = (
+    <>
+      <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-ios-label" style={{ lineHeight: 1.02 }}>
+        KSWang Lab
+      </h1>
+      <p className="mt-5 mx-auto max-w-2xl text-xl md:text-2xl text-ios-label2" style={{ lineHeight: 1.3 }}>
+        {t({
+          zh: '以光電感測（SERS）、奈米技術與高分子–生醫界面，偵測生物分子與環境汙染物。',
+          en: 'Opto-electric sensing (SERS), nanotechnology and polymer-bio interfaces for detecting biomolecules and pollutants.',
+        })}
+      </p>
+      <div className="mt-6 flex items-center justify-center gap-6 text-[19px] text-ios-blue">
+        <button type="button" onClick={() => onNavigate?.('join:undergrad')} className="hover:underline">
+          {t({ zh: '加入實驗室', en: 'Join the lab' })} &rsaquo;
+        </button>
+        <button type="button" onClick={() => onNavigate?.('industry')} className="hover:underline">
+          {t({ zh: '產學合作', en: 'Collaborate' })} &rsaquo;
+        </button>
+      </div>
+    </>
+  )
+
+  if (reduce) {
+    return (
+      <section className="container mx-auto px-4 pt-32 pb-10 text-center">
+        {heading}
+        <img src={image} alt="" className="mt-10 h-80 w-full rounded-card object-cover" />
+      </section>
+    )
+  }
+
+  return (
+    <section ref={ref} className="relative h-[260vh]">
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <motion.div
+          className="absolute inset-x-0 top-0 z-10 px-4 pt-32 text-center"
+          style={{ opacity: titleOpacity, y: titleY, willChange: 'transform, opacity' }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.05 }}
+          >
+            {heading}
+          </motion.div>
+        </motion.div>
+
+        <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
+          <motion.img
+            src={image}
+            alt=""
+            {...{ fetchpriority: 'high' }}
+            className="h-full w-full object-cover"
+            style={{ scale: imgScale, willChange: 'transform' }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <motion.div
+            className="absolute inset-x-0 bottom-[12%] px-6 text-center text-white"
+            style={{ opacity: capOpacity, y: capY, willChange: 'transform, opacity' }}
+          >
+            <p className="text-4xl md:text-6xl font-semibold tracking-tight">
+              {t({ zh: '看見肉眼看不見的分子。', en: 'Detect what is too small to see.' })}
+            </p>
+            <p className="mt-3 text-lg md:text-xl text-white/80">
+              {t({ zh: 'SERS · 電化學感測 · 奈米材料', en: 'SERS · Electrochemical sensing · Nanomaterials' })}
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Word-by-word statement                                           */
+/* ------------------------------------------------------------------ */
+
+const Word: React.FC<{ word: string; p: MotionValue<number>; start: number; end: number; spaced?: boolean }> = ({
+  word,
+  p,
+  start,
+  end,
+  spaced = true,
+}) => {
+  const opacity = useMap(p, [start, end], [0.18, 1])
+  return (
+    <motion.span style={{ opacity }} className="inline-block">
+      {word}
+      {spaced ? '\u00a0' : null}
+    </motion.span>
+  )
+}
+
+export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  // Spaced languages scrub word by word; Chinese scrubs character by character
+  const spaced = text.includes(' ')
+  const words = spaced ? text.split(' ') : Array.from(text)
+
+  if (reduce) {
+    return (
+      <section className="container mx-auto max-w-5xl px-6 py-24">
+        <p className="text-4xl md:text-6xl font-semibold tracking-tight text-ios-label">{text}</p>
+      </section>
+    )
+  }
+
+  return (
+    <section ref={ref} className="relative h-[230vh]">
+      <div className="sticky top-0 flex h-screen items-center">
+        <p
+          className="container mx-auto max-w-5xl px-6 text-4xl md:text-6xl font-semibold tracking-tight text-ios-label"
+          style={{ lineHeight: 1.12 }}
+        >
+          {words.map((w, i) => (
+            <Word
+              key={`${w}-${i}`}
+              word={w}
+              spaced={spaced}
+              p={p}
+              start={0.1 + (i / words.length) * 0.6}
+              end={0.1 + ((i + 1) / words.length) * 0.6}
+            />
+          ))}
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Pinned theme chapters                                            */
+/* ------------------------------------------------------------------ */
+
+export interface Chapter {
+  kicker: string
+  title: string
+  description: string
+  image: string
+  section?: string
+}
+
+const ChapterView: React.FC<{
+  chapter: Chapter
+  index: number
+  count: number
+  p: MotionValue<number>
+  onNavigate?: (section: string) => void
+}> = ({ chapter, index, count, p, onNavigate }) => {
+  const { t } = useLang()
+  const exploreLabel = t({ zh: '看研究內容', en: 'Explore the research' })
+  const seg = 1 / count
+  const s = index * seg
+  const e = s + seg
+  const first = index === 0
+  const last = index === count - 1
+  // Scroll-linked inputs must stay inside [0, 1] and increase, so the first and last chapters
+  // simply omit their fade-in / fade-out points.
+  const input = [
+    ...(first ? [0] : [s - 0.04, s + 0.04]),
+    ...(last ? [1] : [e - 0.06, e + 0.02]),
+  ]
+  const opacity = useMap(p, input, [
+    ...(first ? [1] : [0, 1]),
+    ...(last ? [1] : [1, 0]),
+  ])
+  const y = useMap(p, input, [
+    ...(first ? [0] : [60, 0]),
+    ...(last ? [0] : [0, -60]),
+  ])
+  const imgScale = useMap(p, [s, e], [0.92, 1.04])
+  const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'))
+  // Fully faded chapters are taken out of painting entirely, so only the visible one costs anything
+  const visibility = useTransform(opacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
+
+  return (
+    <motion.div
+      className="absolute inset-0 flex items-center"
+      style={{ opacity, y, pointerEvents, visibility, willChange: 'transform, opacity' }}
+    >
+      <div className="container mx-auto grid max-w-6xl items-center gap-8 px-6 md:grid-cols-2 md:gap-14">
+        <div className="order-2 md:order-1">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">{chapter.kicker}</p>
+          <h2 className="mt-3 text-4xl md:text-6xl font-bold tracking-tight text-ios-label" style={{ lineHeight: 1.05 }}>
+            {chapter.title}
+          </h2>
+          <p className="mt-5 text-lg md:text-xl text-ios-label2" style={{ lineHeight: 1.4 }}>
+            {chapter.description}
+          </p>
+          <button
+            type="button"
+            onClick={() => chapter.section && onNavigate?.(chapter.section)}
+            className="mt-6 text-[19px] text-ios-blue hover:underline"
+          >
+            {exploreLabel} &rsaquo;
+          </button>
+        </div>
+        <div className="order-1 overflow-hidden rounded-card md:order-2">
+          <motion.img
+            src={chapter.image}
+            alt={chapter.title}
+            className="h-56 w-full object-cover md:h-[26rem]"
+            style={{ scale: imgScale, willChange: 'transform' }}
+          />
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (section: string) => void }> = ({
+  chapters,
+  onNavigate,
+}) => {
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+
+  // Decode chapter images ahead of time so they don't pop in on first reveal
+  useEffect(() => {
+    chapters.forEach((c) => {
+      const img = new Image()
+      img.src = c.image
+      img.decode?.().catch(() => {})
+    })
+  }, [chapters])
+
+  if (reduce) {
+    return (
+      <section className="container mx-auto max-w-6xl space-y-16 px-6 py-16">
+        {chapters.map((c) => (
+          <div key={c.title} className="grid items-center gap-8 md:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">{c.kicker}</p>
+              <h2 className="mt-3 text-4xl font-bold text-ios-label">{c.title}</h2>
+              <p className="mt-4 text-lg text-ios-label2">{c.description}</p>
+            </div>
+            <img src={c.image} alt={c.title} className="h-64 w-full rounded-card object-cover" />
+          </div>
+        ))}
+      </section>
+    )
+  }
+
+  return (
+    <section ref={ref} className="relative" style={{ height: `${chapters.length * 110 + 40}vh` }}>
+      <div className="sticky top-0 h-screen overflow-hidden">
+        {chapters.map((c, i) => (
+          <ChapterView key={c.title} chapter={c} index={i} count={chapters.length} p={p} onNavigate={onNavigate} />
+        ))}
+        <div className="absolute inset-x-0 bottom-8 flex justify-center gap-2" aria-hidden="true">
+          {chapters.map((c, i) => (
+            <Dot key={c.title} index={i} count={chapters.length} p={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const Dot: React.FC<{ index: number; count: number; p: MotionValue<number> }> = ({ index, count, p }) => {
+  const s = index / count
+  const e = (index + 1) / count
+  const first = index === 0
+  const last = index === count - 1
+  const input = [
+    ...(first ? [0] : [s - 0.02, s + 0.03]),
+    ...(last ? [1] : [e - 0.03, e + 0.02]),
+  ]
+  // scaleX instead of width: width changes force a page layout on every scroll frame
+  const sx = useMap(p, input, [...(first ? [1] : [0.29, 1]), ...(last ? [1] : [1, 0.29])])
+  const o = useMap(p, input, [...(first ? [1] : [0.25, 1]), ...(last ? [1] : [1, 0.25])])
+  return <motion.span className="h-2 w-7 rounded-full bg-ios-label" style={{ scaleX: sx, opacity: o }} />
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Stats                                                            */
+/* ------------------------------------------------------------------ */
+
+export const StatsRow: React.FC = () => {
+  const { t } = useLang()
+  return (
+  <section className="container mx-auto max-w-5xl px-6 py-24">
+    <div className="grid gap-10 text-center md:grid-cols-3">
+      {[
+        [42, t({ zh: 'SCI 期刊論文（2014–2026）', en: 'SCI journal papers, 2014–2026' })],
+        [15, 'h-index'],
+        [5, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
+      ].map(([n, label], i) => (
+        <Reveal key={String(label)} delay={i * 0.12}>
+          <p className="text-7xl md:text-8xl font-bold tracking-tight text-ios-label tabular-nums">
+            <CountUp to={Number(n)} />
+          </p>
+          <p className="mt-2 text-lg text-ios-label2">{label}</p>
+        </Reveal>
+      ))}
+    </div>
+  </section>
+  )
+}

@@ -1,0 +1,103 @@
+/*
+ * iOS & iPadOS 27 design tokens, taken from the "iOS 27 Design System" artifact
+ * (project/tokens/ios.css + fig-tokens.css). Values not present in the excerpts we read
+ * (labels, separators, grouped background) use Apple's standard light-mode system values.
+ * SF Pro is not bundled (web licence); the stack falls back to the platform system font.
+ */
+:root {
+  --font-sans: "SF Pro", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang TC",
+    "Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --accents-blue: rgb(0, 136, 255);
+  --accents-green: rgb(52, 199, 89);
+  --accents-orange: rgb(255, 141, 40);
+  --accents-pink: rgb(255, 45, 85);
+  --accents-purple: rgb(203, 48, 224);
+  --accents-indigo: rgb(97, 85, 245);
+  --accents-red: rgb(255, 56, 60);
+  --accents-teal: rgb(0, 195, 208);
+
+  --labels-primary: #000;
+  --labels-secondary: rgba(60, 60, 67, 0.6);
+  --labels-tertiary: rgba(60, 60, 67, 0.3);
+  --fills-tertiary: rgba(118, 118, 128, 0.12);
+  --fills-quaternary: rgba(116, 116, 128, 0.08);
+  --separators-non-opaque: rgba(60, 60, 67, 0.29);
+  --backgrounds-grouped-primary: rgb(242, 242, 247);
+  --backgrounds-primary: rgb(255, 255, 255);
+  --backgrounds-card: rgb(255, 255, 255);
+
+  --glass-fill: rgba(255, 255, 255, 0.62);
+  --glass-stroke: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  --r-sheet: 38px;
+  --r-card: 26px;
+  --r-button-lg: 12px;
+  --margin: 16px;
+  --ease-ios: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* Dark mode: switched by .dark on <html>. Glass values come from the design system's .dark block;
+   accents use Apple's dark-appearance variants (blue is 0,145,255 in the design system README). */
+.dark {
+  color-scheme: dark;
+  --accents-blue: rgb(0, 145, 255);
+  --accents-green: rgb(48, 209, 88);
+  --accents-orange: rgb(255, 159, 10);
+  --accents-pink: rgb(255, 55, 95);
+  --accents-purple: rgb(218, 143, 255);
+  --accents-indigo: rgb(94, 92, 230);
+  --accents-red: rgb(255, 69, 58);
+  --accents-teal: rgb(64, 200, 224);
+  --labels-primary: #fff;
+  --labels-secondary: rgba(235, 235, 245, 0.6);
+  --labels-tertiary: rgba(235, 235, 245, 0.3);
+  --fills-tertiary: rgba(118, 118, 128, 0.24);
+  --fills-quaternary: rgba(116, 116, 128, 0.18);
+  --separators-non-opaque: rgba(84, 84, 88, 0.6);
+  --backgrounds-grouped-primary: rgb(0, 0, 0);
+  --backgrounds-primary: rgb(0, 0, 0);
+  --backgrounds-card: rgb(28, 28, 30);
+  --glass-fill: rgba(60, 60, 64, 0.55);
+  --glass-stroke: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+html { font-size: 17px; }
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  color: var(--labels-primary);
+  background: var(--backgrounds-grouped-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Type scale */
+.t-large-title { font: 700 34px/41px var(--font-sans); letter-spacing: 0.4px; }
+.t-title-1 { font: 600 28px/34px var(--font-sans); letter-spacing: 0.38px; }
+.t-title-2 { font: 600 22px/28px var(--font-sans); letter-spacing: -0.26px; }
+.t-headline { font: 600 17px/22px var(--font-sans); letter-spacing: -0.43px; }
+.t-subheadline { font: 400 15px/20px var(--font-sans); letter-spacing: -0.24px; }
+.t-footnote { font: 400 13px/18px var(--font-sans); letter-spacing: -0.08px; }
+
+/* Liquid Glass: translucent fill, 20px blur + saturate, hairline stroke, soft shadow */
+.glass {
+  background: var(--glass-fill);
+  border: 0.5px solid var(--glass-stroke);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+
+/* Hairline separators */
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 0.5px;
+  border-color: var(--separators-non-opaque);
+}
+
+/* Press state: dim to ~70% */
+a:active, button:active { opacity: 0.7; }
+button, a { transition-timing-function: var(--ease-ios); }
