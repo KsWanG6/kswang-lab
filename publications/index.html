@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Template: scripts/build.mjs fills in each page's title, description and share tags -->
+    <title>發表 Publications · KSWang Lab</title>
+    <meta name="description" content="42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。 42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role." />
+    <link rel="canonical" href="https://kswang6.github.io/kswang-lab/publications/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://kswang6.github.io/kswang-lab/publications/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://kswang6.github.io/kswang-lab/publications/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://kswang6.github.io/kswang-lab/publications/" />
+    <link rel="icon" href="/kswang-lab/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KSWang Lab" />
+    <meta property="og:title" content="發表 Publications · KSWang Lab" />
+    <meta property="og:description" content="42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。 42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role." />
+    <meta property="og:url" content="https://kswang6.github.io/kswang-lab/publications/" />
+    <meta property="og:image" content="https://kswang6.github.io/kswang-lab/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KSWang Lab — SERS and electrochemical sensing, nanomaterials and polymer interfaces" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="發表 Publications · KSWang Lab" />
+    <meta name="twitter:description" content="42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。 42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role." />
+    <meta name="twitter:image" content="https://kswang6.github.io/kswang-lab/og-image.png" />
+    <link href="/kswang-lab/main.css" rel="stylesheet">
+    <script>
+      // Apply the saved or system theme before first paint to avoid a light flash
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <script>
+    // Live reload for the local dev server only (not on the published site)
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      new EventSource('/esbuild').addEventListener('change', () =>
+        location.reload()
+      )
+  </script>
+  <body>
+    <div id="app"></div>
+    <noscript><h1>發表 Publications · KSWang Lab</h1><p>42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。</p><p>42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role.</p></noscript>
+    <script src="/kswang-lab/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Template: scripts/build.mjs fills in each page's title, description and share tags -->
+    <title>KSWang Lab · SERS 光電感測、奈米材料與高分子界面</title>
+    <meta name="description" content="明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。 Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials." />
+    <link rel="canonical" href="https://kswang6.github.io/kswang-lab/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://kswang6.github.io/kswang-lab/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://kswang6.github.io/kswang-lab/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://kswang6.github.io/kswang-lab/" />
+    <link rel="icon" href="/kswang-lab/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KSWang Lab" />
+    <meta property="og:title" content="KSWang Lab · SERS 光電感測、奈米材料與高分子界面" />
+    <meta property="og:description" content="明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。 Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials." />
+    <meta property="og:url" content="https://kswang6.github.io/kswang-lab/" />
+    <meta property="og:image" content="https://kswang6.github.io/kswang-lab/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KSWang Lab — SERS and electrochemical sensing, nanomaterials and polymer interfaces" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KSWang Lab · SERS 光電感測、奈米材料與高分子界面" />
+    <meta name="twitter:description" content="明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。 Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials." />
+    <meta name="twitter:image" content="https://kswang6.github.io/kswang-lab/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kuan-Syun Wang","alternateName":"王冠勛","jobTitle":"Adjunct Assistant Professor","url":"https://kswang6.github.io/kswang-lab","image":"https://kswang6.github.io/kswang-lab/og-image.png","email":"mailto:kuansyunwang@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Ming Chi University of Technology","alternateName":"明志科技大學","department":{"@type":"Organization","name":"Department of Materials Engineering"}},"knowsAbout":["Surface-enhanced Raman scattering (SERS)","Electrochemical sensing","Molecularly imprinted polymers","MXene","Covalent organic frameworks","Solid-state lithium batteries","Nanomaterials"],"sameAs":["https://scholar.google.com.tw/citations?user=h_dKk_8AAAAJ"]}</script>
+    <link href="/kswang-lab/main.css" rel="stylesheet">
+    <script>
+      // Apply the saved or system theme before first paint to avoid a light flash
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <script>
+    // Live reload for the local dev server only (not on the published site)
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      new EventSource('/esbuild').addEventListener('change', () =>
+        location.reload()
+      )
+  </script>
+  <body>
+    <div id="app"></div>
+    <noscript><h1>KSWang Lab · SERS 光電感測、奈米材料與高分子界面</h1><p>明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。</p><p>Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials.</p></noscript>
+    <script src="/kswang-lab/main.js"></script>
+  </body>
+</html>
