@@ -1,8 +1,8 @@
 /**
  * JoinSection
  * Recruiting page for prospective students, with two tracks:
- * - undergrad: 大學部專題生  (#/join/undergrad)
- * - graduate: 碩士 / 博士班研究生  (#/join/graduate)
+ * - undergrad: 大學部專題生  (/join/undergrad)
+ * - graduate: 碩士 / 博士班研究生  (/join/graduate)
  * Order follows the applicant's path: status → open topics → first weeks → FAQ → apply.
  * Everything that changes per term lives in data/recruitment.ts. All text is bilingual.
  */

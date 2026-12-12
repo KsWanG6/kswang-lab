@@ -9,6 +9,7 @@ import { Reveal } from '../motion/primitives'
 import ChemText from '../typography/ChemText'
 import { Lang, pick, useLang } from '../../lib/i18n'
 import { NEWS_CATEGORIES, NewsCategory, NewsItem, labNews, newsMeta } from '../../data/news'
+import { to } from '../../lib/sections'
 
 const cat = (id: NewsCategory) => NEWS_CATEGORIES.find((c) => c.id === id)!
 
@@ -26,11 +27,11 @@ const NewsLinks: React.FC<{ links?: NewsItem['links'] }> = ({ links }) => {
   return links && links.length ? (
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
       {links.map((l) => {
-        const internal = l.href.startsWith('#/')
+        const internal = l.href.startsWith('/')
         return (
           <a
             key={l.href}
-            href={l.href}
+            href={internal ? to(l.href) : l.href}
             {...(internal ? {} : { target: '_blank', rel: 'noreferrer' })}
             className="inline-flex items-center gap-1 text-sm font-semibold text-ios-blue hover:opacity-70"
           >

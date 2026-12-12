@@ -20,6 +20,7 @@ import {
   industryPatents,
   industryStatus,
 } from '../../data/industry'
+import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Email                                                               */
@@ -194,7 +195,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
           </div>
           <h4 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h4>
           {tc.thrust ? (
-            <a href="#/research" className="mt-1 text-xs text-ios-blue hover:opacity-70">
+            <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t({ zh: '未來研究', en: 'Future research · ' })}
               {t(tc.thrust)} ›
             </a>

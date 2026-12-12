@@ -8,7 +8,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../hooks/use-theme'
-import { sectionPath } from '../lib/sections'
+import { sectionPath, to } from '../lib/sections'
 import { useLang } from '../lib/i18n'
 
 /**
@@ -174,7 +174,7 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${sectionPath(item.id)}`}
+                href={to(sectionPath(item.id))}
                 ref={(el) => {
                   itemRefs.current[item.id] = el
                 }}

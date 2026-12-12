@@ -1,6 +1,21 @@
 /**
- * URL map for the site's sections (hash routing: #/research, #/join/graduate, ...).
+ * URL map for the site's sections: real paths such as /research and /join/graduate.
+ *
+ * BASE is the folder the site is published under ('/kswang-lab' on GitHub Pages, '' for the
+ * local dev server). It is set in scripts/build.mjs; with a custom domain it becomes ''.
  */
+declare const __SITE_BASE__: string
+
+export const BASE: string = typeof __SITE_BASE__ === 'string' ? __SITE_BASE__ : ''
+
+/**
+ * Page paths end in '/' (/research/), matching how GitHub Pages serves each page's folder,
+ * so a shared or reloaded link never goes through a redirect.
+ */
+export const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`)
+
+/** Full link for an in-site path: to('/research') → '/kswang-lab/research/' */
+export const to = (path: string) => BASE + withSlash(path)
 
 /** Sections reachable by URL, with the browser-tab title each one gets */
 export const SECTION_TITLES: Record<string, { zh: string; en: string }> = {
@@ -18,6 +33,6 @@ export const SECTION_TITLES: Record<string, { zh: string; en: string }> = {
 export function sectionPath(target: string): string {
   const [section, sub] = target.split(':')
   if (!section || section === 'home' || !(section in SECTION_TITLES)) return '/'
-  if (section === 'join') return `/join/${sub === 'graduate' ? 'graduate' : 'undergrad'}`
-  return `/${section}`
+  if (section === 'join') return `/join/${sub === 'graduate' ? 'graduate' : 'undergrad'}/`
+  return `/${section}/`
 }

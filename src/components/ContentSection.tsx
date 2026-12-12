@@ -17,6 +17,7 @@ import { areas, thrusts } from '../data/research'
 import { patents, conferencePapers, honors, otherJournalPapers, Achievement } from '../data/achievements'
 import { LAB_EMAIL } from './audience/shared'
 import { T, useLang } from '../lib/i18n'
+import { to } from '../lib/sections'
 
 
 /** Simple titled list used for patents, conference papers and honors */
@@ -337,7 +338,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                       en: 'If you are interested in SERS and electrochemical sensing, molecularly imprinted polymers, MXene / COF materials, solid-state batteries, or related fields, email Dr. Wang with your CV and research interests. The Join Us page has details for undergraduate and graduate students.',
                     })}
                   </p>
-                  <a href="#/join/undergrad" className="mt-3 inline-block text-sm font-semibold text-ios-blue hover:opacity-70">
+                  <a href={to('/join/undergrad')} className="mt-3 inline-block text-sm font-semibold text-ios-blue hover:opacity-70">
                     {t({ zh: '前往「加入我們」', en: 'Go to Join Us' })} ›
                   </a>
                 </Reveal>

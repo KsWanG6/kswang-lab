@@ -38,7 +38,7 @@ export interface NewsItem {
   category: NewsCategory
   title: T
   description?: T
-  /** Internal links start with '#/' (e.g. '#/research'); others open in a new tab */
+  /** Internal links start with '/' (e.g. '/research'); others open in a new tab */
   links?: { label: T; href: string }[]
   /** Pinned items are shown first, above the timeline */
   pinned?: boolean
@@ -53,8 +53,8 @@ export const labNews: NewsItem[] = [
     description:
       { zh: '本期開放題目延伸自三個未來研究主軸：無氫氟酸 MXene、分子印跡尿毒素感測、COF 光電化學晶片與 COF 固態電解質。歡迎來信洽詢。', en: 'This term’s open topics come from the three future research thrusts: HF-free MXene, molecularly imprinted uremic-toxin sensing, COF photoelectrochemical chips and COF solid electrolytes. Inquiries welcome.' },
     links: [
-      { label: { zh: '大學部專題', en: 'Undergraduate projects' }, href: '#/join/undergrad' },
-      { label: { zh: '碩士／博士班', en: 'Master’s / PhD' }, href: '#/join/graduate' },
+      { label: { zh: '大學部專題', en: 'Undergraduate projects' }, href: '/join/undergrad' },
+      { label: { zh: '碩士／博士班', en: 'Master’s / PhD' }, href: '/join/graduate' },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const labNews: NewsItem[] = [
     title: { zh: '新研究方向：分子辨識電化學界面材料', en: 'New research direction: molecular-recognition electrochemical interface materials' },
     description:
       { zh: '實驗室未來將整合分子印跡聚合物（MIP）、MXene 與共價有機框架（COF），分三階段發展 MXene@MIP 尿毒素感測、COF-MIP 腫瘤標誌物光電化學晶片，以及 COF 基固態鋰電池電解質。', en: 'The lab will combine molecularly imprinted polymers (MIP), MXene and covalent organic frameworks (COF) in three stages: MXene@MIP uremic-toxin sensing, COF-MIP photoelectrochemical chips for tumor markers, and COF solid electrolytes for lithium batteries.' },
-    links: [{ label: { zh: '研究方向', en: 'Research directions' }, href: '#/research' }],
+    links: [{ label: { zh: '研究方向', en: 'Research directions' }, href: '/research' }],
   },
   {
     date: '2026',
@@ -71,7 +71,7 @@ export const labNews: NewsItem[] = [
     title: { zh: '兩項中華民國發明專利獲證', en: 'Two Taiwan invention patents granted' },
     description:
       { zh: 'TW I939135（具有機金屬框架之雙功能電化學與 SERS 感測元件）與 TW I939032（表面增強拉曼散射檢測基板、其製備方法及應用）。', en: 'TW I939135 (dual-function electrochemical and SERS sensing device with MOFs) and TW I939032 (SERS detection substrate, its preparation and applications).' },
-    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '#/industry' }],
+    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '/industry' }],
   },
   {
     date: '2026',
@@ -79,13 +79,13 @@ export const labNews: NewsItem[] = [
     title: { zh: '四篇論文刊登於 Spectrochimica Acta Part A 與 Surface and Coatings Technology', en: 'Four papers in Spectrochimica Acta Part A and Surface and Coatings Technology' },
     description:
       { zh: '包含陽極氧化鋁複製之聚醯胺奈米柱陣列尿毒素檢測、AuNPs@GO 紙基層析–SERS 平台、大氣電漿增強 Au@MoS₂ SERS，以及 VRFB 電極電漿改質。', en: 'Including AAO-replicated polyamide nanorod arrays for uremic toxins, an AuNPs@GO paper chromatography–SERS platform, atmospheric-plasma-enhanced Au@MoS₂ SERS, and plasma-modified VRFB electrodes.' },
-    links: [{ label: { zh: '發表列表', en: 'Publications' }, href: '#/publications' }],
+    links: [{ label: { zh: '發表列表', en: 'Publications' }, href: '/publications' }],
   },
   {
     date: '2025',
     category: 'people',
     title: { zh: '王冠勛博士兼任明志科技大學材料工程系助理教授', en: 'Dr. Kuan-Syun Wang appointed Adjunct Assistant Professor, Dept. Materials Engineering, MCUT' },
-    links: [{ label: { zh: '人員', en: 'People' }, href: '#/people' }],
+    links: [{ label: { zh: '人員', en: 'People' }, href: '/people' }],
   },
   {
     date: '2025',
@@ -99,7 +99,7 @@ export const labNews: NewsItem[] = [
     category: 'patent',
     title: { zh: '中華民國發明專利 TW I890484 獲證', en: 'Taiwan invention patent TW I890484 granted' },
     description: { zh: '全釩氧化還原液流電池。', en: 'All-vanadium redox flow battery.' },
-    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '#/industry' }],
+    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '/industry' }],
   },
   {
     date: '2024',
@@ -126,7 +126,7 @@ export const labNews: NewsItem[] = [
     category: 'patent',
     title: { zh: '中華民國發明專利 TW I840219 獲證', en: 'Taiwan invention patent TW I840219 granted' },
     description: { zh: '用於表面增強拉曼光譜與電化學測試的可撓性感測元件及其製作方法。', en: 'Flexible sensing device for SERS and electrochemical testing, and its fabrication.' },
-    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '#/industry' }],
+    links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '/industry' }],
   },
   {
     date: '2023',

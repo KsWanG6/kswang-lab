@@ -1,0 +1,129 @@
+/**
+ * Search and share information for each page: the title and description that Google, LINE,
+ * Facebook and LinkedIn show. Edit the text here; scripts/build.mjs writes it into each page.
+ */
+
+export const SITE = {
+  /** Published address. With a custom domain: origin 'https://your-domain', base '' */
+  origin: 'https://kswang6.github.io',
+  base: '/kswang-lab',
+  /** Share preview image (1200 × 630), made by scripts/gen_og_image.py */
+  image: {
+    file: 'og-image.png',
+    width: 1200,
+    height: 630,
+    alt: 'KSWang Lab — SERS and electrochemical sensing, nanomaterials and polymer interfaces',
+  },
+  /** Structured data on the home page, so search engines know who the lab is */
+  structuredData: (url) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Kuan-Syun Wang',
+    alternateName: '王冠勛',
+    jobTitle: 'Adjunct Assistant Professor',
+    url,
+    image: `${url}/og-image.png`,
+    email: 'mailto:kuansyunwang@gmail.com',
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Ming Chi University of Technology',
+      alternateName: '明志科技大學',
+      department: { '@type': 'Organization', name: 'Department of Materials Engineering' },
+    },
+    knowsAbout: [
+      'Surface-enhanced Raman scattering (SERS)',
+      'Electrochemical sensing',
+      'Molecularly imprinted polymers',
+      'MXene',
+      'Covalent organic frameworks',
+      'Solid-state lithium batteries',
+      'Nanomaterials',
+    ],
+    sameAs: ['https://scholar.google.com.tw/citations?user=h_dKk_8AAAAJ'],
+  }),
+}
+
+/** Every page of the site. The first entry is the home page. */
+export const PAGES = [
+  {
+    path: '/',
+    priority: '1.0',
+    title: 'KSWang Lab · SERS 光電感測、奈米材料與高分子界面',
+    description: {
+      zh: '明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。',
+      en: 'Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials.',
+    },
+  },
+  {
+    path: '/research',
+    priority: '0.9',
+    title: '研究 Research · KSWang Lab',
+    description: {
+      zh: '三個未來研究主軸（MXene@MIP 感測、COF-MIP 光電化學晶片、COF 固態電解質）與五個研究領域。',
+      en: 'Three future research thrusts (MXene@MIP sensing, COF-MIP photoelectrochemical chips, COF solid electrolytes) and five research areas.',
+    },
+  },
+  {
+    path: '/people',
+    priority: '0.8',
+    title: '成員 People · KSWang Lab',
+    description: {
+      zh: '主持人王冠勛博士的學經歷、研究興趣與獲獎，以及實驗室成員與招募職缺。',
+      en: 'Dr. Kuan-Syun Wang’s education, research interests and honors, plus lab members and open positions.',
+    },
+  },
+  {
+    path: '/publications',
+    priority: '0.8',
+    title: '發表 Publications · KSWang Lab',
+    description: {
+      zh: '42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。',
+      en: '42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role.',
+    },
+  },
+  {
+    path: '/join/undergrad',
+    priority: '0.9',
+    title: '大學部專題生招募 Undergraduate Projects · KSWang Lab',
+    description: {
+      zh: '大學部專題生招募：開放題目、前四週安排、常見問題與信件範本。',
+      en: 'Undergraduate research projects: open topics, your first four weeks, FAQ and an email template.',
+    },
+  },
+  {
+    path: '/join/graduate',
+    priority: '0.9',
+    title: '碩博士班招募 Master’s & PhD · KSWang Lab',
+    description: {
+      zh: '碩士／博士班研究生招募：申請兩步驟、開放題目、入門安排與常見問題。',
+      en: 'Master’s and PhD positions: how to apply, open topics, your first weeks and FAQ.',
+    },
+  },
+  {
+    path: '/industry',
+    priority: '0.8',
+    title: '產學合作 Industry Collaboration · KSWang Lab',
+    description: {
+      zh: '產學合作：SERS／電化學快篩晶片、檢測基板、功能性塗層與儲能材料，均有論文或專利支持。',
+      en: 'Industry collaboration: SERS/electrochemical test chips, sensing substrates, functional coatings and energy materials, backed by papers and patents.',
+    },
+  },
+  {
+    path: '/news',
+    priority: '0.6',
+    title: '最新消息 News · KSWang Lab',
+    description: {
+      zh: '實驗室最新消息：招生、新研究方向、論文、專利與獲獎。',
+      en: 'Lab news: recruiting, new research, papers, patents and awards.',
+    },
+  },
+  {
+    path: '/contact',
+    priority: '0.5',
+    title: '聯絡 Contact · KSWang Lab',
+    description: {
+      zh: '聯絡王冠勛博士：kuansyunwang@gmail.com。',
+      en: 'Contact Dr. Kuan-Syun Wang: kuansyunwang@gmail.com.',
+    },
+  },
+]

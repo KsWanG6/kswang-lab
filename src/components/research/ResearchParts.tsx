@@ -11,6 +11,7 @@ import { LAB_EMAIL } from '../audience/shared'
 import { CopyEmailButton, mailtoApply, scrollToId } from '../audience/JoinParts'
 import { THRUST_STATE_LABEL, Thrust, ThrustState, areas, Paper } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
+import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Jump links                                                          */
@@ -154,7 +155,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
 
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-ios-sep pt-4 text-sm font-semibold">
             {th.studentTopics > 0 ? (
-              <a href="#/join/graduate" className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
+              <a href={to('/join/graduate')} className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
                 <GraduationCap className="h-4 w-4" />
                 {t({
                   zh: `${th.studentTopics} 個開放學生題目`,
@@ -164,7 +165,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
               </a>
             ) : null}
             {th.industry ? (
-              <a href="#/industry" className="inline-flex items-center gap-1.5 text-ios-pink hover:opacity-70">
+              <a href={to('/industry')} className="inline-flex items-center gap-1.5 text-ios-pink hover:opacity-70">
                 <Building2 className="h-4 w-4" />
                 {t({ zh: '產學共同開發', en: 'Industry co-development' })} ›
               </a>
@@ -216,21 +217,21 @@ export const GetInvolved: React.FC = () => {
       icon: GraduationCap,
       title: { zh: '大學部專題', en: 'Undergraduate projects' },
       text: { zh: '從主軸一延伸的小題目開始。', en: 'Start with a small topic drawn from Thrust 1.' },
-      href: '#/join/undergrad',
+      href: to('/join/undergrad'),
       tint: 'bg-ios-blue',
     },
     {
       icon: Users,
       title: { zh: '碩士與博士班', en: 'Master’s & PhD' },
       text: { zh: '三個主軸都有開放題目。', en: 'Open topics across all three thrusts.' },
-      href: '#/join/graduate',
+      href: to('/join/graduate'),
       tint: 'bg-ios-purple',
     },
     {
       icon: Building2,
       title: { zh: '產業合作', en: 'Industry' },
       text: { zh: '專利技術、樣品測試與共同開發。', en: 'Patented technologies, testing and co-development.' },
-      href: '#/industry',
+      href: to('/industry'),
       tint: 'bg-ios-pink',
     },
   ]

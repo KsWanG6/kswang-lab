@@ -11,6 +11,7 @@ import { ROLE_LABEL, Role, Member, alumni, collaborators, members, pi } from '..
 import { RecruitState, STATE_LABEL, recruitment } from '../../data/recruitment'
 import { thrusts } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
+import { to } from '../../lib/sections'
 
 const SectionTitle: React.FC<{ eyebrow: T; title: T; note?: T }> = ({ eyebrow, title, note }) => {
   const { t } = useLang()
@@ -130,7 +131,7 @@ export const PIProfile: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <a href="#/publications" className="mt-3 inline-block text-sm text-ios-blue hover:opacity-70">
+            <a href={to('/publications')} className="mt-3 inline-block text-sm text-ios-blue hover:opacity-70">
               {t({ zh: '所有專利、獲獎與論文', en: 'All patents, honors and papers' })} ›
             </a>
           </div>
@@ -230,7 +231,7 @@ export const Team: React.FC = () => {
           </p>
         </div>
         <a
-          href="#/join/graduate"
+          href={to('/join/graduate')}
           className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-ios-blue hover:opacity-70"
         >
           {t({ zh: '看開放題目', en: 'See open topics' })} <ArrowRight className="h-4 w-4" />
@@ -292,9 +293,9 @@ const STATE_STYLE: Record<RecruitState, string> = {
 export const OpenPositions: React.FC = () => {
   const { t } = useLang()
   const rows: { label: T; s: { state: RecruitState; start: T | null }; href: string }[] = [
-    { label: { zh: '大學部專題生', en: 'Undergraduate projects' }, s: recruitment.undergrad, href: '#/join/undergrad' },
-    { label: { zh: '碩士班', en: 'Master’s students' }, s: recruitment.master, href: '#/join/graduate' },
-    { label: { zh: '博士班', en: 'PhD students' }, s: recruitment.phd, href: '#/join/graduate' },
+    { label: { zh: '大學部專題生', en: 'Undergraduate projects' }, s: recruitment.undergrad, href: to('/join/undergrad') },
+    { label: { zh: '碩士班', en: 'Master’s students' }, s: recruitment.master, href: to('/join/graduate') },
+    { label: { zh: '博士班', en: 'PhD students' }, s: recruitment.phd, href: to('/join/graduate') },
   ]
   return (
     <section id="people-join" className="scroll-mt-28">

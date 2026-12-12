@@ -17,6 +17,7 @@ import {
   TrackStatus,
   recruitment,
 } from '../../data/recruitment'
+import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Email helpers                                                       */
@@ -347,7 +348,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
           </div>
           <h4 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h4>
           {tp.thrust ? (
-            <a href="#/research" className="mt-1 text-xs text-ios-blue hover:opacity-70">
+            <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t(tp.thrust)} ›
             </a>
           ) : null}
