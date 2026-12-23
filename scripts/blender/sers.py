@@ -5,7 +5,8 @@ SERS hot-spot film for the home page, rendered with Blender (Cycles).
   blender -b --factory-startup --python scripts/blender/sers.py -- OUT_DIR --encode
 
 The first form renders PNG frames (existing ones are skipped, so it can be resumed); the second
-turns them into OUT_DIR/sers.mp4. Every motion repeats after LENGTH seconds, so the film loops.
+turns them into OUT_DIR/sers.mp4. Adding --hero wide or --hero tall instead renders one still for the
+top of the home page from the same models: OUT_DIR/hero-wide.png or hero-tall.png. Every motion repeats after LENGTH seconds, so the film loops.
 The timing in settled() is mirrored in src/components/science/scenes.ts, which draws the live
 spectrum on top: change both together. Schematic only: molecules are drawn far too large.
 """
@@ -25,7 +26,8 @@ FRAMES = FPS * LENGTH
 SIZE = (1280, 800)
 TAU = math.tau
 STEP = 2.34  # centre-to-centre distance of particles of radius 1
-GAPS = [0, STEP, -STEP]
+HERO = opt('--hero', None)
+GAPS = [0, STEP, -STEP] + ([2 * STEP, -2 * STEP] if HERO else [])
 
 scene = bpy.context.scene
 scene.render.resolution_x, scene.render.resolution_y = SIZE
@@ -174,9 +176,12 @@ nt.links.new(noise.outputs[0], bump.inputs['Height'])
 nt.links.new(bump.outputs[0], b.inputs['Normal'])
 
 first = add(sphere, gold, segments=96, ring_count=48, location=(STEP / 2, 0, 1))
-for row in range(9):
+for row in range(-5 if HERO else 0, 9):
     for i in range(-9, 9):
         x, y = (i + 0.5 + (row % 2) / 2) * STEP, row * STEP * 0.87
+        if row < 0:
+            # In front of the hot spots the rows line up, leaving lanes to look through
+            x, y = (i + 0.5) * STEP + 0.12 * math.sin(i * 5 + row * 3), row * STEP + 0.1 * math.sin(i * 3 + row)
         if (x, y) == (STEP / 2, 0):
             continue
         o = first.copy()  # shares the mesh
@@ -245,7 +250,7 @@ ATOM = {
     'O': (0.64, principled('O', '#ff4a4f', 0.35)[0]),
 }
 stick = principled('bond', '#a9b6cc', 0.4)[0]
-SCALE = 0.115  # scene units per ångström
+SCALE = 0.17 if HERO else 0.115  # scene units per ångström
 ring = [Vector((1.4 * math.sin(a), 1.4 - 1.4 * math.cos(a) + 1.77, 0)) for a in (i * TAU / 6 for i in range(6))]
 hyd = [ring[i] + (ring[i] - Vector((0, 3.17, 0))).normalized() * 1.09 for i in (1, 2, 4, 5)]
 top = ring[3] + Vector((0, 1.48, 0))
@@ -307,7 +312,8 @@ def wave():
 TILT = math.radians(42)
 AXIS = Vector((0, -math.sin(TILT), math.cos(TILT)))  # docked molecules lean out of the gap toward the viewer
 DOCK = Matrix((Vector((1, 0, 0)), AXIS, Vector((1, 0, 0)).cross(AXIS))).transposed().to_quaternion()
-FREE = [Vector((-0.2, -1.2, 3.5)), Vector((2.9, -1.0, 3.3)), Vector((-2.4, -1.3, 2.85))]
+FREE = [Vector((-0.2, -1.2, 3.5)), Vector((2.9, -1.0, 3.3)), Vector((-2.4, -1.3, 2.85)),
+        Vector((4.3, -1.2, 3.1)), Vector((-4.0, -1.2, 3.2))]
 
 sites = []
 for i, gx in enumerate(GAPS):
@@ -331,10 +337,10 @@ def settled(i, s):
     return ramp(s, 0.8 + i * 0.8, 2.4 + i * 0.8) * (1 - ramp(s, 6.4, 7.8))
 
 
-def pose(s):
+def pose(s, bound=settled):
     w = TAU * s / LENGTH
     for i, h in enumerate(sites):
-        inn = settled(i, s)
+        inn = bound(i, s)
         sig = inn ** 3
         dock = Vector((h['gx'] - 0.05, 0, 1)) + AXIS * (0.14 + CENTRE.y * SCALE)
         roam = Vector((math.sin(w + i * 2) * 0.35 + math.sin(2 * w + i) * 0.12, math.sin(w + i * 4) * 0.25,
@@ -379,6 +385,66 @@ cy.sample_clamp_indirect = 4
 scene.view_settings.view_transform = 'AgX'
 scene.view_settings.look = opt('--look', 'AgX - Medium High Contrast')
 r.image_settings.file_format = 'PNG'
+
+
+
+def hero(kind):
+    """One still: the camera looks down the particle film, with the spectrum glowing above it."""
+    wide = kind == 'wide'
+    w, h = (2560, 1600) if wide else (1200, 2560)
+    k = float(opt('--scale', '1'))
+    r.resolution_x, r.resolution_y = int(w * k), int(h * k)
+    # Picture height over focal length, tilt below the horizon, distance to the middle hot spot
+    view, tilt, dist = (0.865, 14.1, 13) if wide else (1.1, 12.5, 13)
+    cam_d.sensor_fit, cam_d.sensor_height = 'VERTICAL', 24
+    cam_d.lens = 24 / view
+    down = math.radians(20)
+    spot_at = Vector((0, -0.4, 1.3))
+    cam.location = spot_at + Vector((0, -math.cos(down), math.sin(down))) * dist
+    t = math.radians(tilt)
+    cam.rotation_euler = Vector((0, math.cos(t), -math.sin(t))).to_track_quat('-Z', 'Y').to_euler()
+    cam_d.dof.focus_distance = dist
+    cam_d.dof.aperture_fstop = cam_d.lens / 1000 / 0.3
+    # Three molecules are bound, two still drift in
+    pose(5.2, lambda i, s: 1 if i < 3 else 0)
+
+    for h_ in sites:
+        h_['wide'][1].default_value *= 0.6
+
+    # Spectrum of 4-MBA, the same bands as in scenes.ts, on a plane facing the camera
+    bands = [(845, 0.1), (1080, 0.7), (1180, 0.12), (1400, 0.14), (1590, 0.66)]
+    left, right, base, top = (0.07, 0.4, 0.33, 0.12) if wide else (0.08, 0.92, 0.335, 0.15)
+    for radius, strength, mat_power in ((0.016, 1.6, None), (0.085, 0.22, 2)):
+        cu = bpy.data.curves.new('spectrum', 'CURVE')
+        cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', radius, 4
+        line = cu.splines.new('POLY')
+        n = 500
+        line.points.add(n - 1)
+        for i in range(n):
+            u = i / (n - 1)
+            v = 0.03 + 0.012 * math.sin(u * 9) + sum(a * math.exp(-(((u * 1200 + 600 - cm) / 14) ** 2)) for cm, a in bands)
+            x, y = left + (right - left) * u, base + (top - base) * v / 0.75
+            line.points[i].co = ((x - 0.5) * view * w / h * 12, (0.5 - y) * view * 12, -12, 1)
+
+        def soft(nt, power=mat_power):
+            lw = nt.nodes.new('ShaderNodeLayerWeight')
+            lw.inputs['Blend'].default_value = 0.5
+            return math_node(nt, 'POWER', math_node(nt, 'SUBTRACT', 1, lw.outputs['Facing']), power or 0.3)
+        m, gain = additive('spectrum', '#4fd8f5', soft)
+        gain.default_value = strength
+        cu.materials.append(m)
+        o = bpy.data.objects.new('spectrum', cu)
+        scene.collection.objects.link(o)
+        o.parent = cam
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+    cy.samples = int(opt('--samples', '256'))
+    r.filepath = os.path.join(OUT, f'hero-{kind}.png')
+    bpy.ops.render.render(write_still=True)
+
+
+if HERO:
+    hero(HERO)
+    sys.exit(0)
 
 wanted = opt('--frames', None)
 part, parts = (int(x) for x in opt('--shard', '0/1').split('/'))  # share the frames between processes

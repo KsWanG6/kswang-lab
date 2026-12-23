@@ -8,7 +8,9 @@ import { Reveal } from './motion/primitives'
 import { Chapter, HeroZoom, ScrubStatement, StatsRow, ThemeChapters } from './home/HomeScenes'
 import { useLang } from '../lib/i18n'
 
-import imgHero from '../assets/illustrations/hero-sers.jpg'
+// Rendered from 3D models: scripts/blender/sers.py --hero
+import imgHero from '../assets/illustrations/hero-sers-3d.jpg'
+import imgHeroTall from '../assets/illustrations/hero-sers-3d-tall.jpg'
 
 /** Props for Hero */
 interface HeroProps {
@@ -55,7 +57,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
   return (
     <>
-      <HeroZoom image={imgHero} onNavigate={onNavigate} />
+      <HeroZoom image={imgHero} imageTall={imgHeroTall} onNavigate={onNavigate} />
       <ScrubStatement
         key={t({ zh: 'zh', en: 'en' })}
         text={t({

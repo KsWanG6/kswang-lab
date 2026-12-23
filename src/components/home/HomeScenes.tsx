@@ -36,10 +36,12 @@ function useMap<T extends number | string>(p: MotionValue<number>, input: number
 
 interface HeroZoomProps {
   image: string
+  /** Upright version of the same picture, for phones */
+  imageTall: string
   onNavigate?: (section: string) => void
 }
 
-export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
+export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate }) => {
   const reduce = useReducedMotion()
   const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
@@ -102,13 +104,16 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
         </motion.div>
 
         <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-          <motion.img
-            src={image}
-            alt=""
-            {...{ fetchpriority: 'high' }}
-            className="h-full w-full object-cover"
-            style={{ scale: imgScale, willChange: 'transform' }}
-          />
+          <picture>
+            <source media="(max-aspect-ratio: 3/4)" srcSet={imageTall} />
+            <motion.img
+              src={image}
+              alt=""
+              {...{ fetchpriority: 'high' }}
+              className="h-full w-full object-cover"
+              style={{ scale: imgScale, willChange: 'transform' }}
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <motion.div
             className="absolute inset-x-0 bottom-[12%] px-6 text-center text-white"
