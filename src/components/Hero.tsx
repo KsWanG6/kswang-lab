@@ -9,9 +9,6 @@ import { Chapter, HeroZoom, ScrubStatement, StatsRow, ThemeChapters } from './ho
 import { useLang } from '../lib/i18n'
 
 import imgHero from '../assets/illustrations/hero-sers.jpg'
-import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
-import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
-import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
 
 /** Props for Hero */
 interface HeroProps {
@@ -31,7 +28,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         zh: '高靈敏度檢測生物分子與環境汙染物，例如尿毒素與 SARS-CoV-2 S1 蛋白。',
         en: 'Highly sensitive detection of biomolecules and environmental pollutants, such as uremic toxins and SARS‑CoV‑2 S1.',
       }),
-      image: imgBiochip,
+      scene: 'sers',
       section: 'research',
     },
     {
@@ -41,7 +38,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         zh: '石墨烯／rGO、金銀奈米島與磁性奈米粒子的功能化與應用。',
         en: 'Functionalization and applications of graphene/rGO, Au/Ag nano-islands, and magnetic nanoparticles.',
       }),
-      image: img2D,
+      scene: 'nanoislands',
       section: 'research',
     },
     {
@@ -51,7 +48,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         zh: '樹枝狀高分子、自組裝奈米膠囊，以及撓性、超疏水基板的合成與加工。',
         en: 'Synthesis and processing of dendritic polymers, self-assembled nanocapsules, and flexible, superhydrophobic substrates.',
       }),
-      image: imgDendrimer,
+      scene: 'dendrimer',
       section: 'research',
     },
   ]

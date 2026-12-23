@@ -6,7 +6,7 @@
  *  4. StatsRow      – counted-up publication numbers
  * With reduced motion every scene collapses to plain static content.
  */
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import {
   motion,
   MotionValue,
@@ -17,6 +17,8 @@ import {
 } from 'motion/react'
 import { useLang } from '../../lib/i18n'
 import { CountUp, EASE, Reveal } from '../motion/primitives'
+import { ScienceCanvas } from '../science/ScienceCanvas'
+import type { SceneId } from '../science/scenes'
 
 
 /**
@@ -43,14 +45,14 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
-  const titleOpacity = useMap(p, [0, 0.3], [1, 0])
-  const titleY = useMap(p, [0, 0.3], [0, -70])
-  const clip = useMap(p, [0, 0.72],
+  const titleOpacity = useMap(p, [0, 0.25], [1, 0])
+  const titleY = useMap(p, [0, 0.25], [0, -70])
+  const clip = useMap(p, [0, 0.55],
     ['inset(54% 10% 6% 10% round 38px)', 'inset(0% 0% 0% 0% round 0px)'],
   )
-  const imgScale = useMap(p, [0, 0.72], [1.18, 1])
-  const capOpacity = useMap(p, [0.5, 0.75], [0, 1])
-  const capY = useMap(p, [0.5, 0.75], [30, 0])
+  const imgScale = useMap(p, [0, 0.55], [1.18, 1])
+  const capOpacity = useMap(p, [0.4, 0.65], [0, 1])
+  const capY = useMap(p, [0.4, 0.65], [30, 0])
 
   const heading = (
     <>
@@ -84,7 +86,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
   }
 
   return (
-    <section ref={ref} className="relative h-[260vh]">
+    <section ref={ref} className="relative h-[180vh]">
       <div className="sticky top-0 h-screen overflow-hidden">
         <motion.div
           className="absolute inset-x-0 top-0 z-10 px-4 pt-32 text-center"
@@ -113,7 +115,9 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, onNavigate }) => {
             style={{ opacity: capOpacity, y: capY, willChange: 'transform, opacity' }}
           >
             <p className="text-4xl md:text-6xl font-semibold tracking-tight">
-              {t({ zh: '看見肉眼看不見的分子。', en: 'Detect what is too small to see.' })}
+              <span className="inline-block">{t({ zh: '看見肉眼', en: 'Detect what is' })}</span>
+              {t({ zh: '', en: ' ' })}
+              <span className="inline-block">{t({ zh: '看不見的分子。', en: 'too small to see.' })}</span>
             </p>
             <p className="mt-3 text-lg md:text-xl text-white/80">
               {t({ zh: 'SERS · 電化學感測 · 奈米材料', en: 'SERS · Electrochemical sensing · Nanomaterials' })}
@@ -148,7 +152,7 @@ const Word: React.FC<{ word: string; p: MotionValue<number>; start: number; end:
 export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 0.8', 'end end'] })
   // Spaced languages scrub word by word; Chinese scrubs character by character
   const spaced = text.includes(' ')
   const words = spaced ? text.split(' ') : Array.from(text)
@@ -156,17 +160,17 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
   if (reduce) {
     return (
       <section className="container mx-auto max-w-5xl px-6 py-24">
-        <p className="text-4xl md:text-6xl font-semibold tracking-tight text-ios-label">{text}</p>
+        <p className="text-4xl md:text-6xl font-semibold tracking-tight text-ios-label" style={{ textWrap: 'balance' }}>{text}</p>
       </section>
     )
   }
 
   return (
-    <section ref={ref} className="relative h-[230vh]">
+    <section ref={ref} className="relative h-[140vh]">
       <div className="sticky top-0 flex h-screen items-center">
         <p
           className="container mx-auto max-w-5xl px-6 text-4xl md:text-6xl font-semibold tracking-tight text-ios-label"
-          style={{ lineHeight: 1.12 }}
+          style={{ lineHeight: 1.12, textWrap: 'balance' }}
         >
           {words.map((w, i) => (
             <Word
@@ -174,8 +178,8 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
               word={w}
               spaced={spaced}
               p={p}
-              start={0.1 + (i / words.length) * 0.6}
-              end={0.1 + ((i + 1) / words.length) * 0.6}
+              start={0.05 + (i / words.length) * 0.7}
+              end={0.05 + ((i + 1) / words.length) * 0.7}
             />
           ))}
         </p>
@@ -192,7 +196,8 @@ export interface Chapter {
   kicker: string
   title: string
   description: string
-  image: string
+  /** Schematic animation (components/science/scenes.ts) */
+  scene: SceneId
   section?: string
 }
 
@@ -224,7 +229,7 @@ const ChapterView: React.FC<{
     ...(first ? [0] : [60, 0]),
     ...(last ? [0] : [0, -60]),
   ])
-  const imgScale = useMap(p, [s, e], [0.92, 1.04])
+  const imgScale = useMap(p, [s, e], [0.92, 1])
   const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'))
   // Fully faded chapters are taken out of painting entirely, so only the visible one costs anything
   const visibility = useTransform(opacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
@@ -251,14 +256,12 @@ const ChapterView: React.FC<{
             {exploreLabel} &rsaquo;
           </button>
         </div>
-        <div className="order-1 overflow-hidden rounded-card md:order-2">
-          <motion.img
-            src={chapter.image}
-            alt={chapter.title}
-            className="h-56 w-full object-cover md:h-[26rem]"
-            style={{ scale: imgScale, willChange: 'transform' }}
-          />
-        </div>
+        <motion.div
+          className="relative order-1 aspect-[16/10] w-full md:order-2"
+          style={{ scale: imgScale, willChange: 'transform' }}
+        >
+          <ScienceCanvas scene={chapter.scene} className="rounded-card" />
+        </motion.div>
       </div>
     </motion.div>
   )
@@ -272,15 +275,6 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
-  // Decode chapter images ahead of time so they don't pop in on first reveal
-  useEffect(() => {
-    chapters.forEach((c) => {
-      const img = new Image()
-      img.src = c.image
-      img.decode?.().catch(() => {})
-    })
-  }, [chapters])
-
   if (reduce) {
     return (
       <section className="container mx-auto max-w-6xl space-y-16 px-6 py-16">
@@ -291,7 +285,9 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
               <h2 className="mt-3 text-4xl font-bold text-ios-label">{c.title}</h2>
               <p className="mt-4 text-lg text-ios-label2">{c.description}</p>
             </div>
-            <img src={c.image} alt={c.title} className="h-64 w-full rounded-card object-cover" />
+            <div className="relative aspect-[16/10] w-full">
+              <ScienceCanvas scene={c.scene} className="rounded-card" />
+            </div>
           </div>
         ))}
       </section>
@@ -299,7 +295,7 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
   }
 
   return (
-    <section ref={ref} className="relative" style={{ height: `${chapters.length * 110 + 40}vh` }}>
+    <section ref={ref} className="relative" style={{ height: `${chapters.length * 80 + 40}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         {chapters.map((c, i) => (
           <ChapterView key={c.title} chapter={c} index={i} count={chapters.length} p={p} onNavigate={onNavigate} />

@@ -7,9 +7,8 @@
  * Content follows "未來研究發展方向及構想" (2026-08) and the lab's publication list.
  */
 import type { T } from '../lib/i18n'
-import imgHero from '../assets/illustrations/hero-sers.jpg'
+import type { SceneId } from '../components/science/scenes'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
-import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgNanoBio from '../assets/illustrations/nano-bio.jpg'
 import imgSurface from '../assets/illustrations/surface-coatings.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
@@ -51,7 +50,8 @@ export interface Thrust {
   title: T
   field: T
   accent: string
-  image: string
+  /** Schematic animation shown on the card (components/science/scenes.ts) */
+  scene: SceneId
   state: ThrustState
   /** The question in one sentence */
   question: T
@@ -81,7 +81,7 @@ export const thrusts: Thrust[] = [
     title: { zh: 'MXene@MIP 電化學感測平台', en: 'MXene@MIP electrochemical sensing platform' },
     field: { zh: '精準醫療感測', en: 'Precision-medicine sensing' },
     accent: 'bg-ios-blue',
-    image: imgBiochip,
+    scene: 'mip',
     state: 'planned',
     question:
       { zh: '分子印跡電極能否直接在透析病人血清中，快速、具選擇性且可重現地定量蛋白結合型尿毒素（p-cresyl sulfate、indoxyl sulfate）？', en: 'Can a molecularly imprinted electrode quantify protein-bound uremic toxins (p-cresyl sulfate, indoxyl sulfate) directly in dialysis patients’ serum — fast, selective and reproducible?' },
@@ -120,7 +120,7 @@ export const thrusts: Thrust[] = [
     title: { zh: 'COF-MIP 可見光光電化學陣列晶片', en: 'COF-MIP visible-light photoelectrochemical array chip' },
     field: { zh: '液態活檢與癌症早期診斷', en: 'Liquid biopsy & early cancer diagnosis' },
     accent: 'bg-ios-purple',
-    image: imgHero,
+    scene: 'pec',
     state: 'planned',
     question:
       { zh: '全有機 COF 光電極搭配超薄分子印跡層，能否在不用抗體、酵素與重金屬的情況下，以 pg/mL 等級偵測腫瘤標誌物與 miRNA？', en: 'Can all-organic COF photoelectrodes with ultrathin MIP layers detect tumor markers and miRNA at pg/mL level — without antibodies, enzymes or heavy metals?' },
@@ -153,7 +153,7 @@ export const thrusts: Thrust[] = [
     title: { zh: 'COF 基固態電解質與固態鋰電池', en: 'COF-based solid electrolytes for solid-state lithium batteries' },
     field: { zh: '下一代儲能', en: 'Next-generation energy storage' },
     accent: 'bg-ios-orange',
-    image: img2D,
+    scene: 'ion',
     state: 'planned',
     question:
       { zh: '功能化 COF 的規則奈米孔道，能否在室溫下快速傳導 Li+，同時阻擋多硫化物，用於全固態鋰硫與鋰空氣電池？', en: 'Can the ordered nanochannels of functionalized COFs conduct Li+ fast enough at room temperature while blocking polysulfides, in all-solid-state Li-S and Li-Air cells?' },

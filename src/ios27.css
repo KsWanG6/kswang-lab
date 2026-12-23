@@ -101,3 +101,26 @@ body {
 /* Press state: dim to ~70% */
 a:active, button:active { opacity: 0.7; }
 button, a { transition-timing-function: var(--ease-ios); }
+
+/* White text on a filled accent: the bright system colours are too light to read it
+   (down to 1.9:1 in dark mode), so these fills use a deeper shade of the same hue. */
+.text-white.bg-ios-blue { background-color: #0071e3; }
+.text-white.bg-ios-green { background-color: #1d7d3a; }
+.text-white.bg-ios-orange { background-color: #b25000; }
+.text-white.bg-ios-purple { background-color: #9333b8; }
+.text-white.bg-ios-pink { background-color: #d30f45; }
+.text-white.bg-ios-indigo { background-color: #4f46c8; }
+
+/* Light mode: secondary grey and blue text were about 3.2–3.5:1; darkened to pass 4.5:1,
+   including on the grey chip fills. Dark mode keeps the system values. */
+:root:not(.dark) { --labels-secondary: rgba(60, 60, 67, 0.78); }
+html:not(.dark) .text-ios-blue { color: #0066cc; }
+
+/* Inside those filled blocks: translucent white text and buttons fell to 3.6–4.1:1 */
+.text-white[class*="bg-ios-"] [class*="text-white/"] { color: #fff; }
+.text-white[class*="bg-ios-"] [class*="bg-white/15"] { background-color: rgba(0, 0, 0, 0.18); }
+.text-white[class*="bg-ios-"] [class*="bg-white/15"]:hover { background-color: rgba(0, 0, 0, 0.28); }
+
+/* The one heading of each page, and tidier line breaks in headings (no lone last character) */
+.t-page-title { font: 700 clamp(38px, 5.5vw, 56px)/1.15 var(--font-sans); letter-spacing: -0.01em; }
+h1, h2, h3, h4 { text-wrap: balance; }

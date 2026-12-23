@@ -81,7 +81,7 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
             {t({ zh: '代表論文', en: 'Representative publications' })}
           </h4>
           <ul className="mt-3 divide-y divide-ios-sep">
-            {papers.slice(0, 3).map((p) => (
+            {papers.slice(0, 2).map((p) => (
               <li key={p.title} className="py-3">
                 <p className="text-sm font-medium leading-snug text-ios-label">
                   {p.doi ? (

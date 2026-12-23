@@ -109,7 +109,7 @@ export const ScrollHint: React.FC<{ label?: string }> = ({ label = 'Scroll for m
   return (
     <motion.div
       aria-hidden="true"
-      className="glass pointer-events-none fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium text-ios-label"
+      className="glass pointer-events-none fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[15px] font-medium text-ios-label"
       style={{ opacity, pointerEvents }}
     >
       {label}

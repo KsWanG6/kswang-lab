@@ -8,6 +8,11 @@ module.exports = {
     },
     extend: {
       fontFamily: { sans: ['var(--font-sans)'] },
+      // Running text was 14.9px and notes 12.75px; both were hard to read
+      fontSize: {
+        xs: ['13.5px', { lineHeight: '1.45' }],
+        sm: ['16px', { lineHeight: '1.55' }],
+      },
       colors: {
         ios: {
           blue: 'var(--accents-blue)',

@@ -32,7 +32,7 @@ export const AudiencePage: React.FC<{
         <p className="text-xs font-semibold tracking-[0.2em] text-ios-label2 uppercase">{t(eyebrow)}</p>
         <div className="mt-2 flex items-center gap-3">
           <span className={`inline-block h-8 w-1.5 rounded-full ${accent}`} aria-hidden="true" />
-          <h2 className="t-large-title">{t(title)}</h2>
+          <h1 className="t-page-title">{t(title)}</h1>
         </div>
         <p className="mt-4 text-ios-label2 leading-relaxed max-w-3xl">{t(lead)}</p>
         </Reveal>

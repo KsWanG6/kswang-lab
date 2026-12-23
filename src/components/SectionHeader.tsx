@@ -31,10 +31,10 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
     <Reveal y={24} className={`mb-8 ${className}`}>
       <div className="flex items-center gap-3">
         <span
-          className={`inline-block h-6 w-1 rounded-full ${accentGradient}`}
+          className={`inline-block h-10 w-1 flex-shrink-0 rounded-full ${accentGradient}`}
           aria-hidden="true"
         />
-        <h2 className="t-large-title">{title}</h2>
+        <h1 className="t-page-title">{title}</h1>
       </div>
       {subtitle ? (
         <p className="mt-3 text-ios-label2 leading-relaxed">{subtitle}</p>

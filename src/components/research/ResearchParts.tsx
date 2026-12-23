@@ -7,6 +7,7 @@ import React from 'react'
 import { ArrowRight, Building2, ExternalLink, GraduationCap, Mail, Users } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import ChemText from '../typography/ChemText'
+import { ScienceFigure } from '../science/ScienceCanvas'
 import { LAB_EMAIL } from '../audience/shared'
 import { CopyEmailButton, mailtoApply, scrollToId } from '../audience/JoinParts'
 import { THRUST_STATE_LABEL, Thrust, ThrustState, areas, Paper } from '../../data/research'
@@ -83,13 +84,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
   return (
     <Reveal delay={0.04} y={24} className="overflow-hidden rounded-card bg-ios-card">
       <article className="grid md:grid-cols-5">
-        <img
-          src={th.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`h-48 w-full object-cover md:col-span-2 md:h-full ${flip ? 'md:order-2' : ''}`}
-        />
+        <ScienceFigure scene={th.scene} className={`md:col-span-2 ${flip ? 'md:order-2' : ''}`} />
         <div className="p-6 md:col-span-3 md:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`rounded-full ${th.accent} px-3 py-1 text-xs font-bold text-white`}>{t(th.stage)}</span>

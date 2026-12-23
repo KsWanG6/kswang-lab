@@ -98,7 +98,7 @@ const TrackSwitch: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
             {active ? (
               <motion.span
                 layoutId="join-track-thumb"
-                className="absolute inset-0 rounded-full bg-ios-blue shadow-md"
+                className="absolute inset-0 rounded-full bg-ios-blue text-white shadow-md"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             ) : null}

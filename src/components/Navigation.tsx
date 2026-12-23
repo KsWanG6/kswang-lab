@@ -70,6 +70,22 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
   /** Whether we have a valid measurement; used to avoid initial flicker-left */
   const [ready, setReady] = useState(false)
 
+  /** Which sides of the link row have more items to scroll to; those edges fade out */
+  const [more, setMore] = useState({ left: false, right: false })
+  const updateFade = () => {
+    const el = containerRef.current
+    if (!el) return
+    const left = el.scrollLeft > 1
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+    setMore((m) => (m.left === left && m.right === right ? m : { left, right }))
+  }
+  const fade =
+    more.left || more.right
+      ? `linear-gradient(to right, ${more.left ? 'transparent, #000 2rem' : '#000, #000 2rem'}, ${
+          more.right ? '#000 calc(100% - 2rem), transparent' : '#000 calc(100% - 2rem), #000'
+        })`
+      : undefined
+
   /**
    * Compute and update the underline indicator position/size
    * - Measure active button bounding rect against the container
@@ -104,6 +120,7 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
       inline: 'center',
       block: 'nearest',
     })
+    updateFade()
 
     const raf = requestAnimationFrame(() => updateIndicator())
     return () => cancelAnimationFrame(raf)
@@ -118,7 +135,10 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
    * - ResizeObserver on container (handles width changes from breakpoints)
    */
   useEffect(() => {
-    const onResize = () => updateIndicator()
+    const onResize = () => {
+      updateIndicator()
+      updateFade()
+    }
     const onLoad = () => updateIndicator()
 
     window.addEventListener('resize', onResize)
@@ -130,14 +150,14 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
     let cancelled = false
     if (fontsReady) {
       fontsReady.then(() => {
-        if (!cancelled) updateIndicator()
+        if (!cancelled) onResize()
       })
     }
 
     // ResizeObserver for container
     let ro: ResizeObserver | undefined
     if (containerRef.current && typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => updateIndicator())
+      ro = new ResizeObserver(onResize)
       ro.observe(containerRef.current)
     }
 
@@ -169,6 +189,8 @@ const Navigation: React.FC<NavigationProps> = ({ onNavigate, currentSection }) =
         <div className="relative flex items-center pr-2 sm:pr-3">
           <div
             ref={containerRef}
+            onScroll={updateFade}
+            style={{ maskImage: fade, WebkitMaskImage: fade }}
             className="relative flex min-w-0 flex-1 items-center justify-start gap-1 py-2 pl-2 pr-1 sm:gap-1.5 sm:py-2.5 sm:pl-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {navItems.map((item) => (
