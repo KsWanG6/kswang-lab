@@ -22,9 +22,9 @@ const FutureDirections: React.FC = () => {
           {t({ zh: '更新於', en: 'Updated' })} {researchMeta.updated}
         </p>
       </div>
-      <h3 className="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-ios-label">
+      <h2 className="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-ios-label">
         {t({ zh: '分子辨識電化學界面材料', en: 'Molecular-recognition electrochemical interface materials' })}
-      </h3>
+      </h2>
       <p className="mt-4 max-w-3xl leading-relaxed text-ios-label2">
         {t({
           zh: '整合分子印跡聚合物（MIP）、二維導電 MXene 與共價有機框架（COF）三個材料平台，依可行性與資源分三階段推進。三者的核心相同：先設計奈米結合位點的幾何與化學，再賦予它辨識或篩分的功能。',
@@ -36,7 +36,7 @@ const FutureDirections: React.FC = () => {
     <div className="mt-8 grid gap-4 md:grid-cols-3">
       {values.map((v, i) => (
         <Reveal key={t(v.title)} delay={i * 0.08} className="rounded-card bg-ios-card p-5">
-          <h4 className="font-semibold text-ios-label">{t(v.title)}</h4>
+          <h3 className="font-semibold text-ios-label">{t(v.title)}</h3>
           <p className="mt-2 text-sm leading-relaxed text-ios-label2">{t(v.text)}</p>
         </Reveal>
       ))}

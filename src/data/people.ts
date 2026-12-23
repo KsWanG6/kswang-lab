@@ -6,6 +6,7 @@
  * never displays a placeholder. Fill a field in and it appears in the right place.
  */
 import type { T } from '../lib/i18n'
+import { stats } from './stats'
 import avatarImg from '../assets/kswang.png'
 
 export const peopleMeta = {
@@ -38,11 +39,12 @@ export const pi = {
     zh: '王冠勛博士專注於表面增強拉曼散射（SERS）與電化學感測，以奈米混成材料、二維材料與樹枝狀高分子為基礎。下一階段的研究以「分子辨識電化學界面材料」為核心——MXene@MIP 感測器、用於癌症標誌物的 COF-MIP 光電化學晶片，以及固態鋰電池的 COF 固態電解質。',
     en: 'Dr. Wang works on surface-enhanced Raman scattering (SERS) and electrochemical sensing, built on nanohybrids, 2D materials and dendritic polymers. His next research program centers on molecular-recognition electrochemical interface materials — MXene@MIP sensors, COF-MIP photoelectrochemical chips for cancer biomarkers, and COF solid electrolytes for solid-state lithium batteries.',
   } as T,
+  /** Counted from the publication and patent lists (data/stats.ts) */
   stats: [
-    { value: '42', label: { zh: 'SCI 期刊論文', en: 'SCI papers' } },
-    { value: '15', label: 'h-index' },
-    { value: '5', label: { zh: '中華民國專利', en: 'Taiwan patents' } },
-    { value: '4', label: { zh: '期刊封面', en: 'Journal covers' } },
+    { value: String(stats.papers), label: { zh: 'SCI 期刊論文', en: 'SCI papers' } },
+    { value: String(stats.hIndex), label: 'h-index' },
+    { value: String(stats.patents), label: { zh: '中華民國專利', en: 'Taiwan patents' } },
+    { value: String(stats.covers), label: { zh: '期刊封面', en: 'Journal covers' } },
   ] as { value: string; label: T }[],
   interests: [
     { zh: 'SERS 與電化學檢測', en: 'SERS & electrochemical detection' },

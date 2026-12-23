@@ -12,7 +12,6 @@ import { LAB_EMAIL } from '../audience/shared'
 import { CopyEmailButton, mailtoApply, scrollToId } from '../audience/JoinParts'
 import { THRUST_STATE_LABEL, Thrust, ThrustState, areas, Paper } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
-import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Jump links                                                          */
@@ -78,7 +77,7 @@ const Line: React.FC<{ label: T; value: T | null }> = ({ label, value }) => {
 /* ------------------------------------------------------------------ */
 
 export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const flip = i % 2 === 1
   const roots = areas.filter((a) => th.buildsOn.includes(a.id))
   return (
@@ -93,7 +92,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
             </span>
             <span className="text-xs uppercase tracking-[0.15em] text-ios-label2">{t(th.field)}</span>
           </div>
-          <h4 className="mt-4 text-xl font-semibold leading-snug text-ios-label md:text-2xl">{t(th.title)}</h4>
+          <h3 className="mt-4 text-xl font-semibold leading-snug text-ios-label md:text-2xl">{t(th.title)}</h3>
 
           <dl className="mt-4 space-y-4 text-sm leading-relaxed">
             <div>
@@ -206,7 +205,7 @@ const collabBody: T = {
 }
 
 export const GetInvolved: React.FC = () => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const entries: { icon: typeof GraduationCap; title: T; text: T; href: string; tint: string }[] = [
     {
       icon: GraduationCap,
@@ -236,9 +235,9 @@ export const GetInvolved: React.FC = () => {
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">
           {t({ zh: '參與方式', en: 'Get involved' })}
         </p>
-        <h3 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">
           {t({ zh: '一起研究這些問題', en: 'Work on these questions with us' })}
-        </h3>
+        </h2>
       </Reveal>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {entries.map((e, i) => (
@@ -247,7 +246,7 @@ export const GetInvolved: React.FC = () => {
               <span className={`inline-flex h-10 w-10 items-center justify-center rounded-[12px] ${e.tint} text-white`}>
                 <e.icon className="h-5 w-5" />
               </span>
-              <h4 className="mt-4 font-semibold text-ios-label">{t(e.title)}</h4>
+              <h3 className="mt-4 font-semibold text-ios-label">{t(e.title)}</h3>
               <p className="mt-1 flex-1 text-sm text-ios-label2">{t(e.text)}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ios-blue">
                 {t({ zh: '了解更多', en: 'Learn more' })}{' '}
@@ -259,7 +258,7 @@ export const GetInvolved: React.FC = () => {
       </div>
 
       <Reveal className="mt-6 rounded-card bg-ios-blue p-8 text-white md:p-10">
-        <h4 className="text-2xl font-bold">{t({ zh: '學術合作', en: 'Academic collaboration' })}</h4>
+        <h3 className="text-2xl font-bold">{t({ zh: '學術合作', en: 'Academic collaboration' })}</h3>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({
             zh: '臨床樣品、互補的分析技術、理論與模擬，或共同提案都歡迎——信件範本列出了能幫我們快速回覆的資訊。',

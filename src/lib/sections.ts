@@ -1,10 +1,14 @@
 /**
- * URL map for the site's sections: real paths such as /research and /join/graduate.
+ * URL map for the site: real paths such as /research and /join/graduate for Chinese, and the
+ * same paths under /en for English (/en/research), so each language can be shared and indexed.
  *
  * BASE is the folder the site is published under ('/kswang-lab' on GitHub Pages, '' for the
  * local dev server). It is set in scripts/build.mjs; with a custom domain it becomes ''.
  */
 declare const __SITE_BASE__: string
+
+export type Lang = 'zh' | 'en'
+export type JoinTrack = 'undergrad' | 'graduate'
 
 export const BASE: string = typeof __SITE_BASE__ === 'string' ? __SITE_BASE__ : ''
 
@@ -14,8 +18,18 @@ export const BASE: string = typeof __SITE_BASE__ === 'string' ? __SITE_BASE__ : 
  */
 export const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`)
 
-/** Full link for an in-site path: to('/research') → '/kswang-lab/research/' */
-export const to = (path: string) => BASE + withSlash(path)
+/** '/kswang-lab/en/research/' → '/en/research/' */
+export const stripBase = (pathname: string) =>
+  BASE && (pathname === BASE || pathname.startsWith(`${BASE}/`)) ? pathname.slice(BASE.length) || '/' : pathname
+
+/** Language of a path (without BASE): '/en/research/' → 'en' */
+export const langOfPath = (path: string): Lang => (/^\/en(\/|$)/.test(path) ? 'en' : 'zh')
+
+/** The same page in a language: ('/en/research/', 'zh') → '/research/' */
+export const pathInLang = (path: string, lang: Lang) => {
+  const plain = langOfPath(path) === 'en' ? path.slice(3) || '/' : path
+  return withSlash(lang === 'en' ? (plain === '/' ? '/en' : `/en${plain}`) : plain)
+}
 
 /** Sections reachable by URL, with the browser-tab title each one gets */
 export const SECTION_TITLES: Record<string, { zh: string; en: string }> = {
@@ -23,10 +37,20 @@ export const SECTION_TITLES: Record<string, { zh: string; en: string }> = {
   people: { zh: '成員 · KSWang Lab', en: 'People · KSWang Lab' },
   research: { zh: '研究 · KSWang Lab', en: 'Research · KSWang Lab' },
   publications: { zh: '發表 · KSWang Lab', en: 'Publications · KSWang Lab' },
+  news: { zh: '最新消息 · KSWang Lab', en: 'News · KSWang Lab' },
   join: { zh: '加入我們 · KSWang Lab', en: 'Join Us · KSWang Lab' },
   industry: { zh: '產學合作 · KSWang Lab', en: 'Industry Collaboration · KSWang Lab' },
-  news: { zh: '最新消息 · KSWang Lab', en: 'News · KSWang Lab' },
   contact: { zh: '聯絡 · KSWang Lab', en: 'Contact · KSWang Lab' },
+}
+
+/** Which page a path (without BASE, either language) shows; null when there is no such page */
+export function pageOfPath(path: string): { section: string; track: JoinTrack } | null {
+  const [section = 'home', sub, ...rest] = pathInLang(path, 'zh').split('/').filter(Boolean)
+  if (!Object.keys(SECTION_TITLES).includes(section) || rest.length) return null
+  if (section === 'join' && (!sub || sub === 'undergrad' || sub === 'graduate')) {
+    return { section, track: sub === 'graduate' ? 'graduate' : 'undergrad' }
+  }
+  return sub ? null : { section, track: 'undergrad' }
 }
 
 /** Turn a section id ('research', 'join:graduate') into its URL path */

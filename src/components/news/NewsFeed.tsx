@@ -9,21 +9,20 @@ import { Reveal } from '../motion/primitives'
 import ChemText from '../typography/ChemText'
 import { Lang, pick, useLang } from '../../lib/i18n'
 import { NEWS_CATEGORIES, NewsCategory, NewsItem, labNews, newsMeta } from '../../data/news'
-import { to } from '../../lib/sections'
 
 const cat = (id: NewsCategory) => NEWS_CATEGORIES.find((c) => c.id === id)!
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 /** zh: '2026-12' → '2026 年 12 月' · en: '2026-12' → 'Dec 2026', '2026-12-11' → '11 Dec 2026' */
-const formatDate = (d: string, lang: Lang) => {
+export const formatDate = (d: string, lang: Lang) => {
   const [y, m, day] = d.split('-')
   if (lang === 'en') return [day && Number(day), m && MONTHS[Number(m) - 1], y].filter(Boolean).join(' ')
   return [y && `${y} 年`, m && `${Number(m)} 月`, day && `${Number(day)} 日`].filter(Boolean).join(' ')
 }
 
-const NewsLinks: React.FC<{ links?: NewsItem['links'] }> = ({ links }) => {
-  const { t } = useLang()
+export const NewsLinks: React.FC<{ links?: NewsItem['links'] }> = ({ links }) => {
+  const { t, to } = useLang()
   return links && links.length ? (
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
       {links.map((l) => {
@@ -44,7 +43,7 @@ const NewsLinks: React.FC<{ links?: NewsItem['links'] }> = ({ links }) => {
   ) : null
 }
 
-const Badge: React.FC<{ id: NewsCategory }> = ({ id }) => {
+export const Badge: React.FC<{ id: NewsCategory }> = ({ id }) => {
   const { t } = useLang()
   const c = cat(id)
   return <span className={`rounded-full ${c.tint} px-2.5 py-0.5 text-xs font-bold text-white`}>{t(c.label)}</span>
@@ -63,9 +62,9 @@ const NewsCard: React.FC<{ n: NewsItem; i: number }> = ({ n, i }) => {
         <Badge id={n.category} />
         <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
       </div>
-      <h4 className="mt-2 text-lg font-semibold leading-snug text-ios-label">
+      <h3 className="mt-2 text-lg font-semibold leading-snug text-ios-label">
         <ChemText text={t(n.title)} />
-      </h4>
+      </h3>
       {n.description ? (
         <p className="mt-1.5 text-sm leading-relaxed text-ios-label2">
           <ChemText text={t(n.description)} />
@@ -113,7 +112,7 @@ const NewsFeed: React.FC = () => {
             <Badge id={n.category} />
             <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
           </div>
-          <h3 className="mt-3 text-xl font-semibold text-ios-label">{t(n.title)}</h3>
+          <h2 className="mt-3 text-xl font-semibold text-ios-label">{t(n.title)}</h2>
           {n.description ? <p className="mt-2 leading-relaxed text-ios-label2">{t(n.description)}</p> : null}
           <NewsLinks links={n.links} />
         </Reveal>
@@ -134,7 +133,7 @@ const NewsFeed: React.FC = () => {
                 }`}
               >
                 {id ? t(cat(id).label) : t({ zh: '全部', en: 'All' })}
-                <span className="ml-1 opacity-60">{id ? counts[id] : labNews.length}</span>
+                <span className="ml-1 font-normal">{id ? counts[id] : labNews.length}</span>
               </button>
             )
           })}
@@ -147,9 +146,9 @@ const NewsFeed: React.FC = () => {
       {byYear.map(([year, items]) => (
         <section key={year}>
           <Reveal>
-            <h3 className="mb-4 text-xl font-semibold text-ios-label">
+            <h2 className="mb-4 text-xl font-semibold text-ios-label">
               {year} <span className="text-sm font-normal text-ios-label2">· {items.length}</span>
-            </h3>
+            </h2>
           </Reveal>
           <div className="relative space-y-4 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-ios-sep">
             {items.map((n, i) => (

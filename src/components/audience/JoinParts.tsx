@@ -17,7 +17,6 @@ import {
   TrackStatus,
   recruitment,
 } from '../../data/recruitment'
-import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Email helpers                                                       */
@@ -144,7 +143,7 @@ export const CopyEmailButton: React.FC<{ className?: string }> = ({ className = 
   )
 }
 
-/** Scroll to an element on this page (plain #anchors would clash with the hash router) */
+/** Scroll to an element on this page without changing the URL */
 export const scrollToId = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
@@ -181,50 +180,62 @@ export const StateBadge: React.FC<{ state: RecruitState }> = ({ state }) => {
   )
 }
 
-const StatusCard: React.FC<{ s: TrackStatus; extra?: React.ReactNode }> = ({ s, extra }) => {
+const StatusCard: React.FC<{
+  s: TrackStatus
+  /** More InfoLines */
+  extra?: React.ReactNode
+  /** Shown under the lines */
+  link?: React.ReactNode
+}> = ({ s, extra, link }) => {
   const { t } = useLang()
   return (
     <div className="h-full rounded-card bg-ios-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-lg font-semibold text-ios-label">{t(s.label)}</h4>
+        <h3 className="text-lg font-semibold text-ios-label">{t(s.label)}</h3>
         <StateBadge state={s.state} />
       </div>
-      <dl className="mt-3 space-y-1.5 text-sm text-ios-label2">
-        <InfoLine label={{ zh: '預計開始', en: 'Start' }} value={s.start} />
-        {s.note ? <dd>{t(s.note)}</dd> : null}
-        {extra}
+      <div className="mt-3 space-y-1.5 text-sm text-ios-label2">
+        {s.start || extra ? (
+          <dl className="space-y-1.5">
+            <InfoLine label={{ zh: '預計開始', en: 'Start' }} value={s.start} />
+            {extra}
+          </dl>
+        ) : null}
+        {s.note ? <p>{t(s.note)}</p> : null}
         {!s.start && !s.note && !extra ? (
-          <dd>
+          <p>
             {t({
               zh: '名額與開始時間會在面談時說明，可配合學期安排。',
               en: 'Openings and start dates are discussed at the interview and can follow the semester calendar.',
             })}
-          </dd>
+          </p>
         ) : null}
-      </dl>
+        {link}
+      </div>
     </div>
   )
 }
 
-const GradExtra: React.FC<{ s: GradTrackStatus; funding?: T | null }> = ({ s, funding }) => {
+const GradExtra: React.FC<{ s: GradTrackStatus; funding?: T | null }> = ({ s, funding }) => (
+  <>
+    <InfoLine label={{ zh: '入學方式', en: 'Admission' }} value={s.admission} />
+    <InfoLine label={{ zh: '經驗期待', en: 'Experience' }} value={s.expectation} />
+    <InfoLine label={{ zh: '計畫與經費', en: 'Projects & funding' }} value={funding} />
+  </>
+)
+
+const AdmissionLink: React.FC<{ url: string | null }> = ({ url }) => {
   const { t } = useLang()
-  return (
-    <>
-      <InfoLine label={{ zh: '入學方式', en: 'Admission' }} value={s.admission} />
-      <InfoLine label={{ zh: '經驗期待', en: 'Experience' }} value={s.expectation} />
-      <InfoLine label={{ zh: '計畫與經費', en: 'Projects & funding' }} value={funding} />
-      {s.admissionUrl ? (
-        <a
-          href={s.admissionUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-1 inline-flex items-center gap-1 text-ios-blue hover:opacity-70"
-        >
-          {t({ zh: '系所招生資訊', en: 'Department admissions' })} <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      ) : null}
-    </>
-  )
+  return url ? (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="mt-1 inline-flex items-center gap-1 text-ios-blue hover:opacity-70"
+    >
+      {t({ zh: '系所招生資訊', en: 'Department admissions' })} <ExternalLink className="h-3.5 w-3.5" />
+    </a>
+  ) : null
 }
 
 /** Status panel at the top of each track, with the two main entry points */
@@ -234,7 +245,7 @@ export const RecruitStatus: React.FC<{ kind: ApplyKind; accent: string }> = ({ k
   return (
     <Reveal className="rounded-card border border-ios-sep p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-xl font-semibold text-ios-label">{t({ zh: '本期招募', en: 'Recruiting this term' })}</h3>
+        <h2 className="text-xl font-semibold text-ios-label">{t({ zh: '本期招募', en: 'Recruiting this term' })}</h2>
         <p className="text-xs text-ios-label2">
           {t({ zh: '更新於', en: 'Updated' })} {r.updated}
         </p>
@@ -255,8 +266,12 @@ export const RecruitStatus: React.FC<{ kind: ApplyKind; accent: string }> = ({ k
           />
         ) : (
           <>
-            <StatusCard s={r.master} extra={<GradExtra s={r.master} />} />
-            <StatusCard s={r.phd} extra={<GradExtra s={r.phd} funding={r.phd.funding} />} />
+            <StatusCard s={r.master} extra={<GradExtra s={r.master} />} link={<AdmissionLink url={r.master.admissionUrl} />} />
+            <StatusCard
+              s={r.phd}
+              extra={<GradExtra s={r.phd} funding={r.phd.funding} />}
+              link={<AdmissionLink url={r.phd.admissionUrl} />}
+            />
           </>
         )}
       </div>
@@ -311,7 +326,7 @@ export const TwoSteps: React.FC = () => {
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ios-purple text-sm font-bold text-white">
             {s.n}
           </span>
-          <h4 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h4>
+          <h3 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h3>
           <p className="mt-1 text-sm leading-relaxed text-ios-label2">{t(s.text)}</p>
         </Reveal>
       ))}
@@ -324,7 +339,7 @@ export const TwoSteps: React.FC = () => {
 /* ------------------------------------------------------------------ */
 
 export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> = ({ topic: tp, kind, i }) => {
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
   const open = tp.status === 'open'
   const title = t(tp.title)
   return (
@@ -346,7 +361,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
               </span>
             ))}
           </div>
-          <h4 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h4>
+          <h3 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h3>
           {tp.thrust ? (
             <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t(tp.thrust)} ›
@@ -422,7 +437,7 @@ export const ApplyPanel: React.FC<{
   return (
     <section id="join-apply" className="scroll-mt-28">
       <Reveal className={`rounded-card ${accent} p-8 md:p-10 text-white`}>
-        <h3 className="text-2xl font-bold">{t(title)}</h3>
+        <h2 className="text-2xl font-bold">{t(title)}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">{t(text)}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a

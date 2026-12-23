@@ -4,6 +4,7 @@
  */
 import React from 'react'
 import AudienceGateway from './audience/AudienceGateway'
+import LatestNews from './news/LatestNews'
 import { Reveal } from './motion/primitives'
 import { Chapter, HeroZoom, ScrubStatement, StatsRow, ThemeChapters } from './home/HomeScenes'
 import { useLang } from '../lib/i18n'
@@ -67,6 +68,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       />
       <ThemeChapters chapters={chapters} onNavigate={onNavigate} />
       <StatsRow />
+      <LatestNews />
       <section className="container mx-auto max-w-5xl px-4 pb-24">
         <Reveal>
           <h2 className="text-center text-4xl md:text-5xl font-bold tracking-tight text-ios-label">

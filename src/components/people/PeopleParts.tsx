@@ -11,14 +11,13 @@ import { ROLE_LABEL, Role, Member, alumni, collaborators, members, pi } from '..
 import { RecruitState, STATE_LABEL, recruitment } from '../../data/recruitment'
 import { thrusts } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
-import { to } from '../../lib/sections'
 
 const SectionTitle: React.FC<{ eyebrow: T; title: T; note?: T }> = ({ eyebrow, title, note }) => {
   const { t } = useLang()
   return (
     <Reveal>
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-purple">{t(eyebrow)}</p>
-      <h3 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">{t(title)}</h3>
+      <h2 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">{t(title)}</h2>
       {note ? <p className="mt-2 max-w-3xl text-ios-label2">{t(note)}</p> : null}
     </Reveal>
   )
@@ -29,7 +28,7 @@ const SectionTitle: React.FC<{ eyebrow: T; title: T; note?: T }> = ({ eyebrow, t
 /* ------------------------------------------------------------------ */
 
 export const PIProfile: React.FC = () => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const links = [
     pi.scholarUrl && { href: pi.scholarUrl, label: 'Google Scholar', icon: GraduationCap },
     pi.orcidUrl && { href: pi.orcidUrl, label: 'ORCID', icon: ExternalLink },
@@ -49,9 +48,9 @@ export const PIProfile: React.FC = () => {
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ios-label2">
               {t({ zh: '主持人', en: 'Principal Investigator' })}
             </p>
-            <h4 className="mt-1 text-2xl font-semibold text-ios-label md:text-3xl">
+            <h2 className="mt-1 text-2xl font-semibold text-ios-label md:text-3xl">
               {pi.name} <span className="text-ios-label2">{pi.nameZh}</span>
-            </h4>
+            </h2>
             <ul className="mt-2 space-y-0.5 text-sm text-ios-label2">
               {pi.positions.map((p) => (
                 <li key={t(p)}>{t(p)}</li>
@@ -105,9 +104,9 @@ export const PIProfile: React.FC = () => {
 
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div>
-            <h5 className="inline-flex items-center gap-2 font-semibold text-ios-label">
+            <h3 className="inline-flex items-center gap-2 font-semibold text-ios-label">
               <BookOpen className="h-4 w-4 text-ios-purple" /> {t({ zh: '學經歷', en: 'Education & positions' })}
-            </h5>
+            </h3>
             <ol className="mt-3 space-y-3 border-l border-ios-sep pl-4">
               {pi.timeline.map((tl) => (
                 <li key={t(tl.years) + t(tl.role)} className="relative">
@@ -120,9 +119,9 @@ export const PIProfile: React.FC = () => {
             </ol>
           </div>
           <div>
-            <h5 className="inline-flex items-center gap-2 font-semibold text-ios-label">
+            <h3 className="inline-flex items-center gap-2 font-semibold text-ios-label">
               <Award className="h-4 w-4 text-ios-orange" /> {t({ zh: '重要獲獎', en: 'Selected honors' })}
-            </h5>
+            </h3>
             <ul className="mt-3 space-y-3">
               {pi.honors.map((h) => (
                 <li key={t(h.text)} className="flex gap-3 text-sm">
@@ -197,7 +196,7 @@ const MemberCard: React.FC<{ m: Member & { next?: T }; i: number }> = ({ m, i })
 }
 
 export const Team: React.FC = () => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   return (
   <section id="people-team" className="scroll-mt-28">
     <SectionTitle eyebrow={{ zh: '團隊', en: 'Team' }} title={{ zh: '成員', en: 'Members' }} />
@@ -205,7 +204,7 @@ export const Team: React.FC = () => {
       <div className="mt-6 space-y-8">
         {ROLE_ORDER.filter((r) => members.some((m) => m.role === r)).map((r) => (
           <div key={r}>
-            <h4 className="mb-3 text-lg font-semibold text-ios-label">{t(ROLE_LABEL[r])}</h4>
+            <h3 className="mb-3 text-lg font-semibold text-ios-label">{t(ROLE_LABEL[r])}</h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {members
                 .filter((m) => m.role === r)
@@ -291,7 +290,7 @@ const STATE_STYLE: Record<RecruitState, string> = {
 }
 
 export const OpenPositions: React.FC = () => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   const rows: { label: T; s: { state: RecruitState; start: T | null }; href: string }[] = [
     { label: { zh: '大學部專題生', en: 'Undergraduate projects' }, s: recruitment.undergrad, href: to('/join/undergrad') },
     { label: { zh: '碩士班', en: 'Master’s students' }, s: recruitment.master, href: to('/join/graduate') },
@@ -311,7 +310,7 @@ export const OpenPositions: React.FC = () => {
               <span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[r.s.state]}`}>
                 {t(STATE_LABEL[r.s.state])}
               </span>
-              <h4 className="mt-3 font-semibold text-ios-label">{t(r.label)}</h4>
+              <h3 className="mt-3 font-semibold text-ios-label">{t(r.label)}</h3>
               {r.s.start ? (
                 <p className="mt-1 text-sm text-ios-label2">
                   {t({ zh: '開始時間：', en: 'Start: ' })}

@@ -2,30 +2,39 @@
  * Language switching (中文 / English).
  *
  * Text that differs by language is written as { zh: '…', en: '…' }; a plain string is used
- * for both languages (names, DOIs, paper titles). Call `t(value)` to pick the current one.
+ * for both languages (names, DOIs, paper titles). Call `t(value)` to pick the current one,
+ * and `to('/research')` for an in-site link that stays in the current language.
  *
- * Starting language, in order: ?lang=en / ?lang=zh in the URL (handy for sharing with
- * international collaborators) → the visitor's last choice → the browser language.
+ * The URL decides the language: /en/… is English, everything else is Chinese. A link therefore
+ * always opens in the language it was shared in, also after changing page or reloading.
  */
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import React, { createContext, useContext, useEffect, useMemo } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+import { BASE, Lang, langOfPath, pathInLang } from './sections'
 
-export type Lang = 'zh' | 'en'
+export type { Lang }
 export type Bi = { zh: string; en: string }
 /** A string shown in both languages, or a { zh, en } pair */
 export type T = string | Bi
 
 const STORAGE_KEY = 'lang'
 
-function initialLang(): Lang {
+/** The language the visitor picked earlier, if any */
+export function savedLang(): Lang | null {
   try {
-    const q = new URLSearchParams(window.location.search).get('lang')
-    if (q === 'en' || q === 'zh') return q
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === 'en' || saved === 'zh') return saved
+    const v = localStorage.getItem(STORAGE_KEY)
+    return v === 'en' || v === 'zh' ? v : null
   } catch {
-    /* storage unavailable */
+    return null
   }
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en'
+}
+
+export function saveLang(l: Lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, l)
+  } catch {
+    /* storage unavailable: the URL still carries the language */
+  }
 }
 
 /** Pick the text for a language */
@@ -33,36 +42,25 @@ export const pick = (v: T, lang: Lang): string => (typeof v === 'string' ? v : v
 
 interface LangContextValue {
   lang: Lang
+  /** Show this page in another language and remember the choice */
   setLang: (l: Lang) => void
-  toggle: () => void
   /** Text for the current language */
   t: (v: T) => string
+  /** Full link for an in-site path in the current language: '/research' → '/kswang-lab/en/research/' */
+  to: (path: string) => string
 }
 
 const LangContext = createContext<LangContextValue>({
   lang: 'zh',
   setLang: () => {},
-  toggle: () => {},
   t: (v) => pick(v, 'zh'),
+  to: (path) => BASE + pathInLang(path, 'zh'),
 })
 
 export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Lang>(initialLang)
-
-  const setLang = useCallback((l: Lang) => {
-    setLangState(l)
-    try {
-      localStorage.setItem(STORAGE_KEY, l)
-      // Keep a shared ?lang= link in step with the choice, so a reload keeps it
-      const url = new URL(window.location.href)
-      if (url.searchParams.has('lang')) {
-        url.searchParams.set('lang', l)
-        window.history.replaceState(window.history.state, '', url)
-      }
-    } catch {
-      /* storage or history unavailable */
-    }
-  }, [])
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const lang = langOfPath(pathname)
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'
@@ -71,11 +69,14 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const value = useMemo<LangContextValue>(
     () => ({
       lang,
-      setLang,
-      toggle: () => setLang(lang === 'zh' ? 'en' : 'zh'),
-      t: (v: T) => pick(v, lang),
+      setLang: (l) => {
+        saveLang(l)
+        if (l !== lang) navigate(pathInLang(pathname, l), { replace: true })
+      },
+      t: (v) => pick(v, lang),
+      to: (path) => BASE + pathInLang(path, lang),
     }),
-    [lang, setLang],
+    [lang, pathname, navigate],
   )
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

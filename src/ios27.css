@@ -111,10 +111,12 @@ button, a { transition-timing-function: var(--ease-ios); }
 .text-white.bg-ios-pink { background-color: #d30f45; }
 .text-white.bg-ios-indigo { background-color: #4f46c8; }
 
-/* Light mode: secondary grey and blue text were about 3.2–3.5:1; darkened to pass 4.5:1,
+/* Light mode: secondary grey, blue, pink and purple text were about 3.2–3.7:1; darkened to pass 4.5:1,
    including on the grey chip fills. Dark mode keeps the system values. */
 :root:not(.dark) { --labels-secondary: rgba(60, 60, 67, 0.78); }
 html:not(.dark) .text-ios-blue { color: #0066cc; }
+html:not(.dark) .text-ios-pink { color: #c70d40; }
+html:not(.dark) .text-ios-purple { color: #8a2eae; }
 
 /* Inside those filled blocks: translucent white text and buttons fell to 3.6–4.1:1 */
 .text-white[class*="bg-ios-"] [class*="text-white/"] { color: #fff; }

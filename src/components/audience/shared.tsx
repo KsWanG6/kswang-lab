@@ -49,7 +49,7 @@ export const Block: React.FC<{ title: T; note?: T; children: React.ReactNode }> 
   return (
   <section>
     <Reveal>
-      <h3 className="text-2xl font-semibold text-ios-label">{t(title)}</h3>
+      <h2 className="text-2xl font-semibold text-ios-label">{t(title)}</h2>
       {note ? <p className="mt-2 text-ios-label2">{t(note)}</p> : null}
     </Reveal>
     <div className="mt-6">{children}</div>
@@ -76,7 +76,7 @@ export const FeatureCard: React.FC<{
     >
       <Icon className="h-5 w-5" />
     </span>
-    <h4 className="mt-4 text-lg font-semibold text-ios-label">{t(title)}</h4>
+    <h3 className="mt-4 text-lg font-semibold text-ios-label">{t(title)}</h3>
     <p className="mt-2 text-sm leading-relaxed text-ios-label2">{t(text)}</p>
     {tags && tags.length > 0 ? (
       <div className="mt-4 flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export const Steps: React.FC<{ steps: { title: T; text: T }[]; accent?: string }
         >
           {i + 1}
         </span>
-        <h4 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h4>
+        <h3 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h3>
         <p className="mt-1 text-sm leading-relaxed text-ios-label2">{t(s.text)}</p>
       </Reveal>
       </li>
@@ -126,7 +126,7 @@ export const Faq: React.FC<{ items: { q: T; a: T }[] }> = ({ items }) => {
       <details key={t(it.q)} className="group px-5 py-4">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ios-label">
           {t(it.q)}
-          <span className="text-ios-label3 transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+          <span aria-hidden="true" className="text-ios-label3 transition-transform group-open:rotate-45 text-xl leading-none">+</span>
         </summary>
         <p className="mt-3 text-sm leading-relaxed text-ios-label2">{t(it.a)}</p>
       </details>

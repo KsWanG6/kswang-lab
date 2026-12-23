@@ -15,6 +15,7 @@ import {
   useScroll,
   useTransform,
 } from 'motion/react'
+import { stats } from '../../data/stats'
 import { useLang } from '../../lib/i18n'
 import { CountUp, EASE, Reveal } from '../motion/primitives'
 import { ScienceCanvas } from '../science/ScienceCanvas'
@@ -340,9 +341,9 @@ export const StatsRow: React.FC = () => {
   <section className="container mx-auto max-w-5xl px-6 py-24">
     <div className="grid gap-10 text-center md:grid-cols-3">
       {[
-        [42, t({ zh: 'SCI 期刊論文（2014–2026）', en: 'SCI journal papers, 2014–2026' })],
-        [15, 'h-index'],
-        [5, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
+        [stats.papers, t({ zh: `SCI 期刊論文（${stats.firstYear}–${stats.lastYear}）`, en: `SCI journal papers, ${stats.firstYear}–${stats.lastYear}` })],
+        [stats.hIndex, 'h-index'],
+        [stats.patents, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
       ].map(([n, label], i) => (
         <Reveal key={String(label)} delay={i * 0.12}>
           <p className="text-7xl md:text-8xl font-bold tracking-tight text-ios-label tabular-nums">

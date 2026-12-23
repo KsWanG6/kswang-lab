@@ -4,7 +4,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import stylePlugin from 'esbuild-style-plugin'
 import autoprefixer from 'autoprefixer'
 import tailwindcss from 'tailwindcss'
-import { PAGES, SITE } from './pages.mjs'
+import { NOT_FOUND, SITE, pages } from './pages.mjs'
 
 const args = process.argv.slice(2)
 const isProd = args[0] === '--production'
@@ -18,6 +18,14 @@ const ORIGIN = isProd ? SITE.origin : 'http://localhost:8000'
 const SITE_URL = ORIGIN + BASE
 
 await rimraf('dist')
+
+/** Paper, patent and h-index counts, from the same data the pages show */
+async function loadStats() {
+  const { outputFiles } = await esbuild.build({ entryPoints: ['src/data/stats.ts'], bundle: true, write: false, format: 'esm' })
+  const { stats } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`)
+  return stats
+}
+const PAGES = pages(await loadStats())
 
 /**
  * @type {esbuild.BuildOptions}
@@ -55,37 +63,45 @@ const esbuildOpts = {
 }
 
 /* ------------------------------------------------------------------ */
-/* One HTML file per page, so every URL works on reload and can be     */
-/* indexed and shared with its own title, description and preview.     */
+/* One HTML file per page and language, so every URL works on reload   */
+/* and can be indexed and shared with its own title and description.   */
 /* ------------------------------------------------------------------ */
+
+const LANGS = [
+  { id: 'zh', prefix: '', html: 'zh-Hant', og: 'zh_TW' },
+  { id: 'en', prefix: '/en', html: 'en', og: 'en_US' },
+]
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-function pageHead(page) {
-  const url = `${SITE_URL}${page.path === '/' ? '/' : `${page.path}/`}`
-  const description = `${page.description.zh} ${page.description.en}`
+/** Folder of a page inside the site: '/', '/research/', '/en/', '/en/research/' */
+const folder = (page, lang) => `${lang.prefix}${page.path === '/' ? '' : page.path}/`
+
+function pageHead(page, lang) {
+  const url = SITE_URL + folder(page, lang)
+  const title = page.title[lang.id]
+  const description = page.description[lang.id]
   const image = `${SITE_URL}/${SITE.image.file}`
   const tags = [
-    `<title>${esc(page.title)}</title>`,
+    `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<link rel="alternate" hreflang="zh-Hant" href="${url}?lang=zh" />`,
-    `<link rel="alternate" hreflang="en" href="${url}?lang=en" />`,
-    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${SITE_URL}${folder(page, l)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${folder(page, LANGS[0])}" />`,
     `<link rel="icon" href="${BASE}/favicon.png" type="image/png" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="KSWang Lab" />`,
-    `<meta property="og:title" content="${esc(page.title)}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="${SITE.image.width}" />`,
     `<meta property="og:image:height" content="${SITE.image.height}" />`,
     `<meta property="og:image:alt" content="${esc(SITE.image.alt)}" />`,
-    `<meta property="og:locale" content="zh_TW" />`,
-    `<meta property="og:locale:alternate" content="en_US" />`,
+    `<meta property="og:locale" content="${lang.og}" />`,
+    ...LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${l.og}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(page.title)}" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
   ]
@@ -97,23 +113,40 @@ function pageHead(page) {
 
 async function writePages() {
   const template = await readFile('index.html', 'utf8')
-  const render = (page) =>
+  const render = (head, lang, noscript) =>
     template
-      .replace('<!--PAGE_HEAD-->', pageHead(page))
+      .replace('<!--PAGE_HEAD-->', head)
       .replaceAll('%BASE%', BASE)
-      .replace('<!--NOSCRIPT-->', `<noscript><h1>${esc(page.title)}</h1><p>${esc(page.description.zh)}</p><p>${esc(page.description.en)}</p></noscript>`)
+      .replace('%LANG%', lang.html)
+      .replace('<!--NOSCRIPT-->', `<noscript>${noscript}</noscript>`)
 
-  for (const page of PAGES) {
-    const dir = page.path === '/' ? 'dist' : `dist${page.path}`
-    await mkdir(dir, { recursive: true })
-    await writeFile(`${dir}/index.html`, render(page))
+  for (const lang of LANGS) {
+    for (const page of PAGES) {
+      const dir = `dist${folder(page, lang)}`
+      await mkdir(dir, { recursive: true })
+      const noscript = `<h1>${esc(page.title[lang.id])}</h1><p>${esc(page.description[lang.id])}</p>`
+      await writeFile(`${dir}index.html`, render(pageHead(page, lang), lang, noscript))
+    }
   }
-  // Unknown paths: GitHub Pages serves 404.html, and the app sends the visitor to the home page
-  await writeFile('dist/404.html', render(PAGES[0]))
+
+  // Unknown addresses: GitHub Pages serves 404.html and the app shows its "page not found" page.
+  // One file covers both languages, so its texts carry both.
+  const both = (v) => esc(`${v.zh} / ${v.en}`)
+  const notFoundHead = [
+    `<title>${both(NOT_FOUND.title)}</title>`,
+    `<meta name="robots" content="noindex" />`,
+    `<link rel="icon" href="${BASE}/favicon.png" type="image/png" />`,
+  ].join('\n    ')
+  await writeFile(
+    'dist/404.html',
+    render(notFoundHead, LANGS[0], `<h1>${both(NOT_FOUND.title)}</h1><p>${both(NOT_FOUND.description)}</p><p><a href="${BASE}/">KSWang Lab</a></p>`),
+  )
 
   const today = new Date().toISOString().slice(0, 10)
-  const urls = PAGES.map(
-    (p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : `${p.path}/`}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`,
+  const urls = LANGS.flatMap((lang) =>
+    PAGES.map(
+      (p) => `  <url><loc>${SITE_URL}${folder(p, lang)}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`,
+    ),
   )
   await writeFile(
     'dist/sitemap.xml',

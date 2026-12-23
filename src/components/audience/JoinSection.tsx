@@ -12,9 +12,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { AudiencePage, Block, Faq, FeatureCard, Steps } from './shared'
 import { ApplyPanel, RecruitStatus, TopicCard, TwoSteps } from './JoinParts'
 import { firstWeeks, recruitment, topics } from '../../data/recruitment'
+import { stats } from '../../data/stats'
+import type { JoinTrack } from '../../lib/sections'
 import { T, useLang } from '../../lib/i18n'
-
-export type JoinTrack = 'undergrad' | 'graduate'
 
 interface JoinSectionProps {
   /** Which track to show */
@@ -282,8 +282,8 @@ const Graduate: React.FC = () => {
             i={0}
             title={{ zh: '穩定的論文產出', en: 'Steady publication record' }}
             text={{
-              zh: '2014–2026 年累積 42 篇 SCI 期刊論文（h-index 15），4 篇獲選期刊封面，並取得 5 項中華民國專利。',
-              en: '42 SCI journal papers from 2014–2026 (h-index 15), four journal covers and five Taiwan patents.',
+              zh: `${stats.firstYear}–${stats.lastYear} 年累積 ${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}），${stats.covers} 篇獲選期刊封面，並取得 ${stats.patents} 項中華民國專利。`,
+              en: `${stats.papers} SCI journal papers from ${stats.firstYear}–${stats.lastYear} (h-index ${stats.hIndex}), ${stats.covers} journal covers and ${stats.patents} Taiwan patents.`,
             }}
             tint="bg-ios-orange"
           />

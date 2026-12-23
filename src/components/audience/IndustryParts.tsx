@@ -20,7 +20,6 @@ import {
   industryPatents,
   industryStatus,
 } from '../../data/industry'
-import { to } from '../../lib/sections'
 
 /* ------------------------------------------------------------------ */
 /* Email                                                               */
@@ -86,7 +85,7 @@ export const IndustryStatusPanel: React.FC = () => {
     <Reveal className="rounded-card border border-ios-sep p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <h3 className="text-xl font-semibold text-ios-label">{t({ zh: '合作洽詢', en: 'Collaboration inquiries' })}</h3>
+          <h2 className="text-xl font-semibold text-ios-label">{t({ zh: '合作洽詢', en: 'Collaboration inquiries' })}</h2>
           <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[s.state]}`}>
             {t(INDUSTRY_STATE_LABEL[s.state])}
           </span>
@@ -95,22 +94,20 @@ export const IndustryStatusPanel: React.FC = () => {
           {t({ zh: '更新於', en: 'Updated' })} {s.updated}
         </p>
       </div>
-      <dl className="mt-3 space-y-1.5 text-sm text-ios-label2">
-        {hasLines ? (
-          <>
-            <InfoLine label={{ zh: '回覆時間', en: 'Response time' }} value={s.responseTime} />
-            <InfoLine label={{ zh: '本期量能', en: 'Capacity' }} value={s.capacity} />
-            <InfoLine label={{ zh: '簽約單位', en: 'Contracting party' }} value={s.contractor} />
-          </>
-        ) : (
-          <dd>
-            {t({
-              zh: '來信簡述需求即可，不需事先準備完整規格；需要保密的內容可在簽署 NDA 後再討論。',
-              en: 'A short description of your need is enough — no full specification required. Confidential details can wait until an NDA is signed.',
-            })}
-          </dd>
-        )}
-      </dl>
+      {hasLines ? (
+        <dl className="mt-3 space-y-1.5 text-sm text-ios-label2">
+          <InfoLine label={{ zh: '回覆時間', en: 'Response time' }} value={s.responseTime} />
+          <InfoLine label={{ zh: '本期量能', en: 'Capacity' }} value={s.capacity} />
+          <InfoLine label={{ zh: '簽約單位', en: 'Contracting party' }} value={s.contractor} />
+        </dl>
+      ) : (
+        <p className="mt-3 text-sm text-ios-label2">
+          {t({
+            zh: '來信簡述需求即可，不需事先準備完整規格；需要保密的內容可在簽署 NDA 後再討論。',
+            en: 'A short description of your need is enough — no full specification required. Confidential details can wait until an NDA is signed.',
+          })}
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button"
@@ -157,7 +154,7 @@ export const FilterChips: React.FC<{
             }`}
           >
             {o ? t(INDUSTRY_LABEL[o]) : t({ zh: '全部', en: 'All' })}
-            {o ? <span className="ml-1 opacity-60">{counts[o] ?? 0}</span> : null}
+            {o ? <span className="ml-1 font-normal">{counts[o] ?? 0}</span> : null}
           </button>
         )
       })}
@@ -176,7 +173,7 @@ const MATURITY_STYLE: Record<Maturity, string> = {
 }
 
 export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, i }) => {
-  const { t, lang } = useLang()
+  const { t, lang, to } = useLang()
   const title = t(tc.title)
   return (
     <Reveal delay={(i % 2) * 0.08} className="h-full">
@@ -193,7 +190,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
               </span>
             ))}
           </div>
-          <h4 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h4>
+          <h3 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h3>
           {tc.thrust ? (
             <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t({ zh: '未來研究', en: 'Future research · ' })}
@@ -290,7 +287,7 @@ export const InquiryPanel: React.FC = () => {
   return (
     <section id="industry-contact" className="scroll-mt-28">
       <Reveal className="rounded-card bg-ios-pink p-8 text-white md:p-10">
-        <h3 className="text-2xl font-bold">{t({ zh: '有合作想法？', en: 'Have a collaboration in mind?' })}</h3>
+        <h2 className="text-2xl font-bold">{t({ zh: '有合作想法？', en: 'Have a collaboration in mind?' })}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({
             zh: '信件範本已列好要說明的項目：產品背景、想解決的問題、合作方式與時程。簡單寫幾句就好，我們了解後會安排會議討論。',

@@ -11,13 +11,14 @@ import { AudiencePage, Block, Faq, Steps } from './shared'
 import { Reveal } from '../motion/primitives'
 import { FilterChips, IndustryStatusPanel, InquiryPanel, PatentList, TechCard } from './IndustryParts'
 import { INDUSTRIES, Industry, collaborationModes, industryStatus, technologies } from '../../data/industry'
+import { stats } from '../../data/stats'
 import { T, useLang } from '../../lib/i18n'
 
-const stats: [string, T][] = [
-  ['42', { zh: 'SCI 期刊論文（2014–2026）', en: 'SCI papers (2014–2026)' }],
-  ['15', 'h-index'],
-  ['5', { zh: '中華民國發明專利', en: 'Taiwan invention patents' }],
-  ['4', { zh: '期刊封面論文', en: 'Journal covers' }],
+const statTiles: [string, T][] = [
+  [String(stats.papers), { zh: `SCI 期刊論文（${stats.firstYear}–${stats.lastYear}）`, en: `SCI papers (${stats.firstYear}–${stats.lastYear})` }],
+  [String(stats.hIndex), 'h-index'],
+  [String(stats.patents), { zh: '中華民國發明專利', en: 'Taiwan invention patents' }],
+  [String(stats.covers), { zh: '期刊封面論文', en: 'Journal covers' }],
 ]
 
 const IndustrySection: React.FC = () => {
@@ -48,7 +49,7 @@ const IndustrySection: React.FC = () => {
       <IndustryStatusPanel />
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {stats.map(([n, label]) => (
+        {statTiles.map(([n, label]) => (
           <div key={n + t(label)} className="rounded-card bg-ios-card p-5 text-center">
             <p className="text-3xl font-extrabold text-ios-label">{n}</p>
             <p className="mt-1 text-xs text-ios-label2">{t(label)}</p>
@@ -85,9 +86,9 @@ const IndustrySection: React.FC = () => {
               ) : null}
               {developing.length ? (
                 <div>
-                  <h4 className="text-lg font-semibold text-ios-label">
+                  <h3 className="text-lg font-semibold text-ios-label">
                     {t({ zh: '開發中・歡迎共同開發', en: 'In development · co-development welcome' })}
-                  </h4>
+                  </h3>
                   <p className="mt-1 text-sm text-ios-label2">
                     {t({
                       zh: '來自實驗室的未來研究主軸，適合想及早參與、共同定義規格的合作夥伴。',
@@ -120,7 +121,7 @@ const IndustrySection: React.FC = () => {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {collaborationModes.map((m, i) => (
             <Reveal key={m.id} delay={(i % 3) * 0.08} className="h-full rounded-card bg-ios-card p-5">
-              <h4 className="font-semibold text-ios-label">{t(m.title)}</h4>
+              <h3 className="font-semibold text-ios-label">{t(m.title)}</h3>
               <dl className="mt-2 space-y-2 text-sm leading-relaxed">
                 <div>
                   <dt className="font-medium text-ios-label">{t({ zh: '適合', en: 'Best for' })}</dt>

@@ -43,12 +43,15 @@ export const SITE = {
   }),
 }
 
-/** Every page of the site. The first entry is the home page. */
-export const PAGES = [
+/**
+ * Every page of the site, each written once in Chinese (/research/) and once in English
+ * (/en/research/). The first entry is the home page. `stats` comes from src/data/stats.ts.
+ */
+export const pages = (stats) => [
   {
     path: '/',
     priority: '1.0',
-    title: 'KSWang Lab · SERS 光電感測、奈米材料與高分子界面',
+    title: { zh: 'KSWang Lab · SERS 光電感測、奈米材料與高分子界面', en: 'KSWang Lab · SERS, Nanomaterials & Polymer Interfaces' },
     description: {
       zh: '明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。',
       en: 'Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials.',
@@ -57,7 +60,7 @@ export const PAGES = [
   {
     path: '/research',
     priority: '0.9',
-    title: '研究 Research · KSWang Lab',
+    title: { zh: '研究 · KSWang Lab', en: 'Research · KSWang Lab' },
     description: {
       zh: '三個未來研究主軸（MXene@MIP 感測、COF-MIP 光電化學晶片、COF 固態電解質）與五個研究領域。',
       en: 'Three future research thrusts (MXene@MIP sensing, COF-MIP photoelectrochemical chips, COF solid electrolytes) and five research areas.',
@@ -66,7 +69,7 @@ export const PAGES = [
   {
     path: '/people',
     priority: '0.8',
-    title: '成員 People · KSWang Lab',
+    title: { zh: '成員 · KSWang Lab', en: 'People · KSWang Lab' },
     description: {
       zh: '主持人王冠勛博士的學經歷、研究興趣與獲獎，以及實驗室成員與招募職缺。',
       en: 'Dr. Kuan-Syun Wang’s education, research interests and honors, plus lab members and open positions.',
@@ -75,16 +78,16 @@ export const PAGES = [
   {
     path: '/publications',
     priority: '0.8',
-    title: '發表 Publications · KSWang Lab',
+    title: { zh: '發表 · KSWang Lab', en: 'Publications · KSWang Lab' },
     description: {
-      zh: '42 篇 SCI 期刊論文（h-index 15）、5 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。',
-      en: '42 SCI journal papers (h-index 15), 5 Taiwan patents, conference papers and honors, searchable by topic and author role.',
+      zh: `${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}）、${stats.patents} 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。`,
+      en: `${stats.papers} SCI journal papers (h-index ${stats.hIndex}), ${stats.patents} Taiwan patents, conference papers and honors, searchable by topic and author role.`,
     },
   },
   {
     path: '/join/undergrad',
     priority: '0.9',
-    title: '大學部專題生招募 Undergraduate Projects · KSWang Lab',
+    title: { zh: '大學部專題生招募 · KSWang Lab', en: 'Undergraduate Projects · KSWang Lab' },
     description: {
       zh: '大學部專題生招募：開放題目、前四週安排、常見問題與信件範本。',
       en: 'Undergraduate research projects: open topics, your first four weeks, FAQ and an email template.',
@@ -93,7 +96,7 @@ export const PAGES = [
   {
     path: '/join/graduate',
     priority: '0.9',
-    title: '碩博士班招募 Master’s & PhD · KSWang Lab',
+    title: { zh: '碩博士班招募 · KSWang Lab', en: 'Master’s & PhD · KSWang Lab' },
     description: {
       zh: '碩士／博士班研究生招募：申請兩步驟、開放題目、入門安排與常見問題。',
       en: 'Master’s and PhD positions: how to apply, open topics, your first weeks and FAQ.',
@@ -102,7 +105,7 @@ export const PAGES = [
   {
     path: '/industry',
     priority: '0.8',
-    title: '產學合作 Industry Collaboration · KSWang Lab',
+    title: { zh: '產學合作 · KSWang Lab', en: 'Industry Collaboration · KSWang Lab' },
     description: {
       zh: '產學合作：SERS／電化學快篩晶片、檢測基板、功能性塗層與儲能材料，均有論文或專利支持。',
       en: 'Industry collaboration: SERS/electrochemical test chips, sensing substrates, functional coatings and energy materials, backed by papers and patents.',
@@ -111,7 +114,7 @@ export const PAGES = [
   {
     path: '/news',
     priority: '0.6',
-    title: '最新消息 News · KSWang Lab',
+    title: { zh: '最新消息 · KSWang Lab', en: 'News · KSWang Lab' },
     description: {
       zh: '實驗室最新消息：招生、新研究方向、論文、專利與獲獎。',
       en: 'Lab news: recruiting, new research, papers, patents and awards.',
@@ -120,10 +123,16 @@ export const PAGES = [
   {
     path: '/contact',
     priority: '0.5',
-    title: '聯絡 Contact · KSWang Lab',
+    title: { zh: '聯絡 · KSWang Lab', en: 'Contact · KSWang Lab' },
     description: {
       zh: '聯絡王冠勛博士：kuansyunwang@gmail.com。',
       en: 'Contact Dr. Kuan-Syun Wang: kuansyunwang@gmail.com.',
     },
   },
 ]
+
+/** Served by GitHub Pages for any address that matches no file */
+export const NOT_FOUND = {
+  title: { zh: '找不到頁面 · KSWang Lab', en: 'Page not found · KSWang Lab' },
+  description: { zh: '網址可能打錯了，或頁面已經移動。', en: 'The address may be mistyped, or the page may have moved.' },
+}

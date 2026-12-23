@@ -78,7 +78,8 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
   </button>
 )
 
-export const PaperCard: React.FC<{ p: Publication; i?: number }> = ({ p, i = 0 }) => {
+/** @param heading level of the title: h3 directly under a section title, h4 under a year */
+export const PaperCard: React.FC<{ p: Publication; i?: number; heading?: 'h3' | 'h4' }> = ({ p, i = 0, heading: Heading = 'h4' }) => {
   const { t } = useLang()
   const role = roleOf(p)
   const topics = topicsOf(p)
@@ -95,7 +96,7 @@ export const PaperCard: React.FC<{ p: Publication; i?: number }> = ({ p, i = 0 }
           ) : null}
         </div>
       ) : null}
-      <h4 className="mb-2 font-medium text-ios-label">
+      <Heading className="mb-2 font-medium text-ios-label">
         {p.doi ? (
           <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer" className="transition-colors hover:text-ios-blue">
             <ChemText text={p.title} />
@@ -103,7 +104,7 @@ export const PaperCard: React.FC<{ p: Publication; i?: number }> = ({ p, i = 0 }
         ) : (
           <ChemText text={p.title} />
         )}
-      </h4>
+      </Heading>
       <p className="mb-1 text-sm text-ios-label2">
         <ChemText text={p.journalMeta} />
       </p>
@@ -232,7 +233,7 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
           {TOPICS.filter((x) => topicCounts[x.id]).map((x) => (
             <Chip key={x.id} active={topic === x.id} onClick={() => setTopic(topic === x.id ? null : x.id)}>
               {t(x.label)}
-              <span className="ml-1 opacity-60">{topicCounts[x.id]}</span>
+              <span className="ml-1 font-normal">{topicCounts[x.id]}</span>
             </Chip>
           ))}
         </div>
@@ -240,7 +241,7 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
           {ROLE_FILTERS.filter((r) => roleCounts[r.id]).map((r) => (
             <Chip key={r.id} active={role === r.id} onClick={() => setRole(role === r.id ? null : r.id)}>
               {t(r.label)}
-              <span className="ml-1 opacity-60">{roleCounts[r.id]}</span>
+              <span className="ml-1 font-normal">{roleCounts[r.id]}</span>
             </Chip>
           ))}
         </div>

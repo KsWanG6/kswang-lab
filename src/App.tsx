@@ -5,12 +5,12 @@ import { BASE } from './lib/sections'
 
 export default function App() {
   return (
-    <LangProvider>
-      <BrowserRouter basename={BASE || undefined}>
+    <BrowserRouter basename={BASE || undefined}>
+      <LangProvider>
         <Routes>
           <Route path="*" element={<HomePage />} />
         </Routes>
-      </BrowserRouter>
-    </LangProvider>
+      </LangProvider>
+    </BrowserRouter>
   )
 }
