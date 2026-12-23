@@ -10,8 +10,10 @@
  * They are schematics: sizes, speeds and curves are illustrative, not measured data.
  */
 import type { T } from '../../lib/i18n'
+import sersFilm from '../../assets/films/sers.mp4'
+import sersPoster from '../../assets/films/sers.jpg'
 
-export type SceneId = 'sers' | 'nanoislands' | 'dendrimer' | 'mip' | 'pec' | 'ion'
+export type SceneId = 'sers' | 'sers3d' | 'nanoislands' | 'dendrimer' | 'mip' | 'pec' | 'ion'
 
 /** What a scene gets to draw with */
 export interface Pen {
@@ -26,6 +28,8 @@ export interface Scene {
   /** Second shown when motion is reduced */
   still: number
   caption: T
+  /** Rendered film shown behind the drawing; `s` is then the film's own time. The poster is its frame at `still` */
+  film?: { src: string; poster: string }
   draw: (p: Pen, s: number) => void
 }
 
@@ -229,6 +233,44 @@ const sers: Scene = {
     label(p, tr({ zh: '雷射', en: 'Laser' }), lx(60) + 22, 60, '#8dffb4')
     label(p, tr({ zh: '熱點', en: 'Hot spots' }), MID, Y + R + 20, '#8dffb4', 'center')
     label(p, tr({ zh: '金奈米粒子', en: 'Au nanoparticles' }), 24, Y + R + 20, GOLD)
+  },
+}
+
+/** Position of a Raman shift (cm⁻¹) on the read-out, which spans 600–1800 cm⁻¹ */
+const shift = (cm: number) => (cm - 600) / 1200
+/**
+ * SERS bands of 4-mercaptobenzoic acid, the molecule in the film: [cm⁻¹, height]. The two ring modes
+ * near 1080 and 1590 dominate. Positions are typical values; heights and widths are illustrative.
+ */
+const MBA: [number, number][] = [[845, 0.1], [1080, 0.7], [1180, 0.12], [1400, 0.14], [1590, 0.66]]
+
+/**
+ * The same story as a Blender film (scripts/blender/sers.py) with the spectrum and labels drawn live
+ * on top. The timing of `signal` mirrors settled() in that script: change both together.
+ */
+const sers3d: Scene = {
+  size: [480, 300],
+  still: 5,
+  caption: sers.caption,
+  film: { src: sersFilm, poster: sersPoster },
+  draw: (p, s) => {
+    const { c, k, tr } = p
+    const signal =
+      [0, 1, 2].reduce((a, i) => a + (ramp(s, 0.8 + i * 0.8, 2.4 + i * 0.8) * (1 - ramp(s, 6.4, 7.8))) ** 3, 0) / 3
+    readout(
+      p,
+      [16, 12, 176, 102],
+      // The unit does not fit beside the title on phones
+      tr({ zh: 'SERS 光譜', en: 'SERS spectrum' }) + (k > 0.85 ? ' (cm⁻¹)' : ''),
+      (u) => 0.05 + 0.012 * Math.sin(u * 90 + s * 9) + signal * MBA.reduce((a, [cm, h]) => a + h * peak(u, shift(cm), 0.014), 0),
+      CYAN,
+    )
+    c.globalAlpha = signal
+    for (const cm of [1080, 1590]) label(p, String(cm), 26 + shift(cm) * 156, 47, CYAN, 'center', 11)
+    c.globalAlpha = 1
+    label(p, tr({ zh: '雷射', en: 'Laser' }), 352, 46, '#8dffb4')
+    label(p, tr({ zh: '熱點', en: 'Hot spots' }), 261, 277, '#8dffb4', 'center')
+    label(p, tr({ zh: '金奈米粒子', en: 'Au nanoparticles' }), 24, 277, GOLD)
   },
 }
 
@@ -628,4 +670,4 @@ const ion: Scene = {
   },
 }
 
-export const SCENES: Record<SceneId, Scene> = { sers, nanoislands, dendrimer, mip, pec, ion }
+export const SCENES: Record<SceneId, Scene> = { sers, sers3d, nanoislands, dendrimer, mip, pec, ion }

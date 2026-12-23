@@ -43,6 +43,7 @@ const esbuildOpts = {
     '.png': 'file',
     '.svg': 'file',
     '.jpg': 'file',
+    '.mp4': 'file',
   },
   plugins: [
     stylePlugin({

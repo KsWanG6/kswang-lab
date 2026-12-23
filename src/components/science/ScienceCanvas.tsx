@@ -2,6 +2,7 @@
  * ScienceCanvas
  * Plays one schematic animation from scenes.ts, filling its parent (which must be positioned).
  * - Runs only while it is on screen and visible, so hidden scenes cost nothing
+ * - A scene with a film plays it underneath and draws only the labels and curves on top
  * - Has a pause button; with reduced motion it shows a single still picture instead
  */
 import React, { useEffect, useRef, useState } from 'react'
@@ -14,16 +15,18 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
   const reduce = useReducedMotion()
   const { t, lang } = useLang()
   const ref = useRef<HTMLCanvasElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
   /** Scene time in seconds, starting just as things begin to happen; survives pausing and language changes */
   const clock = useRef(1.5)
   const [paused, setPaused] = useState(false)
-  const { caption } = SCENES[scene]
+  const { caption, film } = SCENES[scene]
 
   useEffect(() => {
     const canvas = ref.current
     const c = canvas?.getContext('2d')
     if (!canvas || !c) return
     const { size, still, draw } = SCENES[scene]
+    const v = video.current
     let raf = 0
     let last = 0
     let seen = false
@@ -38,12 +41,18 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
         canvas.height = Math.round(h * dpr)
       }
       c.setTransform(dpr, 0, 0, dpr, 0, 0)
-      c.fillStyle = BG
-      c.fillRect(0, 0, w, h)
+      if (film) {
+        c.clearRect(0, 0, w, h)
+      } else {
+        c.fillStyle = BG
+        c.fillRect(0, 0, w, h)
+      }
       const k = Math.min(w / size[0], h / size[1])
       c.translate((w - size[0] * k) / 2, (h - size[1] * k) / 2)
       c.scale(k, k)
-      draw({ c, k, tr: t }, reduce ? still : clock.current)
+      // Until the film has a picture its poster shows, which is the scene at `still`
+      const time = v ? (v.readyState < 2 ? still : v.currentTime) : clock.current
+      draw({ c, k, tr: t }, reduce ? still : time)
     }
 
     const tick = (now: number) => {
@@ -52,13 +61,23 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
       const dt = Math.min((now - last) / 1000, 0.1)
       last = now
       // Home chapters that are faded out stay in the viewport but are visibility: hidden
-      if (getComputedStyle(canvas).visibility === 'hidden') return
+      if (getComputedStyle(canvas).visibility === 'hidden') {
+        v?.pause()
+        return
+      }
+      if (v?.paused) {
+        // Browsers may refuse to autoplay (e.g. iPhone low-power mode): offer the play button instead
+        v.play().catch((e) => e.name === 'NotAllowedError' && setPaused(true))
+      }
       clock.current += dt
       paint()
     }
     const sync = () => {
       cancelAnimationFrame(raf)
-      if (!seen || paused || reduce) return
+      if (!seen || paused || reduce) {
+        v?.pause()
+        return
+      }
       last = performance.now()
       raf = requestAnimationFrame(tick)
     }
@@ -81,6 +100,20 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
 
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`} style={{ backgroundColor: BG }}>
+      {film && reduce ? <img src={film.poster} alt="" className="absolute inset-0 h-full w-full object-cover" /> : null}
+      {film && !reduce ? (
+        <video
+          ref={video}
+          src={film.src}
+          poster={film.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : null}
       <canvas ref={ref} role="img" aria-label={t(caption)} className="absolute inset-0 h-full w-full" />
       {reduce ? null : (
         <button

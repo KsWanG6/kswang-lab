@@ -28,7 +28,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         zh: '高靈敏度檢測生物分子與環境汙染物，例如尿毒素與 SARS-CoV-2 S1 蛋白。',
         en: 'Highly sensitive detection of biomolecules and environmental pollutants, such as uremic toxins and SARS‑CoV‑2 S1.',
       }),
-      scene: 'sers',
+      scene: 'sers3d',
       section: 'research',
     },
     {
