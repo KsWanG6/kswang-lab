@@ -6,7 +6,7 @@
  * placeholder. Fill a field in and it appears in the right place.
  */
 import type { T } from '../lib/i18n'
-import imgHero from '../assets/illustrations/hero-sers-3d-card.jpg'
+import imgCof from '../assets/illustrations/cof-photoelectrode-3d.jpg'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
@@ -205,7 +205,7 @@ export const topics: Topic[] = [
       'UV-Vis / IPCE',
       { zh: '薄膜製程', en: 'Thin-film processing' },
     ],
-    image: imgHero,
+    image: imgCof,
     paper: {
       label: 'Flexible electrochemical + Raman biochip for SARS-CoV-2 S1 · Biosens. Bioelectron.',
       doi: '10.1016/j.bios.2024.116021',
