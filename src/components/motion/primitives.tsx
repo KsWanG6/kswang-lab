@@ -1,7 +1,6 @@
 /**
  * Scroll and entrance animation primitives, modelled on apple.com product pages:
  * - Reveal: fade + rise + de-blur when an element enters the viewport (once)
- * - ScrollZoom: element grows from ~90% to full size and fades in as it scrolls into view
  * - ParallaxImage: image drifts slower than the page inside a clipped frame
  * - CountUp: number counts up when first visible
  * Everything renders as plain static markup when the visitor prefers reduced motion.
@@ -41,24 +40,6 @@ export const Reveal: React.FC<RevealProps> = ({ delay = 0, y = 36, margin = '-12
       transition={{ duration: 0.9, ease: EASE, delay }}
       {...(rest as object)}
     >
-      {children}
-    </motion.div>
-  )
-}
-
-export const ScrollZoom: React.FC<{ children: React.ReactNode; className?: string; from?: number }> = ({
-  children,
-  className,
-  from = 0.9,
-}) => {
-  const reduce = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.5'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [from, 1])
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [0.2, 1])
-  if (reduce) return <div className={className}>{children}</div>
-  return (
-    <motion.div ref={ref} className={className} style={{ scale, opacity, transformOrigin: 'center top' }}>
       {children}
     </motion.div>
   )

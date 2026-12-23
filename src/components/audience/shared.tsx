@@ -5,15 +5,11 @@
  */
 import React from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Reveal, ScrollZoom } from '../motion/primitives'
+import { Reveal } from '../motion/primitives'
 import { T, useLang } from '../../lib/i18n'
 
 /** Lab contact email used by every call-to-action on the audience pages */
 export const LAB_EMAIL = 'kuansyunwang@gmail.com'
-
-/** Build a mailto link with a prefilled subject so inquiries are easy to sort */
-export const mailtoWithSubject = (subject: string) =>
-  `mailto:${LAB_EMAIL}?subject=${encodeURIComponent(subject)}`
 
 /** Page wrapper with a bilingual heading */
 export const AudiencePage: React.FC<{
@@ -138,26 +134,3 @@ export const Faq: React.FC<{ items: { q: T; a: T }[] }> = ({ items }) => {
   </Reveal>
   )
 }
-
-/** Closing call-to-action panel */
-export const CallToAction: React.FC<{
-  title: string
-  text: string
-  subject: string
-  button: string
-  accent: string
-}> = ({ title, text, subject, button, accent }) => (
-  <ScrollZoom from={0.88}>
-  <div className={`rounded-card ${accent} p-8 md:p-10 text-white`}>
-    <h3 className="text-2xl font-bold">{title}</h3>
-    <p className="mt-3 max-w-2xl text-white/90 leading-relaxed">{text}</p>
-    <a
-      href={mailtoWithSubject(subject)}
-      className="mt-6 inline-flex items-center rounded-full bg-white px-6 py-3 font-semibold text-black hover:opacity-70 transition-colors"
-    >
-      {button}
-    </a>
-    <p className="mt-3 text-sm text-white/80">或直接寄信至 {LAB_EMAIL}</p>
-  </div>
-  </ScrollZoom>
-)
