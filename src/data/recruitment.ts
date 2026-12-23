@@ -11,7 +11,7 @@ import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
 import imgNanoarray from '../assets/illustrations/nanoarray.jpg'
-import imgSurface from '../assets/illustrations/surface-coatings.jpg'
+import imgElectrolyte from '../assets/illustrations/cof-electrolyte-3d.jpg'
 
 /* ------------------------------------------------------------------ */
 /* 1. Current recruiting status                                        */
@@ -232,7 +232,7 @@ export const topics: Topic[] = [
       { zh: '手套箱電池組裝', en: 'Glovebox cell assembly' },
       'EIS',
     ],
-    image: imgSurface,
+    image: imgElectrolyte,
     paper: {
       label: 'Asphaltene-derived carbon for lithium-ion capacitors · J. Energy Storage',
       doi: '10.1016/j.est.2025.116325',
