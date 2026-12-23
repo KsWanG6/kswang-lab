@@ -606,8 +606,8 @@ const ion: Scene = {
   size: [360, 400],
   still: 3,
   caption: {
-    zh: '放電時，Li⁺ 沿孔壁的磺酸基跳躍前進。體積較大的多硫化物進不了孔道。',
-    en: 'During discharge Li⁺ hops along sulfonate sites on the pore walls. Bulky polysulfides cannot enter.',
+    zh: '放電時，Li⁺ 沿孔壁的磺酸基跳躍前進。磺酸基帶負電，會排斥多硫化物陰離子，阻擋它們穿過孔道。',
+    en: 'During discharge Li⁺ hops along sulfonate sites on the pore walls. Their negative charge repels polysulfide anions and keeps them from crossing.',
   },
   draw: (p, time) => {
     const { c, tr } = p
