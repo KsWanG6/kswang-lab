@@ -6,7 +6,7 @@
  *  4. StatsRow      – counted-up publication numbers
  * With reduced motion every scene collapses to plain static content.
  */
-import React, { useRef } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import {
   motion,
   MotionValue,
@@ -31,6 +31,29 @@ function useMap<T extends number | string>(p: MotionValue<number>, input: number
   return useTransform(p, (v) => transform(v, input, output as never) as T)
 }
 
+/**
+ * Where the framed hero picture starts, in % of the screen height: 54%, or lower when the text above
+ * needs more room (phones, short windows). With almost no room left the picture starts hidden (94%)
+ * and appears on scroll.
+ */
+function usePictureTop(text: React.RefObject<HTMLElement>, stage: React.RefObject<HTMLElement>) {
+  const [top, setTop] = useState(54)
+  useLayoutEffect(() => {
+    if (!text.current || !stage.current) return
+    const measure = () => {
+      if (!text.current || !stage.current) return
+      const needed = ((text.current.offsetHeight + 28) / stage.current.offsetHeight) * 100
+      setTop(needed > 82 ? 94 : Math.max(54, needed))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(text.current)
+    ro.observe(stage.current)
+    return () => ro.disconnect()
+  }, [text, stage])
+  return top
+}
+
 /* ------------------------------------------------------------------ */
 /* 1. Hero zoom                                                        */
 /* ------------------------------------------------------------------ */
@@ -48,10 +71,14 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
+  const text = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const top = usePictureTop(text, stage)
+
   const titleOpacity = useMap(p, [0, 0.25], [1, 0])
   const titleY = useMap(p, [0, 0.25], [0, -70])
   const clip = useMap(p, [0, 0.55],
-    ['inset(54% 10% 6% 10% round 38px)', 'inset(0% 0% 0% 0% round 0px)'],
+    [`inset(${top}% 10% 6% 10% round 38px)`, 'inset(0% 0% 0% 0% round 0px)'],
   )
   const imgScale = useMap(p, [0, 0.55], [1.18, 1])
   const capOpacity = useMap(p, [0.4, 0.65], [0, 1])
@@ -90,8 +117,9 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
 
   return (
     <section ref={ref} className="relative h-[180vh]">
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div ref={stage} className="sticky top-0 h-screen overflow-hidden">
         <motion.div
+          ref={text}
           className="absolute inset-x-0 top-0 z-10 px-4 pt-32 text-center"
           style={{ opacity: titleOpacity, y: titleY, willChange: 'transform, opacity' }}
         >
