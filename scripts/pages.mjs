@@ -53,8 +53,8 @@ export const pages = (stats) => [
     priority: '1.0',
     title: { zh: 'KSWang Lab · SERS 光電感測、奈米材料與高分子界面', en: 'KSWang Lab · SERS, Nanomaterials & Polymer Interfaces' },
     description: {
-      zh: '明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子印跡、MXene 與 COF 電化學界面材料。',
-      en: 'Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer–bio interfaces, and MIP, MXene and COF electrochemical interface materials.',
+      zh: '明志科技大學材料工程系 王冠勛博士實驗室：SERS 與電化學感測、奈米材料與高分子–生醫界面，並發展分子拓印、MXene 與 COF 電化學界面材料。',
+      en: 'Dr. Kuan-Syun Wang’s lab at Ming Chi University of Technology: SERS and electrochemical sensing, nanomaterials and polymer biointerfaces, and MIP, MXene and COF electrochemical interface materials.',
     },
   },
   {
@@ -71,7 +71,7 @@ export const pages = (stats) => [
     priority: '0.8',
     title: { zh: '成員 · KSWang Lab', en: 'People · KSWang Lab' },
     description: {
-      zh: '主持人王冠勛博士的學經歷、研究興趣與獲獎，以及實驗室成員與招募職缺。',
+      zh: '主持人王冠勛博士的學經歷、研究興趣與獲獎，以及實驗室成員與招募資訊。',
       en: 'Dr. Kuan-Syun Wang’s education, research interests and honors, plus lab members and open positions.',
     },
   },

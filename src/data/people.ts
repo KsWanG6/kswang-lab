@@ -18,8 +18,8 @@ export const peopleMeta = {
 /* 1. Principal investigator                                           */
 /* ------------------------------------------------------------------ */
 
-const MCUT: T = { zh: '明志科技大學材料工程系', en: 'Dept. Materials Engineering, Ming Chi University of Technology' }
-const NTU: T = { zh: '國立臺灣大學高分子科學與工程學研究所', en: 'Inst. Polymer Science and Engineering, National Taiwan University' }
+const MCUT: T = { zh: '明志科技大學材料工程系', en: 'Department of Materials Engineering, Ming Chi University of Technology' }
+const NTU: T = { zh: '國立臺灣大學高分子科學與工程學研究所', en: 'Institute of Polymer Science and Engineering, National Taiwan University' }
 
 export const pi = {
   name: 'Kuan-Syun Wang',
@@ -28,15 +28,15 @@ export const pi = {
   positions: [
     {
       zh: '明志科技大學材料工程系 博士後研究員（2023–迄今）',
-      en: 'Postdoctoral Fellow (2023–present), Dept. Materials Engineering, Ming Chi University of Technology',
+      en: 'Postdoctoral Fellow (2023–present), Department of Materials Engineering, Ming Chi University of Technology',
     },
     {
       zh: '明志科技大學材料工程系 兼任助理教授（2025–迄今）',
-      en: 'Adjunct Assistant Professor (2025–present), Dept. Materials Engineering, Ming Chi University of Technology',
+      en: 'Adjunct Assistant Professor (2025–present), Department of Materials Engineering, Ming Chi University of Technology',
     },
   ] as T[],
   bio: {
-    zh: '王冠勛博士專注於表面增強拉曼散射（SERS）與電化學感測，以奈米混成材料、二維材料與樹枝狀高分子為基礎。下一階段的研究以「分子辨識電化學界面材料」為核心——MXene@MIP 感測器、用於癌症標誌物的 COF-MIP 光電化學晶片，以及固態鋰電池的 COF 固態電解質。',
+    zh: '王冠勛博士專注於表面增強拉曼散射（SERS）與電化學感測，以奈米混成材料、二維材料與樹枝狀高分子為基礎。下一階段的研究以「分子辨識電化學界面材料」為核心——MXene@MIP 感測器、用於癌症生物標記的 COF-MIP 光電化學晶片，以及固態鋰電池的 COF 固態電解質。',
     en: 'Dr. Wang works on surface-enhanced Raman scattering (SERS) and electrochemical sensing, built on nanohybrids, 2D materials and dendritic polymers. His next research program centers on molecular-recognition electrochemical interface materials — MXene@MIP sensors, COF-MIP photoelectrochemical chips for cancer biomarkers, and COF solid electrolytes for solid-state lithium batteries.',
   } as T,
   /** Counted from the publication and patent lists (data/stats.ts) */
@@ -48,19 +48,17 @@ export const pi = {
   ] as { value: string; label: T }[],
   interests: [
     { zh: 'SERS 與電化學檢測', en: 'SERS & electrochemical detection' },
-    { zh: '樹枝狀高分子自組裝奈米粒子', en: 'Dendritic polymer self-assembled nanoparticles' },
+    { zh: '樹枝狀高分子自組裝奈米粒子', en: 'Self-assembled dendritic-polymer nanoparticles' },
     { zh: '二維材料、石墨烯與碳量子點', en: '2D materials, graphene & carbon quantum dots' },
-    { zh: '高分子固態電解質', en: 'Solid polymer electrolytes' },
+    { zh: '固態高分子電解質', en: 'Solid polymer electrolytes' },
     { zh: 'MIP／MXene／COF 界面', en: 'MIP / MXene / COF interfaces' },
   ] as T[],
-  /** Newest first */
+  /** Newest first, from the PhD onward */
   timeline: [
     { years: { zh: '2025–迄今', en: '2025–present' }, role: { zh: '兼任助理教授', en: 'Adjunct Assistant Professor' }, place: MCUT },
     { years: { zh: '2023–迄今', en: '2023–present' }, role: { zh: '博士後研究員', en: 'Postdoctoral Fellow' }, place: MCUT },
     { years: '2022–2023', role: { zh: '兼任講師', en: 'Adjunct Lecturer' }, place: MCUT },
     { years: '2018–2023', role: { zh: '博士', en: 'PhD' }, place: NTU },
-    { years: '2016–2018', role: { zh: '碩士', en: 'MS' }, place: MCUT },
-    { years: '2012–2016', role: { zh: '學士', en: 'BS' }, place: MCUT },
   ] as { years: T; role: T; place: T }[],
   honors: [
     // year may be a number or a range string
@@ -74,7 +72,7 @@ export const pi = {
     {
       year: 2023,
       text: {
-        zh: '台灣創新技術博覽會 金牌獎——撓性 SERS／電化學感測元件',
+        zh: '台灣創新技術博覽會 金牌獎——可撓性 SERS／電化學感測元件',
         en: 'Gold Medal, Taiwan Innotech Expo — flexible SERS / electrochemical sensing device',
       },
     },

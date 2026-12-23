@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
             <p>
               {t({
                 zh: '光電感測、奈米材料與高分子–生醫界面',
-                en: 'Opto-electric sensing, nanomaterials and polymer-bio interfaces',
+                en: 'Optoelectronic sensing, nanomaterials and polymer biointerfaces',
               })}
             </p>
           </div>

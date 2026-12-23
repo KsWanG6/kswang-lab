@@ -27,7 +27,7 @@ const FutureDirections: React.FC = () => {
       </h2>
       <p className="mt-4 max-w-3xl leading-relaxed text-ios-label2">
         {t({
-          zh: '整合分子印跡聚合物（MIP）、二維導電 MXene 與共價有機框架（COF）三個材料平台，依可行性與資源分三階段推進。三者的核心相同：先設計奈米結合位點的幾何與化學，再賦予它辨識或篩分的功能。',
+          zh: '整合分子拓印高分子（MIP）、二維導電 MXene 與共價有機框架（COF）三個材料平台，依可行性與資源分三階段推進。三者的核心相同：先設計奈米結合位點的幾何與化學，再賦予它辨識或篩分的功能。',
           en: 'Three material platforms — molecularly imprinted polymers (MIP), two-dimensional conductive MXene and covalent organic frameworks (COF) — advanced in three stages ordered by feasibility and resources. All three share one core: design the geometry and chemistry of nanoscale binding sites first, then give them a recognition or sieving function.',
         })}
       </p>

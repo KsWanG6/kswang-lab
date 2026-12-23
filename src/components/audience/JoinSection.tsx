@@ -370,7 +370,7 @@ const Graduate: React.FC = () => {
         title={{ zh: '想一起做研究？', en: 'Want to do research with us?' }}
         text={{
           zh: '信件範本已列好申請身分、入學管道與時間、研究興趣與附件清單。報考前或錄取後都歡迎來信。',
-          en: 'The email template lists the programme, admission route and year, research interests and attachments. Email before applying or after admission.',
+          en: 'The email template lists the program, admission route and year, research interests and attachments. Email before applying or after admission.',
         }}
         accent="bg-ios-purple"
       />
@@ -397,7 +397,7 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
               en: 'Start with a small topic and build sensing materials that detect biomolecules or pollutants. Below: recruiting status, open topics, your first weeks and how to apply.',
             }
           : {
-              zh: '實驗室正從 SERS 與奈米混成材料，走向分子印跡、MXene／COF 電化學界面與固態電池。下面依序是本期招募、開放題目、入門安排與申請方式。',
+              zh: '實驗室正從 SERS 與奈米混成材料，走向分子拓印、MXene／COF 電化學界面與固態電池。下面依序是本期招募、開放題目、入門安排與申請方式。',
               en: 'The lab is moving from SERS and nanohybrids toward molecular imprinting, MXene/COF electrochemical interfaces and solid-state batteries. Below: recruiting status, open topics, your first weeks and how to apply.',
             }
       }

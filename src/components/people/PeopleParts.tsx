@@ -300,7 +300,7 @@ export const OpenPositions: React.FC = () => {
     <section id="people-join" className="scroll-mt-28">
       <SectionTitle
         eyebrow={{ zh: '加入團隊', en: 'Join the team' }}
-        title={{ zh: '招募中的職缺', en: 'Open positions' }}
+        title={{ zh: '招募中的名額', en: 'Open positions' }}
         note={{ zh: `狀態更新於 ${recruitment.updated}。`, en: `Status as of ${recruitment.updated}.` }}
       />
       <div className="mt-6 grid gap-4 md:grid-cols-3">

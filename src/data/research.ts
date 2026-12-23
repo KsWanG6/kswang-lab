@@ -28,7 +28,7 @@ export interface Paper {
 
 export const researchMeta = {
   /** Shown as "Updated …" — change it whenever you edit this file */
-  updated: '2026-12-11',
+  updated: '2026-12-23',
 }
 
 /* ------------------------------------------------------------------ */
@@ -84,25 +84,25 @@ export const thrusts: Thrust[] = [
     scene: 'mip',
     state: 'planned',
     question:
-      { zh: '分子印跡電極能否直接在透析病人血清中，快速、具選擇性且可重現地定量蛋白結合型尿毒素（p-cresyl sulfate、indoxyl sulfate）？', en: 'Can a molecularly imprinted electrode quantify protein-bound uremic toxins (p-cresyl sulfate, indoxyl sulfate) directly in dialysis patients’ serum — fast, selective and reproducible?' },
+      { zh: '分子拓印電極能否直接在透析病人血清中，快速、具選擇性且可重現地定量蛋白質結合型尿毒素（硫酸對甲酚 p-cresyl sulfate、硫酸吲哚酚 indoxyl sulfate）？', en: 'Can a molecularly imprinted electrode quantify protein-bound uremic toxins (p-cresyl sulfate, indoxyl sulfate) directly in dialysis patients’ serum — fast, selective and reproducible?' },
     approach:
-      { zh: '以無氫氟酸電化學剝離的 Ti3C2 MXene 作為導電骨架，電聚合分子印跡薄膜作為辨識層，並加入比率式內標訊號，讓 DPV 與 EIS 在真實樣品中仍能定量。', en: 'HF-free, electrochemically exfoliated Ti3C2 MXene as the conductive scaffold, electropolymerized MIP films as the recognition layer, and a ratiometric internal standard so DPV and EIS readouts stay quantitative in real samples.' },
+      { zh: '以電化學蝕刻製備、不直接使用氫氟酸的 Ti₃C₂Tₓ MXene 作為導電骨架，電聚合分子拓印薄膜作為辨識層，並加入比率式內標訊號，讓微分脈衝伏安法（DPV）與電化學阻抗頻譜（EIS）在真實樣品中仍能定量。', en: 'Ti₃C₂Tₓ MXene, electrochemically etched without direct use of hydrofluoric acid, as the conductive scaffold; electropolymerized MIP films as the recognition layer; and a ratiometric internal standard so that differential pulse voltammetry (DPV) and electrochemical impedance spectroscopy (EIS) stay quantitative in real samples.' },
     milestones: [
-      { zh: '無氫氟酸綠色合成 MXene（NaBF4/HCl 脈衝剝離）', en: 'Green HF-free MXene synthesis (NaBF4/HCl pulsed exfoliation)' },
-      { zh: '印跡因子 > 3；可選擇加入 CuxO／NiO 異質結構', en: 'Imprinting factor > 3; optional CuxO / NiO heterostructures' },
+      { zh: '不直接使用氫氟酸的 MXene 製備（NaBF₄/HCl 脈衝電化學蝕刻）', en: 'MXene synthesis without direct use of HF (pulsed electrochemical etching in NaBF₄/HCl)' },
+      { zh: '拓印因子 > 3；可選擇加入 CuₓO／NiO 異質結構', en: 'Imprinting factor > 3; optional CuₓO/NiO heterostructures' },
       { zh: 'DPV＋EIS 雙訊號讀取，搭配比率式內標', en: 'DPV + EIS dual readout with ratiometric internal standard' },
       { zh: '血清／透析液實測，與 LC-MS/MS 比對（回收率 90–110%）', en: 'Serum / dialysate validation vs. LC-MS/MS (recovery 90–110%)' },
     ],
     buildsOn: ['sers', 'surface'],
     priorWork: [
       {
-        title: 'Electric field-stimulated Raman scattering enhancing biochips … for uremic toxins detection',
+        title: 'Electric field-stimulated Raman scattering enhancing biochips fabricated by Au nano-islands deposited on laser-scribed 3D graphene for uremic toxins detection',
         venue: 'J. Taiwan Inst. Chem. Eng.',
         year: 2024,
         doi: '10.1016/j.jtice.2023.105115',
       },
       {
-        title: 'Hybrid MOF–Au EC-SERS detection of uremic toxins',
+        title: 'Hybrid metal-organic frameworks decorated with gold nanoparticles for EC-SERS detection of uremic toxins',
         venue: 'J. Ind. Eng. Chem.',
         year: 2025,
         doi: '10.1016/j.jiec.2025.08.043',
@@ -118,14 +118,14 @@ export const thrusts: Thrust[] = [
     id: 'cof-pec',
     stage: { zh: '主軸二', en: 'Thrust 2' },
     title: { zh: 'COF-MIP 可見光光電化學陣列晶片', en: 'COF-MIP visible-light photoelectrochemical array chip' },
-    field: { zh: '液態活檢與癌症早期診斷', en: 'Liquid biopsy & early cancer diagnosis' },
+    field: { zh: '液態切片與癌症早期診斷', en: 'Liquid biopsy & early cancer diagnosis' },
     accent: 'bg-ios-purple',
     scene: 'pec',
     state: 'planned',
     question:
-      { zh: '全有機 COF 光電極搭配超薄分子印跡層，能否在不用抗體、酵素與重金屬的情況下，以 pg/mL 等級偵測腫瘤標誌物與 miRNA？', en: 'Can all-organic COF photoelectrodes with ultrathin MIP layers detect tumor markers and miRNA at pg/mL level — without antibodies, enzymes or heavy metals?' },
+      { zh: '全有機 COF 光電極搭配超薄分子拓印層，能否在不用抗體、酵素與重金屬的情況下，以 pg/mL 等級偵測腫瘤標記與 miRNA？', en: 'Can all-organic COF photoelectrodes with ultrathin MIP layers detect tumor markers and miRNA at pg/mL level — without antibodies, enzymes or heavy metals?' },
     approach:
-      { zh: '以可見光（≥ 420 nm）驅動的 π 共軛 COF（TpPa-1、TAPB-BTCA）為光電極，上方覆蓋多巴胺或 PNA 輔助的分子印跡層，在四通道陣列晶片上以比率式讀取。', en: 'π-conjugated COFs (TpPa-1, TAPB-BTCA) driven by visible light (≥ 420 nm), topped with polydopamine or PNA-assisted MIP layers, read out ratiometrically on a 4-channel array chip.' },
+      { zh: '以可見光（≥ 420 nm）驅動的 π 共軛 COF（TpPa-1、TAPB-BTCA）為光電極，上方覆蓋聚多巴胺或胜肽核酸（PNA）輔助的分子拓印層，在四通道陣列晶片上以比率式讀取。', en: 'π-conjugated COFs (TpPa-1, TAPB-BTCA) driven by visible light (≥ 420 nm), topped with polydopamine or peptide nucleic acid (PNA)-assisted MIP layers, read out ratiometrically on a 4-channel array chip.' },
     milestones: [
       { zh: '聚多巴胺 MIP（< 20 nm）偵測 CEA、AFP、PSA，目標 LOD < 1 pg/mL', en: 'Polydopamine MIP (< 20 nm) for CEA, AFP, PSA — target LOD < 1 pg/mL' },
       { zh: 'PNA 輔助 MIP 偵測 miR-21，可分辨單一鹼基錯配', en: 'PNA-assisted MIP for miR-21 with single-base mismatch discrimination' },
@@ -135,7 +135,7 @@ export const thrusts: Thrust[] = [
     buildsOn: ['sers', 'polymer'],
     priorWork: [
       {
-        title: 'Simultaneous detection of SARS-CoV-2 S1 protein by flexible electrochemical and Raman enhancing biochip',
+        title: 'Simultaneous detection of SARS-CoV-2 S1 protein by using flexible electrochemical and Raman enhancing biochip',
         venue: 'Biosens. Bioelectron.',
         year: 2024,
         doi: '10.1016/j.bios.2024.116021',
@@ -150,31 +150,31 @@ export const thrusts: Thrust[] = [
   {
     id: 'cof-battery',
     stage: { zh: '主軸三', en: 'Thrust 3' },
-    title: { zh: 'COF 基固態電解質與固態鋰電池', en: 'COF-based solid electrolytes for solid-state lithium batteries' },
+    title: { zh: 'COF 固態電解質與固態鋰電池', en: 'COF-based solid electrolytes for solid-state lithium batteries' },
     field: { zh: '下一代儲能', en: 'Next-generation energy storage' },
     accent: 'bg-ios-orange',
     scene: 'ion',
     state: 'planned',
     question:
-      { zh: '功能化 COF 的規則奈米孔道，能否在室溫下快速傳導 Li+，同時阻擋多硫化物，用於全固態鋰硫與鋰空氣電池？', en: 'Can the ordered nanochannels of functionalized COFs conduct Li+ fast enough at room temperature while blocking polysulfides, in all-solid-state Li-S and Li-Air cells?' },
+      { zh: '功能化 COF 的規則奈米孔道，能否在室溫下快速傳導 Li⁺，同時阻擋多硫化物，用於全固態鋰硫與鋰空氣電池？', en: 'Can the ordered nanochannels of functionalized COFs conduct Li⁺ fast enough at room temperature while blocking polysulfides, in all-solid-state Li–S and Li–air cells?' },
     approach:
-      { zh: '磺酸基單離子 COF 複合電解質、富含氮氧的 COF 硫宿主，以及 CoTAPP-COF 雙功能空氣陰極——同一個「規則結合位點」的設計概念，用在離子篩分。', en: 'Sulfonated single-ion COF composite electrolytes, N/O-rich COF sulfur hosts and CoTAPP-COF bifunctional air cathodes — one design idea, regular binding sites, applied to ion sieving.' },
+      { zh: '磺酸化單離子傳導 COF 複合電解質、富含氮與氧的 COF 硫宿主材料，以及 CoTAPP-COF 雙功能空氣正極——同一個「規則結合位點」的設計概念，用在離子篩分。', en: 'Sulfonated single-ion-conducting COF composite electrolytes, N/O-rich COF sulfur hosts and CoTAPP-COF bifunctional air cathodes — one design idea, regular binding sites, applied to ion sieving.' },
     milestones: [
-      { zh: '磺酸基 COF-CPE：室溫 ≥ 10⁻⁴ S·cm⁻¹，t+ > 0.7', en: 'Sulfonated COF-CPE: ≥ 10⁻⁴ S·cm⁻¹ at RT, t+ > 0.7' },
-      { zh: 'TpPa-COF 硫宿主：300 次循環後容量 > 80%', en: 'TpPa-COF sulfur host: > 80% capacity after 300 cycles' },
-      { zh: 'CoTAPP-COF ORR/OER 陰極：充放電電位差 < 0.8 V', en: 'CoTAPP-COF ORR/OER cathode: charge–discharge gap < 0.8 V' },
+      { zh: '磺酸化 COF 複合高分子電解質（CPE）：室溫離子導電度 ≥ 10⁻⁴ S·cm⁻¹，鋰離子遷移數 > 0.7', en: 'Sulfonated COF composite polymer electrolyte (CPE): ionic conductivity ≥ 10⁻⁴ S·cm⁻¹ at room temperature, Li⁺ transference number > 0.7' },
+      { zh: 'TpPa-COF 硫宿主材料：300 次循環後容量保持率 > 80%', en: 'TpPa-COF sulfur host: > 80% capacity retention after 300 cycles' },
+      { zh: 'CoTAPP-COF 氧還原／氧析出（ORR/OER）雙功能正極：充放電電壓差 < 0.8 V', en: 'CoTAPP-COF bifunctional ORR/OER cathode: charge–discharge voltage gap < 0.8 V' },
       { zh: '建立三種 COF 系統的合成–結構–性能關係圖', en: 'Synthesis–structure–performance map across three COF systems' },
     ],
     buildsOn: ['polymer', 'nanoarray'],
     priorWork: [
       {
-        title: 'Asphaltene-derived carbon for lithium-ion capacitors',
+        title: 'Development of asphaltene-derived hierarchically activated carbon and carbon-coated Li4Ti5O12 for high-performance lithium-ion capacitors',
         venue: 'J. Energy Storage',
         year: 2025,
         doi: '10.1016/j.est.2025.116325',
       },
       {
-        title: 'Atmospheric-plasma NiCo2O4 electrodes for vanadium redox flow batteries',
+        title: 'Simultaneous surface activation and NiCo2O4 catalyst formation for efficient VRFB electrodes using atmospheric pressure plasma jet',
         venue: 'Surf. Coat. Technol.',
         year: 2026,
         doi: '10.1016/j.surfcoat.2026.133287',
@@ -222,19 +222,19 @@ export interface Area {
 export const areas: Area[] = [
   {
     id: 'sers',
-    title: { zh: '光電感測與電磁效應（SERS）', en: 'Opto-electric Sensing and Electromagnetic Effects (SERS)' },
+    title: { zh: '光電感測與電磁增強（SERS）', en: 'Optoelectronic Sensing and Electromagnetic Enhancement (SERS)' },
     short: { zh: 'SERS 與感測', en: 'SERS & sensing' },
     accent: 'bg-ios-blue',
     image: imgBiochip,
     question: { zh: '如何讓拉曼與電化學檢測更靈敏、可重現、可攜帶？', en: 'How do we make Raman and electrochemical detection sensitive, reproducible and portable?' },
     description:
-      { zh: '以表面增強拉曼散射（SERS）與電化學平台檢測生物分子與汙染物，涵蓋金銀奈米島陣列、雷射誘導石墨烯電極，以及同時讀取電訊號與拉曼訊號的撓性晶片。', en: 'Surface-enhanced Raman scattering (SERS) and electrochemical platforms for detecting biomolecules and pollutants. Work spans Au/Ag nano-island arrays, laser-scribed graphene electrodes and flexible chips that combine electrical and Raman readout.' },
+      { zh: '以表面增強拉曼散射（SERS）與電化學平台檢測生物分子與汙染物，涵蓋金銀奈米島陣列、雷射誘導石墨烯電極，以及同時讀取電訊號與拉曼訊號的可撓性晶片。', en: 'Surface-enhanced Raman scattering (SERS) and electrochemical platforms for detecting biomolecules and pollutants. Work spans Au/Ag nano-island arrays, laser-scribed graphene electrodes and flexible chips that combine electrical and Raman readout.' },
     topics: [
       { zh: 'SARS-CoV-2 S1 蛋白', en: 'SARS-CoV-2 S1 protein' },
       { zh: '尿毒素', en: 'Uremic toxins' },
       { zh: '金奈米島', en: 'Au nano-islands' },
       { zh: '雷射誘導石墨烯', en: 'Laser-scribed graphene' },
-      { zh: '撓性生物晶片', en: 'Flexible biochips' },
+      { zh: '可撓性生物晶片', en: 'Flexible biochips' },
       'MOF EC-SERS',
     ],
     papers: [
@@ -252,7 +252,7 @@ export const areas: Area[] = [
         doi: '10.1016/j.jtice.2023.105115',
       },
       {
-        title: 'Reproducible SERS substrates manipulated by interparticle spacing and particle diameter of gold nano-island array',
+        title: 'Reproducible SERS substrates manipulated by interparticle spacing and particle diameter of gold nano-island array using in-situ thermal evaporation',
         venue: 'Spectrochimica Acta Part A',
         year: 2023,
         doi: '10.1016/j.saa.2023.123190',
@@ -277,7 +277,7 @@ export const areas: Area[] = [
     ],
     papers: [
       {
-        title: 'Reduced graphene oxide nanosheets decorated with core-shell Fe3O4-Au nanoparticles for rapid SERS detection and hyperthermia treatment of bacteria',
+        title: 'Reduced graphene oxide nanosheets decorated with core-shell of Fe3O4-Au nanoparticles for rapid SERS detection and hyperthermia treatment of bacteria',
         venue: 'Spectrochimica Acta Part A',
         year: 2022,
         doi: '10.1016/j.saa.2022.121578',
@@ -304,7 +304,7 @@ export const areas: Area[] = [
     image: imgSurface,
     question: { zh: '表面化學如何決定塗層或感測器的功能？', en: 'How does the chemistry of a surface decide what a coating or sensor can do?' },
     description:
-      { zh: '功能性塗層與感測界面的表面工程與分析，包括抗菌塗層、電磁波屏蔽與鋼材防蝕。', en: 'Surface engineering and characterization for functional coatings and sensor interfaces, including antibacterial coatings, electromagnetic-wave shielding and corrosion protection for steel.' },
+      { zh: '功能性塗層與感測界面的表面工程與分析，包括抗菌塗層、電磁波屏蔽與鋼材防蝕。', en: 'Surface engineering and characterization for functional coatings and sensor interfaces, including antibacterial coatings, electromagnetic interference (EMI) shielding and corrosion protection for steel.' },
     topics: [
       { zh: '抗菌塗層', en: 'Antibacterial coatings' },
       { zh: '電磁屏蔽', en: 'EMI shielding' },
@@ -341,7 +341,7 @@ export const areas: Area[] = [
     image: imgDendrimer,
     question: { zh: '高分子結構如何讓材料具應答性、強韌且易於加工？', en: 'How can polymer architecture make materials responsive, robust and easy to process?' },
     description:
-      { zh: '樹枝狀與線性–樹枝狀高分子、自組裝奈米膠囊與石墨烯填充樹脂，用於強韌基板、撓性感測器與應答型材料。', en: 'Dendritic and linear-dendritic polymers, self-assembled nanocapsules and graphene-filled resins, designed for robust substrates, flexible sensors and responsive materials.' },
+      { zh: '樹枝狀與線性–樹枝狀高分子、自組裝奈米膠囊與石墨烯填充樹脂，用於強韌基板、可撓性感測器與應答型材料。', en: 'Dendritic and linear-dendritic polymers, self-assembled nanocapsules and graphene-filled resins, designed for robust substrates, flexible sensors and responsive materials.' },
     topics: [
       { zh: '樹枝狀高分子', en: 'Dendritic polymers' },
       { zh: '奈米膠囊', en: 'Nanocapsules' },
@@ -380,10 +380,10 @@ export const areas: Area[] = [
     image: imgNanoarray,
     question: { zh: '有序金屬奈米結構如何帶來強、均勻且乾淨的拉曼增強？', en: 'How do ordered metal nanostructures give strong, uniform and clean Raman enhancement?' },
     description:
-      { zh: '在光捕獲負金字塔微陣列上的銀奈米島、以陽極氧化鋁複製的聚醯胺奈米柱陣列，以及大氣電漿處理的 Au@MoS2 混成材料，用於乾淨、超靈敏的 SERS。', en: 'Ag nano-islands on light-capturing negative-pyramid microarrays, polyamide nanorod arrays replicated from anodic aluminum oxide, and plasma-treated Au@MoS2 hybrids for clean, ultrasensitive SERS.' },
+      { zh: '在具光捕獲效果的倒金字塔微陣列上沉積銀奈米島、以陽極氧化鋁複製的聚醯胺奈米柱陣列，以及大氣電漿改質的 Au@MoS2 混成材料，用於乾淨、超靈敏的 SERS。', en: 'Ag nano-islands on light-capturing inverted-pyramid microarrays, polyamide nanorod arrays replicated from anodic aluminum oxide, and plasma-modified Au@MoS2 hybrids for clean, ultrasensitive SERS.' },
     topics: [
       { zh: '銀奈米島', en: 'Ag nano-islands' },
-      { zh: '負金字塔微陣列', en: 'Negative pyramid microarrays' },
+      { zh: '倒金字塔微陣列', en: 'Inverted-pyramid microarrays' },
       { zh: 'AAO 複製奈米柱', en: 'AAO-replicated nanorods' },
       'Au@MoS2',
       { zh: '大氣電漿', en: 'Atmospheric plasma' },

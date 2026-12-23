@@ -92,7 +92,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
       <p className="mt-5 mx-auto max-w-2xl text-xl md:text-2xl text-ios-label2" style={{ lineHeight: 1.3 }}>
         {t({
           zh: '以光電感測（SERS）、奈米技術與高分子–生醫界面，偵測生物分子與環境汙染物。',
-          en: 'Opto-electric sensing (SERS), nanotechnology and polymer-bio interfaces for detecting biomolecules and pollutants.',
+          en: 'Optoelectronic sensing (SERS), nanotechnology and polymer biointerfaces for detecting biomolecules and pollutants.',
         })}
       </p>
       <div className="mt-6 flex items-center justify-center gap-6 text-[19px] text-ios-blue">

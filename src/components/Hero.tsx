@@ -29,7 +29,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       title: t({ zh: 'SERS 與電化學檢測', en: 'SERS and Electrochemical Detection' }),
       description: t({
         zh: '高靈敏度檢測生物分子與環境汙染物，例如尿毒素與 SARS-CoV-2 S1 蛋白。',
-        en: 'Highly sensitive detection of biomolecules and environmental pollutants, such as uremic toxins and SARS‑CoV‑2 S1.',
+        en: 'Highly sensitive detection of biomolecules and environmental pollutants, such as uremic toxins and the SARS‑CoV‑2 S1 protein.',
       }),
       scene: 'sers3d',
       section: 'research',
@@ -48,7 +48,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       kicker: t({ zh: '高分子', en: 'Polymers' }),
       title: t({ zh: '高分子與生醫材料', en: 'Polymers and Biomedical Materials' }),
       description: t({
-        zh: '樹枝狀高分子、自組裝奈米膠囊，以及撓性、超疏水基板的合成與加工。',
+        zh: '樹枝狀高分子、自組裝奈米膠囊，以及可撓性、超疏水基板的合成與加工。',
         en: 'Synthesis and processing of dendritic polymers, self-assembled nanocapsules, and flexible, superhydrophobic substrates.',
       }),
       scene: 'dendrimer',

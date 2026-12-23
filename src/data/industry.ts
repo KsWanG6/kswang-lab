@@ -24,7 +24,7 @@ export type IndustryState = 'open' | 'limited' | 'paused'
 
 export const industryStatus = {
   /** Shown as 「更新於 …」 — change it whenever you edit this file */
-  updated: '2026-12-11',
+  updated: '2026-12-23',
   state: 'open' as IndustryState,
   /** e.g. { zh: '來信後 3 個工作天內回覆', en: 'Reply within 3 working days' } */
   responseTime: null as T | null,
@@ -89,7 +89,7 @@ const LICENSING: T = { zh: '專利技術授權洽談', en: 'Patent licensing' }
 export const technologies: Technology[] = [
   {
     id: 'ec-sers-chip',
-    title: { zh: 'SERS／電化學雙模快篩晶片', en: 'Dual-mode SERS / electrochemical rapid-test chip' },
+    title: { zh: 'SERS／電化學雙模式快篩晶片', en: 'Dual-mode SERS / electrochemical rapid-test chip' },
     maturity: 'patented',
     industries: ['medical', 'environment'],
     problem: {
@@ -97,7 +97,7 @@ export const technologies: Technology[] = [
       en: 'You need on-site testing that is faster and cheaper than ELISA or LC-MS, for markers such as viral proteins or uremic toxins.',
     },
     approach: {
-      zh: '在撓性基材上整合電化學電極與拉曼增強結構，一片晶片同時讀取電訊號與光譜，互相驗證、降低誤判。',
+      zh: '在可撓性基材上整合電化學電極與拉曼增強結構，一片晶片同時讀取電訊號與光譜，互相驗證、降低誤判。',
       en: 'Electrochemical electrodes and Raman-enhancing structures share one flexible chip, so electrical and spectral readouts cross-check each other and cut false results.',
     },
     offers: [
@@ -122,8 +122,8 @@ export const technologies: Technology[] = [
       en: 'Commercial SERS substrates are expensive and vary from batch to batch, which makes quantitative testing hard.',
     },
     approach: {
-      zh: '以熱蒸鍍金銀奈米島、負金字塔微陣列與陽極氧化鋁複製奈米柱等結構，控制熱點分布，提升訊號強度與均勻性。',
-      en: 'Evaporated Au/Ag nano-islands, negative-pyramid microarrays and AAO-replicated nanorods control hot-spot distribution for stronger, more uniform signals.',
+      zh: '以熱蒸鍍金銀奈米島、倒金字塔微陣列與陽極氧化鋁複製奈米柱等結構，控制熱點分布，提升訊號強度與均勻性。',
+      en: 'Thermally evaporated Au/Ag nano-islands, inverted-pyramid microarrays and AAO-replicated nanorods control hot-spot distribution for stronger, more uniform signals.',
     },
     offers: [
       { zh: '基板打樣與批次再現性測試', en: 'Prototypes and batch-reproducibility tests' },
@@ -171,7 +171,7 @@ export const technologies: Technology[] = [
       en: 'Your product surfaces need antibacterial action, EMI shielding or corrosion protection — ideally with water-based, greener formulations.',
     },
     approach: {
-      zh: '以導電高分子、石墨烯與奈米金屬設計複合塗層，並以水溶性聚醯胺酸作為螯合劑提升鋼材防蝕。',
+      zh: '以導電高分子、石墨烯與金屬奈米粒子設計複合塗層，並以水溶性聚醯胺酸作為螯合劑提升鋼材防蝕。',
       en: 'Composite coatings from conductive polymers, graphene and metal nanoparticles, plus water-soluble polyamic acid as a chelating agent for steel protection.',
     },
     offers: [
@@ -182,7 +182,7 @@ export const technologies: Technology[] = [
     image: imgSurface,
     papers: [
       { label: 'PEDOT:PSS/GO/Ag antibacterial coatings · Surf. Coat. Technol. 2024', doi: '10.1016/j.surfcoat.2024.130889' },
-      { label: 'Conductive polymer–rGO–Fe₃O₄ EMI shielding · Prog. Org. Coat. 2025', doi: '10.1016/j.porgcoat.2025.109078' },
+      { label: 'Conductive polymer–rGO–ferric oxide EMI shielding coatings · Prog. Org. Coat. 2025', doi: '10.1016/j.porgcoat.2025.109078' },
       { label: 'Water-soluble polyamic acid steel protection · ACS Appl. Polym. Mater. 2025', doi: '10.1021/acsapm.5c00989' },
     ],
   },
@@ -196,7 +196,7 @@ export const technologies: Technology[] = [
       en: 'Water pollutants have to go to a lab for analysis; there is no quick on-site screening.',
     },
     approach: {
-      zh: '仿生撓性、超疏水 SERS 基板可貼附曲面採樣；紙基層析–SERS 平台把分離與檢測整合在一張紙上。',
+      zh: '仿生可撓性、超疏水 SERS 基板可貼附曲面採樣；紙基層析–SERS 平台把分離與檢測整合在一張紙上。',
       en: 'Biomimetic, flexible, superhydrophobic SERS substrates sample curved surfaces; a paper chromatography–SERS platform puts separation and detection on one sheet.',
     },
     offers: [
@@ -261,7 +261,7 @@ export const technologies: Technology[] = [
   // —— 開發中：未來研究方向 ——
   {
     id: 'mip-sensor',
-    title: { zh: '分子印跡電化學感測（MXene@MIP）', en: 'Molecularly imprinted electrochemical sensing (MXene@MIP)' },
+    title: { zh: '分子拓印電化學感測（MXene@MIP）', en: 'Molecularly imprinted electrochemical sensing (MXene@MIP)' },
     maturity: 'developing',
     industries: ['medical'],
     problem: {
@@ -269,8 +269,8 @@ export const technologies: Technology[] = [
       en: 'Antibody reagents need a cold chain and vary by batch; you want recognition elements that are stable at room temperature.',
     },
     approach: {
-      zh: '以分子印跡聚合物作為「人工抗體」，搭配無氫氟酸製備的 MXene 電極與比率式內標訊號，提升選擇性與再現性。',
-      en: 'Molecularly imprinted polymers act as “artificial antibodies” on HF-free MXene electrodes, with a ratiometric internal standard for selectivity and reproducibility.',
+      zh: '以分子拓印高分子作為「人工抗體」，搭配不直接使用氫氟酸製備的 MXene 電極與比率式內標訊號，提升選擇性與再現性。',
+      en: 'Molecularly imprinted polymers act as “artificial antibodies” on MXene electrodes made without direct use of HF, with a ratiometric internal standard for selectivity and reproducibility.',
     },
     offers: [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },
@@ -286,12 +286,12 @@ export const technologies: Technology[] = [
     maturity: 'developing',
     industries: ['energy'],
     problem: {
-      zh: '高分子固態電解質室溫離子電導率不足，鋰硫與鋰空氣電池壽命受限。',
-      en: 'Polymer solid electrolytes conduct too poorly at room temperature, limiting Li-S and Li-air battery life.',
+      zh: '固態高分子電解質的室溫離子導電度不足，鋰硫與鋰空氣電池壽命受限。',
+      en: 'Solid polymer electrolytes have low ionic conductivity at room temperature, limiting Li–S and Li–air battery life.',
     },
     approach: {
-      zh: '以磺酸基共價有機框架（COF）提供規則離子通道，提高鋰離子遷移數並抑制多硫化鋰穿梭。',
-      en: 'Sulfonated covalent organic frameworks (COFs) provide ordered ion channels that raise the Li⁺ transference number and suppress polysulfide shuttling.',
+      zh: '以磺酸化共價有機框架（COF）提供規則離子通道，提高鋰離子遷移數並抑制多硫化鋰的穿梭效應。',
+      en: 'Sulfonated covalent organic frameworks (COFs) provide ordered ion channels that raise the Li⁺ transference number and suppress the polysulfide shuttle effect.',
     },
     offers: [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },

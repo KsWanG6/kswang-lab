@@ -314,8 +314,8 @@ const nanoislands: Scene = {
   size: [480, 300],
   still: 8,
   caption: {
-    zh: '金奈米島在石墨烯表面成核、長大，形成具拉曼活性的混成材料。',
-    en: 'Gold nano-islands nucleate and grow on graphene, forming a Raman-active hybrid.',
+    zh: '金奈米島在石墨烯表面成核、長大，形成具 SERS 活性的混成材料。',
+    en: 'Gold nano-islands nucleate and grow on graphene, forming a SERS-active hybrid.',
   },
   draw: (p, time) => {
     const { c, tr } = p
@@ -419,7 +419,7 @@ const mip: Scene = {
   size: [360, 400],
   still: 9,
   caption: {
-    zh: '只有形狀相符的目標分子能嵌入印跡孔穴。目標物訊號上升，內標維持不變。',
+    zh: '只有形狀相符的目標分子能嵌入拓印孔穴。目標物訊號上升，內標維持不變。',
     en: 'Only the matching target fits the imprinted cavities. Its signal rises while the internal standard stays constant.',
   },
   draw: (p, time) => {
@@ -495,7 +495,7 @@ const mip: Scene = {
     label(p, tr({ zh: '內標', en: 'Int. std.' }), 66, 60, '#aebbd6', 'center', 12)
     label(p, tr({ zh: '目標分子', en: 'Target' }), 236, 34, CYAN)
     label(p, tr({ zh: '干擾物', en: 'Interferent' }), 236, 58, '#f0935a')
-    label(p, tr({ zh: '印跡薄膜（MIP）', en: 'Imprinted film (MIP)' }), 180, TOP + 58, INK, 'center', 12)
+    label(p, tr({ zh: '拓印薄膜（MIP）', en: 'Imprinted film (MIP)' }), 180, TOP + 58, INK, 'center', 12)
     c.fillStyle = '#33265f'
     c.beginPath()
     c.roundRect(130, TOP + 88, 100, 26, 13)
@@ -512,7 +512,7 @@ const pec: Scene = {
   size: [360, 400],
   still: 8.5,
   caption: {
-    zh: '可見光在 COF 中產生電子與電洞。標誌物佔據孔穴後阻擋界面反應，光電流隨之下降。',
+    zh: '可見光在 COF 中產生電子與電洞。腫瘤標記佔據孔穴後阻擋界面反應，光電流隨之下降。',
     en: 'Visible light creates electrons and holes in the COF. Bound markers block the surface reaction, so the photocurrent falls.',
   },
   draw: (p, time) => {
@@ -593,7 +593,7 @@ const pec: Scene = {
       s / LOOP,
     )
     label(p, tr({ zh: '可見光', en: 'Visible light' }), 236, 34, on > 0.5 ? '#a9c4ff' : '#66789f')
-    label(p, tr({ zh: '腫瘤標誌物', en: 'Tumor marker' }), 236, 58, '#ffd166')
+    label(p, tr({ zh: '腫瘤標記', en: 'Tumor marker' }), 236, 58, '#ffd166')
     label(p, tr({ zh: 'COF 光電極', en: 'COF photoelectrode' }), 180, BASE + 38, '#d3c5ff', 'center')
   },
 }
@@ -606,7 +606,7 @@ const ion: Scene = {
   size: [360, 400],
   still: 3,
   caption: {
-    zh: '放電時，Li⁺ 沿孔壁的磺酸基跳躍前進。磺酸基帶負電，會排斥多硫化物陰離子，阻擋它們穿過孔道。',
+    zh: '放電時，Li⁺ 沿孔壁的磺酸根跳躍前進。磺酸根帶負電，會排斥多硫化物陰離子，阻擋它們穿過孔道。',
     en: 'During discharge Li⁺ hops along sulfonate sites on the pore walls. Their negative charge repels polysulfide anions and keeps them from crossing.',
   },
   draw: (p, time) => {

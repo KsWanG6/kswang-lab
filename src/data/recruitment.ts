@@ -31,7 +31,7 @@ export interface TrackStatus {
 }
 
 export interface GradTrackStatus extends TrackStatus {
-  /** How students enter the programme (formal admission, not contacting the advisor) */
+  /** How students enter the program (formal admission, not contacting the advisor) */
   admission: T
   /** What research experience is expected */
   expectation: T
@@ -41,7 +41,7 @@ export interface GradTrackStatus extends TrackStatus {
 
 export const recruitment = {
   /** Shown as 「更新於 …」 — change it whenever you edit this file */
-  updated: '2026-12-11',
+  updated: '2026-12-23',
 
   /**
    * Who formally advises graduate students, e.g.
@@ -86,7 +86,7 @@ export const recruitment = {
     note: null,
     admission: {
       zh: '經系所博士班招生管道錄取後加入；申請前請先來信面談研究題目。',
-      en: 'Join after admission to the department’s PhD programme. Please email to discuss a research topic before applying.',
+      en: 'Join after admission to the department’s PhD program. Please email to discuss a research topic before applying.',
     },
     expectation: {
       zh: '具碩士階段研究經驗，能獨立規劃實驗與撰寫論文；可附一頁研究構想（非必要）。',
@@ -139,41 +139,41 @@ export const topics: Topic[] = [
   // —— 本期開放：未來研究方向 ——
   {
     id: 'mxene-green',
-    title: { zh: '無氫氟酸 MXene 綠色合成與電極修飾', en: 'HF-free green synthesis of MXene and electrode modification' },
+    title: { zh: 'MXene 電化學蝕刻製備與電極修飾', en: 'Electrochemical etching of MXene and electrode modification' },
     status: 'open',
     audience: ['undergrad', 'master'],
     question: {
-      zh: '不使用氫氟酸，能否以電化學剝離穩定製備高品質的 Ti₃C₂ MXene 奈米片？',
-      en: 'Can high-quality Ti₃C₂ MXene nanosheets be made reliably by electrochemical exfoliation, without hydrofluoric acid?',
+      zh: '不直接使用氫氟酸，能否以電化學蝕刻穩定製備高品質的 Ti₃C₂Tₓ MXene 奈米片？',
+      en: 'Can high-quality Ti₃C₂Tₓ MXene nanosheets be made reliably by electrochemical etching, without direct use of hydrofluoric acid?',
     },
     tasks: {
-      zh: '以 NaBF₄／HCl 脈衝電化學剝離 Ti₃AlC₂，離心分層後以 XRD、SEM 確認結構，再滴塗成修飾電極並量測導電與電化學行為。',
-      en: 'Exfoliate Ti₃AlC₂ with pulsed NaBF₄/HCl electrolysis, separate by centrifugation, confirm the structure by XRD and SEM, then drop-cast modified electrodes and measure their conductivity and electrochemistry.',
+      zh: '在 NaBF₄／HCl 電解液中以脈衝電化學蝕刻 Ti₃AlC₂，經剝層與離心分離後以 XRD、SEM 確認結構，再滴鑄成修飾電極，量測導電度與電化學行為。',
+      en: 'Etch Ti₃AlC₂ by pulsed electrolysis in NaBF₄/HCl, delaminate and centrifuge the product, confirm the structure by XRD and SEM, then drop-cast modified electrodes and measure their conductivity and electrochemistry.',
     },
     skills: [
       { zh: 'MXene 合成', en: 'MXene synthesis' },
       'XRD / SEM',
       { zh: '電極修飾', en: 'Electrode modification' },
-      { zh: '電化學阻抗', en: 'Impedance (EIS)' },
+      { zh: '電化學阻抗頻譜（EIS）', en: 'Impedance spectroscopy (EIS)' },
     ],
     image: img2D,
     thrust: { zh: '主軸一 · MXene@MIP 電化學感測', en: 'Thrust 1 · MXene@MIP electrochemical sensing' },
   },
   {
     id: 'mip-uremic',
-    title: { zh: '分子印跡電極檢測蛋白結合型尿毒素', en: 'Molecularly imprinted electrodes for protein-bound uremic toxins' },
+    title: { zh: '分子拓印電極檢測蛋白質結合型尿毒素', en: 'Molecularly imprinted electrodes for protein-bound uremic toxins' },
     status: 'open',
     audience: ['undergrad', 'master'],
     question: {
-      zh: '電聚合分子印跡薄膜能否在血清干擾下，選擇性辨識 p-cresyl sulfate 與 indoxyl sulfate？',
+      zh: '電聚合分子拓印薄膜能否在血清干擾下，選擇性辨識硫酸對甲酚（p-cresyl sulfate）與硫酸吲哚酚（indoxyl sulfate）？',
       en: 'Can electropolymerized imprinted films selectively recognize p-cresyl sulfate and indoxyl sulfate in the presence of serum interferents?',
     },
     tasks: {
-      zh: '以吡咯或鄰苯二胺電聚合印跡薄膜，同步製作非印跡對照組計算印跡因子，以 DPV／EIS 建立檢量線並進行干擾物與回收率測試。',
+      zh: '以吡咯或鄰苯二胺電聚合拓印薄膜，同步製作非拓印對照組計算拓印因子，以 DPV／EIS 建立檢量線並進行干擾物與回收率測試。',
       en: 'Electropolymerize pyrrole or o-phenylenediamine imprinted films with non-imprinted controls to obtain the imprinting factor, build calibration curves by DPV/EIS, and run interference and recovery tests.',
     },
     skills: [
-      { zh: '分子印跡', en: 'Molecular imprinting' },
+      { zh: '分子拓印', en: 'Molecular imprinting' },
       'DPV / EIS',
       { zh: '選擇性分析', en: 'Selectivity tests' },
       { zh: '回收率驗證', en: 'Recovery validation' },
@@ -188,16 +188,16 @@ export const topics: Topic[] = [
   },
   {
     id: 'cof-pec',
-    title: { zh: 'COF 可見光光電化學腫瘤標誌物晶片', en: 'COF visible-light photoelectrochemical chip for tumor markers' },
+    title: { zh: 'COF 可見光光電化學腫瘤標記晶片', en: 'COF visible-light photoelectrochemical chip for tumor markers' },
     status: 'open',
     audience: ['master', 'phd'],
     question: {
-      zh: '全有機的 COF 光電極能否在可見光下，達到 pg/mL 等級的腫瘤標誌物偵測？',
+      zh: '全有機的 COF 光電極能否在可見光下，達到 pg/mL 等級的腫瘤標記偵測？',
       en: 'Can all-organic COF photoelectrodes detect tumor markers at pg/mL levels under visible light?',
     },
     tasks: {
-      zh: '合成 TpPa-1 COF 並製成 ITO 薄膜，量測光電流、IPCE 與 Mott-Schottky，再以多巴胺自聚合建立超薄分子印跡識別層，測試 CEA、PSA 等標誌物。',
-      en: 'Synthesize TpPa-1 COF films on ITO, measure photocurrent, IPCE and Mott-Schottky behavior, then grow an ultrathin polydopamine imprinted layer and test markers such as CEA and PSA.',
+      zh: '合成 TpPa-1 COF 並製成 ITO 薄膜，量測光電流與 IPCE，並進行 Mott–Schottky 分析，再以多巴胺自聚合建立超薄分子拓印辨識層，測試 CEA、PSA 等腫瘤標記。',
+      en: 'Synthesize TpPa-1 COF films on ITO, measure photocurrent, IPCE and Mott–Schottky behavior, then grow an ultrathin polydopamine imprinted layer and test markers such as CEA and PSA.',
     },
     skills: [
       { zh: 'COF 合成', en: 'COF synthesis' },
@@ -219,12 +219,12 @@ export const topics: Topic[] = [
     status: 'open',
     audience: ['master', 'phd'],
     question: {
-      zh: '磺酸基 COF 能否讓高分子固態電解質的室溫離子電導率達到 10⁻⁴ S·cm⁻¹ 以上？',
-      en: 'Can sulfonated COFs lift the room-temperature ionic conductivity of polymer solid electrolytes above 10⁻⁴ S·cm⁻¹?',
+      zh: '磺酸化 COF 能否讓固態高分子電解質的室溫離子導電度達到 10⁻⁴ S·cm⁻¹ 以上？',
+      en: 'Can sulfonated COFs lift the room-temperature ionic conductivity of solid polymer electrolytes above 10⁻⁴ S·cm⁻¹?',
     },
     tasks: {
-      zh: '合成磺酸基 COF，與 PVDF-HFP 流延成自立薄膜，以 EIS 量測離子電導率、鋰離子遷移數與電化學窗口，並在手套箱組裝對稱電池測試循環穩定性。',
-      en: 'Synthesize sulfonated COFs, cast free-standing films with PVDF-HFP, measure ionic conductivity, Li⁺ transference number and the electrochemical window by EIS, and assemble symmetric cells in a glovebox for cycling tests.',
+      zh: '合成磺酸化 COF，與 PVDF-HFP 以溶液澆鑄法製成自支撐薄膜；以 EIS 量測離子導電度，以計時電流法搭配 EIS 求得鋰離子遷移數，以線性掃描伏安法（LSV）測定電化學穩定窗口，並在手套箱組裝對稱電池測試循環穩定性。',
+      en: 'Synthesize sulfonated COFs, solution-cast free-standing films with PVDF-HFP, measure ionic conductivity by EIS, the Li⁺ transference number by chronoamperometry combined with EIS and the electrochemical stability window by linear sweep voltammetry (LSV), and assemble symmetric cells in a glovebox for cycling tests.',
     },
     skills: [
       { zh: 'COF 合成', en: 'COF synthesis' },
@@ -238,7 +238,7 @@ export const topics: Topic[] = [
       doi: '10.1016/j.est.2025.116325',
       related: true,
     },
-    thrust: { zh: '主軸三 · COF 基固態電解質', en: 'Thrust 3 · COF-based solid electrolytes' },
+    thrust: { zh: '主軸三 · COF 固態電解質', en: 'Thrust 3 · COF-based solid electrolytes' },
   },
 
   // —— 歷年題目範例：已發表研究 ——
@@ -259,14 +259,14 @@ export const topics: Topic[] = [
       { zh: '熱蒸鍍', en: 'Thermal evaporation' },
       { zh: '拉曼光譜', en: 'Raman spectroscopy' },
       'SEM',
-      { zh: '重現性分析', en: 'Reproducibility analysis' },
+      { zh: '再現性分析', en: 'Reproducibility analysis' },
     ],
     image: imgNanoarray,
     paper: { label: 'Reproducible SERS substrates by Au nano-island arrays · Spectrochim. Acta A', doi: '10.1016/j.saa.2023.123190' },
   },
   {
     id: 'lig-chip',
-    title: { zh: '雷射誘導石墨烯電化學–SERS 晶片', en: 'Laser-induced graphene EC-SERS chips' },
+    title: { zh: '雷射誘導石墨烯電化學–SERS 晶片', en: 'Laser-scribed graphene EC-SERS chips' },
     status: 'example',
     audience: ['undergrad', 'master'],
     question: {
@@ -288,7 +288,7 @@ export const topics: Topic[] = [
   },
   {
     id: 'biomimetic',
-    title: { zh: '仿生撓性 SERS 基板', en: 'Biomimetic flexible SERS substrates' },
+    title: { zh: '仿生可撓性 SERS 基板', en: 'Biomimetic flexible SERS substrates' },
     status: 'example',
     audience: ['undergrad'],
     question: {

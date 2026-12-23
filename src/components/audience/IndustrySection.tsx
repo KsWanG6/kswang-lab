@@ -214,7 +214,7 @@ const IndustrySection: React.FC = () => {
               q: { zh: '可以搭配政府產學計畫嗎？', en: 'Can we apply for government co-funding?' },
               a: {
                 zh: '可以，合作題目可評估是否適合申請政府的產學合作計畫，由企業與實驗室共同提案。',
-                en: 'Yes. We can check whether the project suits a government industry–academia programme and apply jointly.',
+                en: 'Yes. We can check whether the project suits a government industry–academia program and apply jointly.',
               },
             },
             {
