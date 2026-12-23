@@ -9,6 +9,7 @@ import type { T } from '../lib/i18n'
 import imgHero from '../assets/illustrations/hero-sers-3d-card.jpg'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
+import imgElectrolyte from '../assets/illustrations/cof-electrolyte-3d.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
 import imgNanoarray from '../assets/illustrations/nanoarray.jpg'
 import imgNanoBio from '../assets/illustrations/nano-bio.jpg'
@@ -296,7 +297,7 @@ export const technologies: Technology[] = [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },
       { zh: '材料評估', en: 'Material evaluation' },
     ],
-    image: img2D,
+    image: imgElectrolyte,
     papers: [],
     thrust: { zh: '主軸三', en: 'Thrust 3' },
   },
