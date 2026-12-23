@@ -3,10 +3,13 @@ Make the share preview image (src/assets/og-image.png, 1200 x 630) and the favic
 (src/assets/favicon.png) from the site's own illustration.
 
 Run again after changing the text:  python3 scripts/gen_og_image.py
-Needs Pillow and macOS system fonts (PingFang for Chinese, SF for Latin text).
+Needs Pillow and macOS system fonts (PingFang for Chinese, SF for Latin text), or on Windows
+Microsoft JhengHei and Segoe UI; there only the share image is redrawn and the favicon is kept.
+The art comes from scripts/blender/sers.py --hero share.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -22,9 +25,14 @@ GREY = (170, 176, 190)
 
 PINGFANG = "/System/Library/Fonts/PingFang.ttc"
 SF = "/System/Library/Fonts/SFNS.ttf"
+WINDOWS = sys.platform == "win32"
+WIN_FONTS = Path("C:/Windows/Fonts")
 
 
 def font(path: str, size: int, index: int = 0, weight: str | None = None) -> ImageFont.FreeTypeFont:
+    if WINDOWS:
+        name = {"Bold": "segoeuib.ttf", "Semibold": "seguisb.ttf", "Medium": "segoeui.ttf"}.get(weight or "", "segoeui.ttf")
+        return ImageFont.truetype(str(WIN_FONTS / name), size)
     f = ImageFont.truetype(path, size, index=index)
     if weight:
         try:
@@ -35,6 +43,8 @@ def font(path: str, size: int, index: int = 0, weight: str | None = None) -> Ima
 
 
 def zh(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    if WINDOWS:
+        return ImageFont.truetype(str(WIN_FONTS / ("msjhbd.ttc" if bold else "msjh.ttc")), size)
     # PingFang.ttc: index 0–5 are TC/SC/HK variants; try to pick a Traditional Chinese face
     for i in range(12):
         try:
@@ -51,16 +61,12 @@ def og_image() -> None:
     img = Image.new("RGB", (W, H), BG)
 
     # Illustration on the right, fading into the background on the left
-    art = Image.open(ASSETS / "illustrations" / "hero-sers.jpg").convert("RGB")
     art_w = 760
-    scale = H / art.height
-    art = art.resize((int(art.width * scale), H), Image.LANCZOS)
-    left = (art.width - art_w) // 2 + 120
-    art = art.crop((left, 0, left + art_w, H))
+    art = Image.open(ASSETS / "illustrations" / "hero-sers-3d-share.jpg").convert("RGB").resize((art_w, H), Image.LANCZOS)
     mask = Image.new("L", (art_w, H))
     md = ImageDraw.Draw(mask)
     for x in range(art_w):
-        md.line([(x, 0), (x, H)], fill=int(255 * min(1, max(0, (x - 40) / 420)) * 0.9))
+        md.line([(x, 0), (x, H)], fill=int(255 * min(1, max(0, (x - 60) / 420))))
     img.paste(art, (W - art_w, 0), mask)
 
     # Soft blue glow behind the title
@@ -73,7 +79,7 @@ def og_image() -> None:
     x = 72
 
     d.rounded_rectangle((x, 96, x + 8, 236), radius=4, fill=BLUE)
-    d.text((x + 32, 92), "KSWang Lab", font=font(SF, 92, weight="Bold"), fill=WHITE)
+    d.text((x + 32, 74 if WINDOWS else 92), "KSWang Lab", font=font(SF, 92, weight="Bold"), fill=WHITE)
     d.text((x + 34, 200), "王冠勛 實驗室", font=zh(34, bold=True), fill=GREY)
 
     d.text((x, 292), "光電感測・奈米材料・高分子界面", font=zh(44, bold=True), fill=WHITE)
@@ -108,5 +114,6 @@ def favicon() -> None:
 
 if __name__ == "__main__":
     og_image()
-    favicon()
-    print("Wrote", ASSETS / "og-image.png", "and", ASSETS / "favicon.png")
+    if not WINDOWS:
+        favicon()
+    print("Wrote", ASSETS / "og-image.png", "" if WINDOWS else f"and {ASSETS / 'favicon.png'}")

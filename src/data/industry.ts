@@ -6,7 +6,7 @@
  * placeholder. Fill a field in and it appears in the right place.
  */
 import type { T } from '../lib/i18n'
-import imgHero from '../assets/illustrations/hero-sers.jpg'
+import imgHero from '../assets/illustrations/hero-sers-3d-card.jpg'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'

@@ -5,8 +5,9 @@ SERS hot-spot film for the home page, rendered with Blender (Cycles).
   blender -b --factory-startup --python scripts/blender/sers.py -- OUT_DIR --encode
 
 The first form renders PNG frames (existing ones are skipped, so it can be resumed); the second
-turns them into OUT_DIR/sers.mp4. Adding --hero wide or --hero tall instead renders one still for the
-top of the home page from the same models: OUT_DIR/hero-wide.png or hero-tall.png. Every motion repeats after LENGTH seconds, so the film loops.
+turns them into OUT_DIR/sers.mp4. Adding --hero wide, tall or share instead renders one still for the
+top of the home page from the same models: OUT_DIR/hero-wide.png and so on.
+"share" is the art for the link preview image (scripts/gen_og_image.py). Every motion repeats after LENGTH seconds, so the film loops.
 The timing in settled() is mirrored in src/components/science/scenes.ts, which draws the live
 spectrum on top: change both together. Schematic only: molecules are drawn far too large.
 """
@@ -391,13 +392,15 @@ r.image_settings.file_format = 'PNG'
 def hero(kind):
     """One still: the camera looks down the particle film, with the spectrum glowing above it."""
     wide = kind == 'wide'
-    w, h = (2560, 1600) if wide else (1200, 2560)
+    w, h = {'wide': (2560, 1600), 'tall': (1200, 2560), 'share': (1520, 1260)}[kind]
     k = float(opt('--scale', '1'))
     r.resolution_x, r.resolution_y = int(w * k), int(h * k)
     # Picture height over focal length, tilt below the horizon, distance to the middle hot spot
-    view, tilt, dist = (0.865, 14.1, 13) if wide else (1.1, 12.5, 13)
+    view, tilt, dist = (1.1, 12.5, 13) if kind == 'tall' else (0.865, 14.1, 13)
     cam_d.sensor_fit, cam_d.sensor_height = 'VERTICAL', 24
     cam_d.lens = 24 / view
+    if kind == 'share':
+        cam_d.shift_x = -0.17  # molecules right of centre: the title covers the left
     down = math.radians(20)
     spot_at = Vector((0, -0.4, 1.3))
     cam.location = spot_at + Vector((0, -math.cos(down), math.sin(down))) * dist
@@ -414,7 +417,8 @@ def hero(kind):
     # Spectrum of 4-MBA, the same bands as in scenes.ts, on a plane facing the camera
     bands = [(845, 0.1), (1080, 0.7), (1180, 0.12), (1400, 0.14), (1590, 0.66)]
     left, right, base, top = (0.07, 0.4, 0.33, 0.12) if wide else (0.08, 0.92, 0.335, 0.15)
-    for radius, strength, mat_power in ((0.016, 1.6, None), (0.085, 0.22, 2)):
+    glows = () if kind == 'share' else ((0.016, 1.6, None), (0.085, 0.22, 2))
+    for radius, strength, mat_power in glows:
         cu = bpy.data.curves.new('spectrum', 'CURVE')
         cu.dimensions, cu.bevel_depth, cu.bevel_resolution = '3D', radius, 4
         line = cu.splines.new('POLY')
