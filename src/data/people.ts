@@ -11,7 +11,7 @@ import avatarImg from '../assets/kswang.png'
 
 export const peopleMeta = {
   /** Shown as "Updated …" — change it whenever you edit this file */
-  updated: '2026-12-11',
+  updated: '2026-12-23',
 }
 
 /* ------------------------------------------------------------------ */
@@ -31,8 +31,8 @@ export const pi = {
       en: 'Postdoctoral Fellow (2023–present), Dept. Materials Engineering, Ming Chi University of Technology',
     },
     {
-      zh: '明志科技大學材料工程系 兼任助理教授（2025–2026）',
-      en: 'Adjunct Assistant Professor (2025–2026), Dept. Materials Engineering, Ming Chi University of Technology',
+      zh: '明志科技大學材料工程系 兼任助理教授（2025–迄今）',
+      en: 'Adjunct Assistant Professor (2025–present), Dept. Materials Engineering, Ming Chi University of Technology',
     },
   ] as T[],
   bio: {
@@ -55,7 +55,7 @@ export const pi = {
   ] as T[],
   /** Newest first */
   timeline: [
-    { years: '2025–2026', role: { zh: '兼任助理教授', en: 'Adjunct Assistant Professor' }, place: MCUT },
+    { years: { zh: '2025–迄今', en: '2025–present' }, role: { zh: '兼任助理教授', en: 'Adjunct Assistant Professor' }, place: MCUT },
     { years: { zh: '2023–迄今', en: '2023–present' }, role: { zh: '博士後研究員', en: 'Postdoctoral Fellow' }, place: MCUT },
     { years: '2022–2023', role: { zh: '兼任講師', en: 'Adjunct Lecturer' }, place: MCUT },
     { years: '2018–2023', role: { zh: '博士', en: 'PhD' }, place: NTU },

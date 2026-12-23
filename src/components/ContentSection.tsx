@@ -292,8 +292,8 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                       <p>
                         <strong>{t({ zh: '職稱：', en: 'Position: ' })}</strong>
                         {t({
-                          zh: '博士後研究員（2023–迄今）；兼任助理教授（2025–2026）',
-                          en: 'Postdoctoral Fellow (2023–present); Adjunct Assistant Professor (2025–2026)',
+                          zh: '博士後研究員（2023–迄今）；兼任助理教授（2025–迄今）',
+                          en: 'Postdoctoral Fellow (2023–present); Adjunct Assistant Professor (2025–present)',
                         })}
                       </p>
                       <p>
