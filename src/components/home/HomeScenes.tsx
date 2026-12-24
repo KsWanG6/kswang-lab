@@ -280,7 +280,6 @@ const ChapterView: React.FC<{
     ...(first ? [0] : [60, 0]),
     ...(last ? [0] : [0, -60]),
   ])
-  const imgScale = useMap(p, [s, e], [0.92, 1])
   const drift = useMap<number>(p, [s, e], [1.16, 1])
   const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'))
   // Fully faded chapters are taken out of painting entirely, so only the visible one costs anything
@@ -288,31 +287,28 @@ const ChapterView: React.FC<{
 
   return (
     <motion.div
-      className="absolute inset-0 flex items-center"
+      className="absolute inset-0 flex items-center pb-10 pt-24"
       style={{ opacity, y, pointerEvents, visibility, willChange: 'transform, opacity' }}
     >
-      <div className="container mx-auto grid max-w-6xl items-center gap-8 px-6 md:grid-cols-2 md:gap-14">
-        <div className="order-2 md:order-1">
+      <div className="chapter-stage">
+        <div>
           <h2 className="t-chapter text-ios-label">
             {chapter.title}
           </h2>
-          <p className="t-lead mt-5 text-ios-label2">
+          <p className="t-lead mt-4 text-ios-label2">
             {chapter.description}
           </p>
           <button
             type="button"
             onClick={() => chapter.section && onNavigate?.(chapter.section)}
-            className="mt-6 text-[19px] text-ios-blue hover:underline"
+            className="mt-5 text-[19px] text-ios-blue hover:underline"
           >
             {exploreLabel} &rsaquo;
           </button>
         </div>
-        <motion.div
-          className="relative order-1 aspect-[16/10] w-full md:order-2"
-          style={{ scale: imgScale, willChange: 'transform' }}
-        >
+        <div className="chapter-art">
           <ChapterArt chapter={chapter} drift={drift} />
-        </motion.div>
+        </div>
       </div>
     </motion.div>
   )
@@ -328,14 +324,14 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
 
   if (reduce) {
     return (
-      <section className="container mx-auto max-w-6xl space-y-16 px-6 py-16">
+      <section className="space-y-16 py-16">
         {chapters.map((c) => (
-          <div key={c.title} className="grid items-center gap-8 md:grid-cols-2">
+          <div key={c.title} className="chapter-stage">
             <div>
               <h2 className="t-chapter text-ios-label">{c.title}</h2>
               <p className="t-lead mt-4 text-ios-label2">{c.description}</p>
             </div>
-            <div className="relative aspect-[16/10] w-full">
+            <div className="chapter-art">
               <ChapterArt chapter={c} />
             </div>
           </div>
@@ -350,7 +346,7 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
         {chapters.map((c, i) => (
           <ChapterView key={c.title} chapter={c} index={i} count={chapters.length} p={p} onNavigate={onNavigate} />
         ))}
-        <div className="absolute inset-x-0 bottom-8 flex justify-center gap-2" aria-hidden="true">
+        <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2" aria-hidden="true">
           {chapters.map((c, i) => (
             <Dot key={c.title} index={i} count={chapters.length} p={p} />
           ))}
