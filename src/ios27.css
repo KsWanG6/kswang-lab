@@ -174,7 +174,7 @@ html:not(.dark) .text-ios-purple { color: #8a2eae; }
 /* Heading sizes, largest first. Nothing on the site is set between two of these steps. */
 .t-hero { font: 700 clamp(46px, min(13.4vw, 17svh), 104px)/1.02 var(--font-sans); letter-spacing: -0.04em; }
 .t-chapter { font: 700 clamp(32px, 4.7vw, 60px)/1.1 var(--font-sans); letter-spacing: -0.028em; }
-.t-statement { font: 600 clamp(31px, 5vw, 60px)/1.16 var(--font-sans); letter-spacing: -0.028em; }
+.t-statement { font: 600 clamp(31px, 5.4vw, 88px)/1.16 var(--font-sans); letter-spacing: -0.028em; max-width: 17.4em; }
 .t-page-title { font: 700 clamp(36px, 5vw, 56px)/1.12 var(--font-sans); letter-spacing: -0.026em; }
 .t-section { font: 700 clamp(26px, 3vw, 34px)/1.22 var(--font-sans); letter-spacing: -0.02em; }
 /* Titles of the big research panels */
@@ -187,14 +187,23 @@ html:not(.dark) .text-ios-purple { color: #8a2eae; }
 .t-card:lang(zh-Hant) { line-height: 1.5; }
 .t-lead:lang(zh-Hant) { line-height: 1.65; }
 
+/* The left and right edges that every part of the home page below the first picture shares */
+.home-frame { width: min(100% - 32px, 1680px); margin-inline: auto; }
+@media (orientation: landscape) and (min-width: 560px) {
+  .home-frame { width: min(94%, 1680px); }
+  .home-frame .t-chapter { font-size: clamp(22px, 3.3vw, 52px); }
+}
+
 /* Home page chapters: a large picture, above the text on upright screens and beside it on wide ones.
    The picture keeps 16:10, which the labels of the SERS film rely on, and never outgrows the screen */
-.chapter-stage { display: grid; width: min(100% - 32px, 1680px); margin-inline: auto; align-items: center; gap: 28px; }
+.chapter-stage { display: grid; align-items: center; gap: 28px; }
+/* On upright screens every chapter starts at the same height, so the pictures change in place */
+.chapter-view { position: absolute; inset: 0; display: flex; align-items: flex-start; padding-top: clamp(88px, 100svh - 620px, 18svh); }
 .chapter-art { position: relative; order: -1; aspect-ratio: 16 / 10; width: min(100%, 73svh); }
 @media (orientation: landscape) and (min-width: 560px) {
-  .chapter-stage { width: min(94%, 1680px); grid-template-columns: 36fr 64fr; gap: clamp(24px, 4vw, 64px); }
+  .chapter-stage { grid-template-columns: 36fr 64fr; gap: clamp(24px, 4vw, 64px); }
+  .chapter-view { align-items: center; padding: 96px 0 40px; }
   .chapter-stage > * { min-width: 0; }
-  .chapter-stage .t-chapter { font-size: clamp(22px, 3.3vw, 52px); }
   .chapter-art { order: 0; justify-self: end; width: min(100%, (100svh - 160px) * 1.6); }
 }
 @media (orientation: landscape) and (max-height: 480px) {

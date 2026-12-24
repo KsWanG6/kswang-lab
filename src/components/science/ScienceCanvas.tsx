@@ -11,7 +11,17 @@ import { useReducedMotion } from 'motion/react'
 import { useLang } from '../../lib/i18n'
 import { BG, SCENES, SceneId } from './scenes'
 
-export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = ({ scene, className = '' }) => {
+interface ScienceCanvasProps {
+  scene: SceneId
+  /** Says whether the scene can be seen, for a parent that fades it out while it stays on screen */
+  isShown?: () => boolean
+  className?: string
+}
+
+/** A scene starts once scrolling has rested this long (ms), so that racing past it costs nothing */
+const REST = 140
+
+export const ScienceCanvas: React.FC<ScienceCanvasProps> = ({ scene, isShown, className = '' }) => {
   const reduce = useReducedMotion()
   const { t, lang } = useLang()
   const ref = useRef<HTMLCanvasElement>(null)
@@ -29,7 +39,9 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
     const v = video.current
     let raf = 0
     let last = 0
+    let drawn = -1
     let seen = false
+    let starting = 0
 
     const paint = () => {
       const w = canvas.clientWidth
@@ -60,8 +72,7 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
       // Cap the step, so returning to the tab does not make the scene jump
       const dt = Math.min((now - last) / 1000, 0.1)
       last = now
-      // Home chapters that are faded out stay in the viewport but are visibility: hidden
-      if (getComputedStyle(canvas).visibility === 'hidden') {
+      if (isShown && !isShown()) {
         v?.pause()
         return
       }
@@ -70,16 +81,32 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
         v.play().catch((e) => e.name === 'NotAllowedError' && setPaused(true))
       }
       clock.current += dt
+      // A film has fewer frames than the screen: draw only when it has moved on
+      if (v && v.currentTime === drawn) return
+      drawn = v ? v.currentTime : drawn
       paint()
+    }
+    const start = () => {
+      starting = 0
+      last = performance.now()
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(tick)
+    }
+    /** Scrolling postpones a scene that has not started; one that runs keeps running */
+    const onScroll = () => {
+      if (!starting) return
+      clearTimeout(starting)
+      starting = window.setTimeout(start, REST)
     }
     const sync = () => {
       cancelAnimationFrame(raf)
+      clearTimeout(starting)
+      starting = 0
       if (!seen || paused || reduce) {
         v?.pause()
         return
       }
-      last = performance.now()
-      raf = requestAnimationFrame(tick)
+      starting = window.setTimeout(start, REST)
     }
 
     const io = new IntersectionObserver(([e]) => {
@@ -87,16 +114,19 @@ export const ScienceCanvas: React.FC<{ scene: SceneId; className?: string }> = (
       sync()
     })
     io.observe(canvas)
+    window.addEventListener('scroll', onScroll, { passive: true })
     const ro = new ResizeObserver(paint)
     ro.observe(canvas)
     paint()
     return () => {
       cancelAnimationFrame(raf)
+      clearTimeout(starting)
+      window.removeEventListener('scroll', onScroll)
       io.disconnect()
       ro.disconnect()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, lang, paused, reduce])
+  }, [scene, lang, paused, reduce, isShown])
 
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`} style={{ backgroundColor: BG }}>

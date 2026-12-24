@@ -41,7 +41,7 @@ const AudienceGateway: React.FC<AudienceGatewayProps> = ({ onNavigate }) => {
         key={id}
         type="button"
         onClick={() => onNavigate?.(id)}
-        className="group flex items-center gap-4 rounded-card border border-transparent bg-ios-card p-4 text-left transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ios-blue"
+        className="group flex items-center gap-4 rounded-card border border-transparent bg-ios-card p-4 text-left lg:p-7 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ios-blue"
       >
         <span
           className="tag-blue inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[14px]"
@@ -49,8 +49,8 @@ const AudienceGateway: React.FC<AudienceGatewayProps> = ({ onNavigate }) => {
           <Icon className="h-6 w-6" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-xs font-medium text-ios-label2">{t(who)}</span>
-          <span className="block font-semibold text-ios-label">{t(title)}</span>
+          <span className="block text-xs font-medium text-ios-label2 lg:text-sm">{t(who)}</span>
+          <span className="block font-semibold text-ios-label lg:text-xl">{t(title)}</span>
         </span>
         <ArrowRight className="h-4 w-4 text-ios-label3 transition-transform group-hover:translate-x-1" />
       </button>

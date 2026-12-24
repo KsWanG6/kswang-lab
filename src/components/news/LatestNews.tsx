@@ -16,15 +16,18 @@ const LatestNews: React.FC = () => {
   const { t, lang, to } = useLang()
   if (!latest.length) return null
   return (
-    <section className="container mx-auto max-w-5xl px-4 pb-24">
-      <Reveal>
-        <h2 className="t-chapter text-center text-ios-label">
+    <section className="home-frame pb-24">
+      <Reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="t-chapter text-ios-label">
           {t({ zh: '最新消息', en: 'Latest news' })}
         </h2>
+        <a href={to('/news')} className="inline-flex items-center gap-1 text-[19px] text-ios-blue hover:underline">
+          {t({ zh: '看所有消息', en: 'All news' })} <ArrowRight className="h-4 w-4" />
+        </a>
       </Reveal>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {latest.map((n, i) => (
-          <Reveal key={pick(n.title, 'en')} delay={i * 0.08} y={24} className="flex h-full flex-col rounded-card bg-ios-card p-5">
+          <Reveal key={pick(n.title, 'en')} delay={i * 0.08} y={24} className="flex h-full flex-col rounded-card bg-ios-card p-5 lg:p-7">
             <div className="flex flex-wrap items-center gap-2">
               <Badge id={n.category} />
               <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
@@ -33,7 +36,7 @@ const LatestNews: React.FC = () => {
               <ChemText text={t(n.title)} />
             </h3>
             {n.description ? (
-              <p className="mt-2 line-clamp-3 text-sm text-ios-label2">
+              <p className="mt-2 line-clamp-3 text-sm text-ios-label2 lg:text-base">
                 <ChemText text={t(n.description)} />
               </p>
             ) : null}
@@ -43,11 +46,6 @@ const LatestNews: React.FC = () => {
           </Reveal>
         ))}
       </div>
-      <Reveal className="mt-6 text-center">
-        <a href={to('/news')} className="inline-flex items-center gap-1 text-[19px] text-ios-blue hover:underline">
-          {t({ zh: '看所有消息', en: 'All news' })} <ArrowRight className="h-4 w-4" />
-        </a>
-      </Reveal>
     </section>
   )
 }

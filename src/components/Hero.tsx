@@ -69,9 +69,9 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       <ThemeChapters chapters={chapters} onNavigate={onNavigate} />
       <StatsRow />
       <LatestNews />
-      <section className="container mx-auto max-w-5xl px-4 pb-24">
+      <section className="home-frame pb-24">
         <Reveal>
-          <h2 className="t-chapter text-center text-ios-label">
+          <h2 className="t-chapter text-ios-label">
             {t({ zh: '找到你的入口', en: 'Find your path.' })}
           </h2>
         </Reveal>

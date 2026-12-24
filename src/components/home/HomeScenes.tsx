@@ -6,17 +6,17 @@
  *  4. StatsRow      – counted-up publication numbers
  * With reduced motion every scene collapses to plain static content.
  */
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import {
   motion,
   MotionValue,
   transform,
   useReducedMotion,
-  useScroll,
   useTransform,
 } from 'motion/react'
 import { stats } from '../../data/stats'
 import { useLang } from '../../lib/i18n'
+import { useSectionProgress } from '../../hooks/use-section-progress'
 import { CountUp, EASE, Reveal } from '../motion/primitives'
 import { ScienceCanvas } from '../science/ScienceCanvas'
 import type { SceneId } from '../science/scenes'
@@ -69,7 +69,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
   const reduce = useReducedMotion()
   const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const p = useSectionProgress(ref)
 
   const text = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -188,7 +188,7 @@ const Word: React.FC<{ word: string; p: MotionValue<number>; start: number; end:
 export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 0.8', 'end end'] })
+  const p = useSectionProgress(ref, 0.8, 0.9)
   // Spaced languages scrub word by word; Chinese scrubs character by character, and its lines break
   // only where the text has a | mark, so no term is split
   const spaced = text.includes(' ')
@@ -198,7 +198,7 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
 
   if (reduce) {
     return (
-      <section className="container mx-auto max-w-5xl px-6 py-24">
+      <section className="home-frame py-24">
         <p className="t-statement text-ios-label">
           {text.split('|').map((x) => (
             <span key={x} className={spaced ? undefined : 'inline-block'}>{x}</span>
@@ -209,22 +209,22 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
   }
 
   return (
-    <section ref={ref} className="relative h-[140vh]">
-      <div className="sticky top-0 flex h-screen items-center">
-        <p
-          className="t-statement container mx-auto max-w-5xl px-6 text-ios-label"
-        >
-          {phrases.map((phrase, k) => (
-            <span key={k} className="inline-block">
-              {phrase.map((w) => {
-                const i = n++
-                return (
-                  <Word key={i} word={w} spaced={spaced} p={p} start={0.05 + (i / count) * 0.7} end={0.05 + ((i + 1) / count) * 0.7} />
-                )
-              })}
-            </span>
-          ))}
-        </p>
+    <section ref={ref} className="relative h-[112vh]">
+      <div className="sticky top-[14vh] flex h-[72vh] items-center">
+        <div className="home-frame">
+          <p className="t-statement text-ios-label">
+            {phrases.map((phrase, k) => (
+              <span key={k} className="inline-block">
+                {phrase.map((w) => {
+                  const i = n++
+                  return (
+                    <Word key={i} word={w} spaced={spaced} p={p} start={0.05 + (i / count) * 0.7} end={0.05 + ((i + 1) / count) * 0.7} />
+                  )
+                })}
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
     </section>
   )
@@ -243,12 +243,12 @@ export interface Chapter {
   section?: string
 }
 
-const ChapterArt: React.FC<{ chapter: Chapter; drift?: MotionValue<number> }> = ({ chapter, drift }) =>
+const ChapterArt: React.FC<{ chapter: Chapter; drift?: MotionValue<number>; isShown?: () => boolean }> = ({ chapter, drift, isShown }) =>
   chapter.scene ? (
-    <ScienceCanvas scene={chapter.scene} className="rounded-card" />
+    <ScienceCanvas scene={chapter.scene} isShown={isShown} className="rounded-card" />
   ) : (
     <div className="absolute inset-0 overflow-hidden rounded-card">
-      <motion.img src={chapter.image} alt="" decoding="async" className="h-full w-full object-cover" style={{ scale: drift }} />
+      <motion.img src={chapter.image} alt="" decoding="async" className="h-full w-full object-cover" style={{ scale: drift, willChange: 'transform' }} />
     </div>
   )
 
@@ -268,30 +268,36 @@ const ChapterView: React.FC<{
   const last = index === count - 1
   // Scroll-linked inputs must stay inside [0, 1] and increase, so the first and last chapters
   // simply omit their fade-in / fade-out points.
-  const input = [
-    ...(first ? [0] : [s - 0.04, s + 0.04]),
-    ...(last ? [1] : [e - 0.06, e + 0.02]),
+  const steps = (inA: number, inB: number, outA: number, outB: number) => [
+    ...(first ? [0] : [s + inA, s + inB]),
+    ...(last ? [1] : [e + outA, e + outB]),
   ]
-  const opacity = useMap(p, input, [
-    ...(first ? [1] : [0, 1]),
-    ...(last ? [1] : [1, 0]),
-  ])
-  const y = useMap(p, input, [
-    ...(first ? [0] : [60, 0]),
-    ...(last ? [0] : [0, -60]),
-  ])
+  const values = (before: number, shown: number, after: number) => [
+    ...(first ? [shown] : [before, shown]),
+    ...(last ? [shown] : [shown, after]),
+  ]
+  // The new picture covers the old one before that fades; the old text is gone before the new one comes
+  const artOpacity = useMap(p, steps(-0.05, 0, 0, 0.03), values(0, 1, 0))
+  const textSteps = steps(0, 0.045, -0.055, -0.01)
+  const textOpacity = useMap(p, textSteps, values(0, 1, 0))
+  const y = useMap(p, textSteps, values(28, 0, -28))
   const drift = useMap<number>(p, [s, e], [1.16, 1])
-  const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'))
-  // Fully faded chapters are taken out of painting entirely, so only the visible one costs anything
-  const visibility = useTransform(opacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
+  const pointerEvents = useTransform(textOpacity, (o) => (o > 0.5 ? 'auto' : 'none'))
+  // The pictures of the other chapters stay painted at opacity 0: taking them out would make the
+  // browser decode and draw them at the very moment they appear. Their text is taken out, so that
+  // it cannot be selected or reached with the keyboard while it is not on show.
+  const visibility = useTransform(textOpacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
+  // The film chapter has a button of its own, so its picture is taken out as well
+  const filmVisibility = useTransform(artOpacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
+  const isShown = useCallback(() => artOpacity.get() > 0.01, [artOpacity])
 
   return (
     <motion.div
-      className="absolute inset-0 flex items-center pb-10 pt-24"
-      style={{ opacity, y, pointerEvents, visibility, willChange: 'transform, opacity' }}
+      className="chapter-view"
+      style={{ pointerEvents }}
     >
-      <div className="chapter-stage">
-        <div>
+      <div className="home-frame chapter-stage">
+        <motion.div style={{ opacity: textOpacity, y, visibility, willChange: 'transform, opacity' }}>
           <h2 className="t-chapter text-ios-label">
             {chapter.title}
           </h2>
@@ -305,10 +311,10 @@ const ChapterView: React.FC<{
           >
             {exploreLabel} &rsaquo;
           </button>
-        </div>
-        <div className="chapter-art">
-          <ChapterArt chapter={chapter} drift={drift} />
-        </div>
+        </motion.div>
+        <motion.div className="chapter-art" style={{ opacity: artOpacity, visibility: chapter.scene ? filmVisibility : 'visible', willChange: 'opacity' }}>
+          <ChapterArt chapter={chapter} drift={drift} isShown={isShown} />
+        </motion.div>
       </div>
     </motion.div>
   )
@@ -320,13 +326,13 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
 }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const p = useSectionProgress(ref)
 
   if (reduce) {
     return (
       <section className="space-y-16 py-16">
         {chapters.map((c) => (
-          <div key={c.title} className="chapter-stage">
+          <div key={c.title} className="home-frame chapter-stage">
             <div>
               <h2 className="t-chapter text-ios-label">{c.title}</h2>
               <p className="t-lead mt-4 text-ios-label2">{c.description}</p>
@@ -378,18 +384,18 @@ const Dot: React.FC<{ index: number; count: number; p: MotionValue<number> }> = 
 export const StatsRow: React.FC = () => {
   const { t } = useLang()
   return (
-  <section className="container mx-auto max-w-5xl px-6 py-24">
-    <div className="grid gap-10 text-center md:grid-cols-3">
+  <section className="home-frame pb-24 pt-16 md:pt-24">
+    <div className="grid grid-cols-3 gap-4">
       {[
         [stats.papers, t({ zh: `SCI 期刊論文（${stats.firstYear}–${stats.lastYear}）`, en: `SCI journal papers, ${stats.firstYear}–${stats.lastYear}` })],
         [stats.hIndex, 'h-index'],
         [stats.patents, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
       ].map(([n, label], i) => (
         <Reveal key={String(label)} delay={i * 0.12}>
-          <p className="text-7xl md:text-8xl font-bold tracking-[-0.04em] text-ios-label tabular-nums">
+          <p className="text-5xl md:text-8xl font-bold tracking-[-0.04em] text-ios-label tabular-nums">
             <CountUp to={Number(n)} />
           </p>
-          <p className="mt-2 text-lg text-ios-label2">{label}</p>
+          <p className="mt-2 text-sm text-ios-label2 md:text-lg">{label}</p>
         </Reveal>
       ))}
     </div>

@@ -5,15 +5,15 @@
  * - CountUp: number counts up when first visible
  * Everything renders as plain static markup when the visitor prefers reduced motion.
  */
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
   animate,
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
   useTransform,
 } from 'motion/react'
+import { useSectionProgress } from '../../hooks/use-section-progress'
 
 /** Apple-like ease: quick start, long soft landing */
 export const EASE = [0.16, 1, 0.3, 1] as const
@@ -27,21 +27,56 @@ interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
   margin?: string
 }
 
+/** One observer per margin, shared by every Reveal on the page */
+const observers = new Map<string, IntersectionObserver>()
+const onShow = new WeakMap<Element, () => void>()
+const whenSeen = (el: Element, margin: string, show: () => void) => {
+  let io = observers.get(margin)
+  if (!io) {
+    io = new IntersectionObserver(
+      (entries, self) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          self.unobserve(e.target)
+          onShow.get(e.target)?.()
+        }),
+      { rootMargin: `0px 0px ${margin} 0px` },
+    )
+    observers.set(margin, io)
+  }
+  onShow.set(el, show)
+  io.observe(el)
+  return () => io!.unobserve(el)
+}
+
 export const Reveal: React.FC<RevealProps> = ({ delay = 0, y = 36, margin = '-12%', children, className, ...rest }) => {
   const reduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  // A CSS transition runs outside the main thread, so many cards can enter during a fast scroll.
+  // The styles are set by hand: React keeps the starting style below and never touches them again.
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduce) return
+    let end = 0
+    const stop = whenSeen(el, margin, () => {
+      const timing = `0.9s cubic-bezier(${EASE.join()}) ${delay}s`
+      el.style.transition = `opacity ${timing}, transform ${timing}`
+      el.style.opacity = '1'
+      el.style.transform = 'none'
+      // Hand the element back to its own classes (hover effects and the like)
+      end = window.setTimeout(() => (el.style.transition = ''), (0.95 + delay) * 1000)
+    })
+    return () => {
+      stop()
+      clearTimeout(end)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce])
   if (reduce) return <div className={className} {...rest}>{children}</div>
   return (
-    <motion.div
-      className={className}
-      // opacity + transform only: both run on the compositor (an animated blur filter repaints every frame)
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: `0px 0px ${margin} 0px` }}
-      transition={{ duration: 0.9, ease: EASE, delay }}
-      {...(rest as object)}
-    >
+    <div ref={ref} className={className} {...rest} style={{ opacity: 0, transform: `translateY(${y}px)` }}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -53,8 +88,8 @@ export const ParallaxImage: React.FC<{ src: string; alt: string; className?: str
 }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
+  const progress = useSectionProgress(ref, 1, 0)
+  const y = useTransform(progress, (p) => `${p * 10 - 5}%`)
   return (
     <div ref={ref} className={`overflow-hidden ${frameClassName}`}>
       <motion.img
@@ -72,42 +107,18 @@ export const CountUp: React.FC<{ to: number; duration?: number }> = ({ to, durat
   const reduce = useReducedMotion()
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
-  const [n, setN] = useState(reduce ? to : 0)
   useEffect(() => {
     if (!inView || reduce) return
-    const controls = animate(0, to, { duration, ease: EASE, onUpdate: (v) => setN(Math.round(v)) })
+    // Written straight into the page: a React update per step is not needed for one number
+    const controls = animate(0, to, {
+      duration,
+      ease: EASE,
+      onUpdate: (v) => {
+        const n = String(Math.round(v))
+        if (ref.current && ref.current.textContent !== n) ref.current.textContent = n
+      },
+    })
     return () => controls.stop()
   }, [inView, reduce, to, duration])
-  return <span ref={ref}>{n}</span>
-}
-
-/** Floating "scroll for more" pill; fades out once the visitor starts scrolling */
-export const ScrollHint: React.FC<{ label?: string }> = ({ label = 'Scroll for more' }) => {
-  const reduce = useReducedMotion()
-  const { scrollY } = useScroll()
-  const opacity = useTransform(scrollY, [0, 120], [1, 0])
-  const pointerEvents = useTransform(scrollY, (v) => (v > 120 ? 'none' : 'auto'))
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="glass pointer-events-none fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[15px] font-medium text-ios-label"
-      style={{ opacity, pointerEvents }}
-    >
-      {label}
-      <motion.svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        animate={reduce ? undefined : { y: [0, 4, 0] }}
-        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <path d="M6 9l6 6 6-6" />
-      </motion.svg>
-    </motion.div>
-  )
+  return <span ref={ref}>{reduce ? to : 0}</span>
 }

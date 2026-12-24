@@ -10,7 +10,7 @@ import { peopleMeta } from '../data/people'
 import PublicationsList, { PaperCard } from './publications/PublicationsList'
 import { publications, publicationsMeta, roleOf } from '../data/publications'
 import NewsFeed from './news/NewsFeed'
-import { Reveal, ScrollHint } from './motion/primitives'
+import { Reveal } from './motion/primitives'
 import FutureDirections from './research/FutureDirections'
 import { GetInvolved, JumpLinks } from './research/ResearchParts'
 import { stats } from '../data/stats'
@@ -91,7 +91,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                       {t({ zh: `${stats.papers} 篇 SCI 論文累積的基礎`, en: `Foundations from ${stats.papers} SCI papers` })}
                     </p>
                   </Reveal>
-                  <ScrollHint label={t({ zh: '5 個研究領域・往下捲動', en: '5 research areas · scroll for more' })} />
                   <div className="space-y-5 md:space-y-6">
                     {areas.map((area, i) => (
                       <ResearchAreaFeature
@@ -166,7 +165,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
         return (
           <div>
             <div className="container mx-auto px-4 py-12">
-              <div className="max-w-4xl mx-auto">
+              <div className="max-w-5xl mx-auto">
                 <SectionHeader
                   title={t({ zh: '研究發表', en: 'Publications' })}
                   subtitle={t({
@@ -246,7 +245,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
         return (
           <div>
             <div className="container mx-auto px-4 py-12">
-              <div className="max-w-4xl mx-auto">
+              <div className="max-w-5xl mx-auto">
                 <SectionHeader
                   title={t({ zh: '最新消息', en: 'Lab News' })}
                   subtitle={t({

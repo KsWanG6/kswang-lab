@@ -94,7 +94,7 @@ const Home: React.FC = () => {
         </AnimatePresence>
       </main>
 
-      <Footer />
+      <Footer home={currentSection === 'home'} />
     </div>
   )
 }

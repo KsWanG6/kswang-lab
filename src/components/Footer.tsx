@@ -1,16 +1,16 @@
 /**
- * Footer: lab name, one-line description and contact email.
+ * Footer: lab name, one-line description and contact email. Its edges line up with the page above.
  */
 import React from 'react'
 import { useLang } from '../lib/i18n'
 import { LAB_EMAIL } from './audience/shared'
 
-const Footer: React.FC = () => {
+const Footer: React.FC<{ home?: boolean }> = ({ home = false }) => {
   const { t } = useLang()
   return (
     <footer className="mt-20">
-      <div className="container mx-auto px-4 pb-12 pt-8">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm text-ios-label2 md:flex-row">
+      <div className={`pb-12 pt-8 ${home ? 'home-frame' : 'container mx-auto px-4'}`}>
+        <div className={`mx-auto flex flex-col items-center justify-between gap-4 text-sm text-ios-label2 md:flex-row ${home ? '' : 'max-w-5xl'}`}>
           <div className="text-center md:text-left">
             <p lang="en" className="t-section text-ios-label">KSWang Lab</p>
             <p>
