@@ -194,6 +194,44 @@ html:not(.dark) .text-ios-purple { color: #8a2eae; }
 .t-card:lang(zh-Hant) { line-height: 1.5; }
 .t-lead:lang(zh-Hant) { line-height: 1.65; }
 
+/* The opening of the home page, tied to the scroll position by the browser itself: see CSS_ZOOM in
+   HomeScenes.tsx. The scene is pinned for the first 80vh of scrolling. Only transform and opacity
+   are animated, and lengths are in vh, which does not change when a phone's address bar hides */
+@supports (animation-timeline: scroll()) and (animation-range: 0 44vh) {
+  :is(.zoom-title, .zoom-picture, .zoom-shade, .zoom-caption, .zoom-round, .zoom-top, .zoom-right, .zoom-bottom, .zoom-left,
+    .zoom-top-corner, .zoom-right-corner, .zoom-bottom-corner, .zoom-left-corner) {
+    animation: linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 44vh;
+  }
+  .zoom-title { animation-name: zoom-title; animation-range: 0 20vh; }
+  .zoom-picture { animation-name: zoom-picture; }
+  .zoom-shade { animation-name: zoom-shade; animation-range: 32vh 52vh; }
+  .zoom-caption { animation-name: zoom-caption; animation-range: 32vh 52vh; }
+  .zoom-round { animation-name: zoom-round; }
+  .zoom-top { animation-name: zoom-top; }
+  .zoom-right { animation-name: zoom-right; }
+  .zoom-bottom { animation-name: zoom-bottom; }
+  .zoom-left { animation-name: zoom-left; }
+  .zoom-top-corner { animation-name: zoom-top-corner; }
+  .zoom-right-corner { animation-name: zoom-right-corner; }
+  .zoom-bottom-corner { animation-name: zoom-bottom-corner; }
+  .zoom-left-corner { animation-name: zoom-left-corner; }
+}
+@keyframes zoom-title { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-70px); } }
+@keyframes zoom-picture { from { transform: translateY(17%) scale(1.18); } to { transform: translateY(0%) scale(1); } }
+@keyframes zoom-shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-caption { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes zoom-round { from { transform: scale(1); } to { transform: scale(0); } }
+@keyframes zoom-top { from { transform: translate(0%, calc(var(--zoom-top) - 100%)); } to { transform: translate(0%, -100%); } }
+@keyframes zoom-right { from { transform: translate(90%, 0%); } to { transform: translate(100%, 0%); } }
+@keyframes zoom-bottom { from { transform: translate(0%, 94%); } to { transform: translate(0%, 100%); } }
+@keyframes zoom-left { from { transform: translate(-90%, 0%); } to { transform: translate(-100%, 0%); } }
+@keyframes zoom-top-corner { from { transform: translate(10%, var(--zoom-top)); } to { transform: translate(0%, 0%); } }
+@keyframes zoom-right-corner { from { transform: translate(-10%, var(--zoom-top)); } to { transform: translate(0%, 0%); } }
+@keyframes zoom-bottom-corner { from { transform: translate(-10%, -6%); } to { transform: translate(0%, 0%); } }
+@keyframes zoom-left-corner { from { transform: translate(10%, -6%); } to { transform: translate(0%, 0%); } }
+
 /* The left and right edges that every part of the home page below the first picture shares */
 .home-frame { width: min(100% - 32px, 1680px); margin-inline: auto; }
 @media (orientation: landscape) and (min-width: 560px) {

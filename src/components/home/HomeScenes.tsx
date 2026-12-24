@@ -65,11 +65,19 @@ interface HeroZoomProps {
   onNavigate?: (section: string) => void
 }
 
+/**
+ * Browsers that can tie CSS animations to the scroll position run the hero from ios27.css (.zoom-*).
+ * On an iPhone the scripted version updated only every tenth of a second while Safari's address bar
+ * slid away, exactly when this scene plays; the CSS version runs outside the page's own thread.
+ * The values below and the keyframes describe the same movement: change both together.
+ */
+const CSS_ZOOM = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0 44vh')
+
 export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate }) => {
   const reduce = useReducedMotion()
   const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
-  const p = useSectionProgress(ref)
+  const p = useSectionProgress(ref, 0, 1, CSS_ZOOM)
 
   const text = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -117,10 +125,10 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
 
   return (
     <section ref={ref} className="relative h-[180vh]">
-      <div ref={stage} className="sticky top-0 h-screen overflow-hidden">
+      <div ref={stage} className="sticky top-0 h-screen overflow-hidden" style={{ '--zoom-top': `${top}%` } as React.CSSProperties}>
         <motion.div
           ref={text}
-          className="absolute inset-x-0 top-0 z-10 px-4 pt-[min(8rem,26vh)] text-center"
+          className="zoom-title absolute inset-x-0 top-0 z-10 px-4 pt-[min(8rem,26vh)] text-center"
           style={{ opacity: titleOpacity, y: titleY, willChange: 'transform, opacity' }}
         >
           <motion.div
@@ -139,13 +147,13 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
               src={image}
               alt=""
               {...{ fetchpriority: 'high' }}
-              className="h-full w-full object-cover"
+              className="zoom-picture h-full w-full object-cover"
               style={{ y: imgY, scale: imgScale, willChange: 'transform' }}
             />
           </picture>
-          <motion.div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" style={{ opacity: capOpacity }} />
+          <motion.div className="zoom-shade absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" style={{ opacity: capOpacity }} />
           <motion.div
-            className="absolute inset-x-0 bottom-[12%] px-6 text-center text-white"
+            className="zoom-caption absolute inset-x-0 bottom-[12%] px-6 text-center text-white"
             style={{ opacity: capOpacity, y: capY, willChange: 'transform, opacity' }}
           >
             <p className="t-chapter">
@@ -175,10 +183,10 @@ const BOTTOM = 6
  */
 const PictureFrame: React.FC<{ size: MotionValue<number>; top: number }> = ({ size, top }) => {
   const parts = [
-    { panel: (s: number) => `translate3d(0, ${top * s - 100}%, 0)`, x: SIDE, y: top, corner: '-left-px -top-px', origin: '1px 1px', at: '100% 100%' },
-    { panel: (s: number) => `translate3d(${100 - SIDE * s}%, 0, 0)`, x: -SIDE, y: top, corner: '-right-px -top-px', origin: '38px 1px', at: '0% 100%' },
-    { panel: (s: number) => `translate3d(0, ${100 - BOTTOM * s}%, 0)`, x: -SIDE, y: -BOTTOM, corner: '-bottom-px -right-px', origin: '38px 38px', at: '0% 0%' },
-    { panel: (s: number) => `translate3d(${SIDE * s - 100}%, 0, 0)`, x: SIDE, y: -BOTTOM, corner: '-bottom-px -left-px', origin: '1px 38px', at: '100% 0%' },
+    { name: 'top', panel: (s: number) => `translate3d(0, ${top * s - 100}%, 0)`, x: SIDE, y: top, corner: '-left-px -top-px', origin: '1px 1px', at: '100% 100%' },
+    { name: 'right', panel: (s: number) => `translate3d(${100 - SIDE * s}%, 0, 0)`, x: -SIDE, y: top, corner: '-right-px -top-px', origin: '38px 1px', at: '0% 100%' },
+    { name: 'bottom', panel: (s: number) => `translate3d(0, ${100 - BOTTOM * s}%, 0)`, x: -SIDE, y: -BOTTOM, corner: '-bottom-px -right-px', origin: '38px 38px', at: '0% 0%' },
+    { name: 'left', panel: (s: number) => `translate3d(${SIDE * s - 100}%, 0, 0)`, x: SIDE, y: -BOTTOM, corner: '-bottom-px -left-px', origin: '1px 38px', at: '100% 0%' },
   ]
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -190,6 +198,8 @@ const PictureFrame: React.FC<{ size: MotionValue<number>; top: number }> = ({ si
 }
 
 interface FramePartProps {
+  /** The side of the panel; its corner is the next one clockwise, starting at the top left */
+  name: string
   size: MotionValue<number>
   panel: (s: number) => string
   x: number
@@ -199,15 +209,15 @@ interface FramePartProps {
   at: string
 }
 
-const FramePart: React.FC<FramePartProps> = ({ size, panel, x, y, corner, origin, at }) => {
+const FramePart: React.FC<FramePartProps> = ({ name, size, panel, x, y, corner, origin, at }) => {
   const panelMove = useTransform(size, panel)
   const cornerMove = useTransform(size, (s) => `translate3d(${x * s}%, ${y * s}%, 0)`)
   return (
     <>
-      <motion.div className="absolute inset-0 bg-ios-grouped" style={{ transform: panelMove, willChange: 'transform' }} />
-      <motion.div className="absolute inset-0" style={{ transform: cornerMove, willChange: 'transform' }}>
+      <motion.div className={`zoom-${name} absolute inset-0 bg-ios-grouped`} style={{ transform: panelMove, willChange: 'transform' }} />
+      <motion.div className={`zoom-${name}-corner absolute inset-0`} style={{ transform: cornerMove, willChange: 'transform' }}>
         <motion.div
-          className={`absolute h-[39px] w-[39px] ${corner}`}
+          className={`zoom-round absolute h-[39px] w-[39px] ${corner}`}
           style={{
             scale: size,
             transformOrigin: origin,

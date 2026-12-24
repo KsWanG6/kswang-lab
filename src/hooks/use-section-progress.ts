@@ -57,11 +57,12 @@ const pageTop = (el: HTMLElement) => {
 
 /**
  * 0 when the section's top is at `from` (a fraction of the screen height, 0 = top edge),
- * 1 when its bottom is at `to`.
+ * 1 when its bottom is at `to`. With `off` it stays 0 and costs nothing.
  */
-export function useSectionProgress(ref: React.RefObject<HTMLElement>, from = 0, to = 1): MotionValue<number> {
+export function useSectionProgress(ref: React.RefObject<HTMLElement>, from = 0, to = 1, off = false): MotionValue<number> {
   const progress = useMotionValue(0)
   useLayoutEffect(() => {
+    if (off) return
     let start = 0
     let length = 1
     return add({
@@ -74,6 +75,6 @@ export function useSectionProgress(ref: React.RefObject<HTMLElement>, from = 0, 
       },
       update: () => progress.set(Math.min(1, Math.max(0, (window.scrollY - start) / length))),
     })
-  }, [ref, from, to, progress])
+  }, [ref, from, to, off, progress])
   return progress
 }
