@@ -2,7 +2,8 @@
  * How far the visitor has scrolled through a section, as a motion value from 0 to 1.
  *
  * All sections share one scroll listener, and their positions are measured only when the page
- * changes size. Reading them on every scroll event forces a layout per frame, which made fast
+ * or the screen changes size. The screen height is that of a 100vh box: window.innerHeight changes
+ * while the iPhone's address bar slides away, which made the animations jump during a scroll. Reading them on every scroll event forces a layout per frame, which made fast
  * scrolling stutter. A section that is off screen keeps its value, so it costs nothing.
  */
 import React, { useLayoutEffect } from 'react'
@@ -16,17 +17,24 @@ interface Tracker {
 const trackers = new Set<Tracker>()
 const updateAll = () => trackers.forEach((t) => t.update())
 const measureAll = () => {
+  screenHeight = screenBox?.offsetHeight || window.innerHeight
   trackers.forEach((t) => t.measure())
   updateAll()
 }
 let sizes: ResizeObserver | null = null
+let screenBox: HTMLElement | null = null
+let screenHeight = 1
 
 const add = (t: Tracker) => {
   if (!trackers.size) {
     window.addEventListener('scroll', updateAll, { passive: true })
-    window.addEventListener('resize', measureAll)
+    screenBox = document.createElement('div')
+    screenBox.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none'
+    document.body.append(screenBox)
+    screenHeight = screenBox.offsetHeight || window.innerHeight
     sizes = new ResizeObserver(measureAll)
     sizes.observe(document.body)
+    sizes.observe(screenBox)
   }
   trackers.add(t)
   t.measure()
@@ -35,8 +43,8 @@ const add = (t: Tracker) => {
     trackers.delete(t)
     if (trackers.size) return
     window.removeEventListener('scroll', updateAll)
-    window.removeEventListener('resize', measureAll)
     sizes?.disconnect()
+    screenBox?.remove()
   }
 }
 
@@ -61,8 +69,8 @@ export function useSectionProgress(ref: React.RefObject<HTMLElement>, from = 0, 
         const el = ref.current
         if (!el) return
         const top = pageTop(el)
-        start = top - from * window.innerHeight
-        length = Math.max(1, top + el.offsetHeight - to * window.innerHeight - start)
+        start = top - from * screenHeight
+        length = Math.max(1, top + el.offsetHeight - to * screenHeight - start)
       },
       update: () => progress.set(Math.min(1, Math.max(0, (window.scrollY - start) / length))),
     })

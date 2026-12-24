@@ -77,9 +77,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
 
   const titleOpacity = useMap(p, [0, 0.25], [1, 0])
   const titleY = useMap(p, [0, 0.25], [0, -70])
-  const clip = useMap(p, [0, 0.55],
-    [`inset(${top}% 10% 6% 10% round 38px)`, 'inset(0% 0% 0% 0% round 0px)'],
-  )
+  const frame = useMap<number>(p, [0, 0.55], [1, 0])
   const imgScale = useMap(p, [0, 0.55], [1.18, 1])
   // The frame starts in the lower half of the screen: move the picture down, so it shows the hot spots
   const imgY = useMap(p, [0, 0.55], ['17%', '0%'])
@@ -134,7 +132,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
           </motion.div>
         </motion.div>
 
-        <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
+        <div className="absolute inset-0">
           <picture>
             <source media="(max-aspect-ratio: 3/4)" srcSet={imageTall} />
             <motion.img
@@ -159,9 +157,66 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
               {t({ zh: 'SERS · 電化學感測 · 奈米材料', en: 'SERS · Electrochemical sensing · Nanomaterials' })}
             </p>
           </motion.div>
-        </motion.div>
+        </div>
+        <PictureFrame size={frame} top={top} />
       </div>
     </section>
+  )
+}
+
+/** Insets of the picture at the start, in % of the stage (the top one is measured) */
+const SIDE = 10
+const BOTTOM = 6
+
+/**
+ * The page-coloured frame around the hero picture: four panels and four round corners that slide
+ * outwards as `size` goes from 1 to 0. It looks like a clip-path that opens up, but animating a
+ * clip-path makes Safari redraw the whole picture on every frame; these parts are only moved.
+ */
+const PictureFrame: React.FC<{ size: MotionValue<number>; top: number }> = ({ size, top }) => {
+  const parts = [
+    { panel: (s: number) => `translate3d(0, ${top * s - 100}%, 0)`, x: SIDE, y: top, corner: '-left-px -top-px', origin: '1px 1px', at: '100% 100%' },
+    { panel: (s: number) => `translate3d(${100 - SIDE * s}%, 0, 0)`, x: -SIDE, y: top, corner: '-right-px -top-px', origin: '38px 1px', at: '0% 100%' },
+    { panel: (s: number) => `translate3d(0, ${100 - BOTTOM * s}%, 0)`, x: -SIDE, y: -BOTTOM, corner: '-bottom-px -right-px', origin: '38px 38px', at: '0% 0%' },
+    { panel: (s: number) => `translate3d(${SIDE * s - 100}%, 0, 0)`, x: SIDE, y: -BOTTOM, corner: '-bottom-px -left-px', origin: '1px 38px', at: '100% 0%' },
+  ]
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {parts.map((part) => (
+        <FramePart key={part.corner} size={size} {...part} />
+      ))}
+    </div>
+  )
+}
+
+interface FramePartProps {
+  size: MotionValue<number>
+  panel: (s: number) => string
+  x: number
+  y: number
+  corner: string
+  origin: string
+  at: string
+}
+
+const FramePart: React.FC<FramePartProps> = ({ size, panel, x, y, corner, origin, at }) => {
+  const panelMove = useTransform(size, panel)
+  const cornerMove = useTransform(size, (s) => `translate3d(${x * s}%, ${y * s}%, 0)`)
+  return (
+    <>
+      <motion.div className="absolute inset-0 bg-ios-grouped" style={{ transform: panelMove, willChange: 'transform' }} />
+      <motion.div className="absolute inset-0" style={{ transform: cornerMove, willChange: 'transform' }}>
+        <motion.div
+          className={`absolute h-[39px] w-[39px] ${corner}`}
+          style={{
+            scale: size,
+            transformOrigin: origin,
+            willChange: 'transform',
+            background: `radial-gradient(circle at ${at}, transparent 37.5px, var(--backgrounds-grouped-primary) 38px)`,
+          }}
+        />
+      </motion.div>
+    </>
   )
 }
 
@@ -176,9 +231,14 @@ const Word: React.FC<{ word: string; p: MotionValue<number>; start: number; end:
   end,
   spaced = true,
 }) => {
-  const opacity = useMap(p, [start, end], [0.18, 1])
+  // The colour is faded instead of the opacity: Safari gives every see-through word a layer of its
+  // own, and two dozen of them slowed down the whole top of the page
+  const color = useTransform(p, (v) => {
+    const shown = Math.round(transform(v, [start, end], [18, 100]))
+    return shown === 100 ? 'var(--labels-primary)' : `color-mix(in srgb, var(--labels-primary) ${shown}%, transparent)`
+  })
   return (
-    <motion.span style={{ opacity }} className="inline-block">
+    <motion.span style={{ color }} className="inline-block">
       {word}
       {spaced ? '\u00a0' : null}
     </motion.span>
@@ -387,15 +447,20 @@ export const StatsRow: React.FC = () => {
   <section className="home-frame pb-24 pt-16 md:pt-24">
     <div className="grid grid-cols-3 gap-4">
       {[
-        [stats.papers, t({ zh: `SCI 期刊論文（${stats.firstYear}–${stats.lastYear}）`, en: `SCI journal papers, ${stats.firstYear}–${stats.lastYear}` })],
+        [stats.papers, t({ zh: `SCI 期刊論文|（${stats.firstYear}\u2060–\u2060${stats.lastYear}）`, en: `SCI journal papers, |${stats.firstYear}\u2060–\u2060${stats.lastYear}` })],
         [stats.hIndex, 'h-index'],
-        [stats.patents, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
+        [stats.patents, t({ zh: '中華民國|發明專利', en: 'Taiwan invention patents' })],
       ].map(([n, label], i) => (
         <Reveal key={String(label)} delay={i * 0.12}>
           <p className="text-5xl md:text-8xl font-bold tracking-[-0.04em] text-ios-label tabular-nums">
             <CountUp to={Number(n)} />
           </p>
-          <p className="mt-2 text-sm text-ios-label2 md:text-lg">{label}</p>
+          <p className="mt-2 text-sm text-ios-label2 md:text-lg">
+            {/* | marks where a narrow column may start a new line */}
+            {String(label).split('|').map((x) => (
+              <span key={x} className="inline-block whitespace-pre-wrap">{x}</span>
+            ))}
+          </p>
         </Reveal>
       ))}
     </div>

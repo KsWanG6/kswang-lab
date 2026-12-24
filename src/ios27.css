@@ -126,6 +126,13 @@ body {
   backdrop-filter: blur(20px) saturate(1.8);
 }
 
+/* Phones and tablets: blurring a moving picture again for every frame makes scrolling stutter */
+@media (hover: none) and (pointer: coarse) {
+  /* will-change: without a layer of its own the bar and its shadow would be redrawn all the time */
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(250, 250, 253, 0.94); will-change: transform; }
+  .dark .glass { background: rgba(36, 36, 39, 0.94); }
+}
+
 /* Hairline separators */
 .divide-y > :not([hidden]) ~ :not([hidden]) {
   border-top-width: 0.5px;
