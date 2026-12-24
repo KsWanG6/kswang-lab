@@ -12,12 +12,11 @@ import { RecruitState, STATE_LABEL, recruitment } from '../../data/recruitment'
 import { thrusts } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
 
-const SectionTitle: React.FC<{ eyebrow: T; title: T; note?: T }> = ({ eyebrow, title, note }) => {
+const SectionTitle: React.FC<{ title: T; note?: T }> = ({ title, note }) => {
   const { t } = useLang()
   return (
     <Reveal>
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-purple">{t(eyebrow)}</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">{t(title)}</h2>
+      <h2 className="t-section text-ios-label">{t(title)}</h2>
       {note ? <p className="mt-2 max-w-3xl text-ios-label2">{t(note)}</p> : null}
     </Reveal>
   )
@@ -39,18 +38,15 @@ export const PIProfile: React.FC = () => {
     <Reveal className="overflow-hidden rounded-card bg-ios-card">
       <div className="p-6 md:p-8">
         <div className="flex flex-col items-start gap-6 sm:flex-row">
-          <img
-            src={pi.avatar}
-            alt={`${pi.name} (${pi.nameZh})`}
-            className="h-28 w-28 flex-shrink-0 rounded-full bg-white object-cover"
-          />
+          <span className="h-32 w-32 flex-shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-ios-sep">
+            {/* Slightly enlarged: the file has a faint circle around its edge */}
+            <img src={pi.avatar} alt={`${pi.name} (${pi.nameZh})`} className="h-full w-full scale-[1.06] object-cover" />
+          </span>
           <div className="flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ios-label2">
-              {t({ zh: '主持人', en: 'Principal Investigator' })}
-            </p>
-            <h2 className="mt-1 text-2xl font-semibold text-ios-label md:text-3xl">
-              {pi.name} <span className="text-ios-label2">{pi.nameZh}</span>
+            <h2 className="t-section text-ios-label">
+              {pi.name} <span className="whitespace-nowrap">{pi.nameZh}</span>
             </h2>
+            <p className="mt-1 font-semibold text-ios-label">{t({ zh: '主持人', en: 'Principal Investigator' })}</p>
             <ul className="mt-2 space-y-0.5 text-sm text-ios-label2">
               {pi.positions.map((p) => (
                 <li key={t(p)}>{t(p)}</li>
@@ -87,7 +83,7 @@ export const PIProfile: React.FC = () => {
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {pi.stats.map((s) => (
             <div key={s.value + t(s.label)} className="rounded-[14px] bg-ios-fill p-4 text-center">
-              <p className="text-2xl font-extrabold text-ios-label">{s.value}</p>
+              <p className="text-2xl font-bold text-ios-label">{s.value}</p>
               <p className="mt-0.5 text-xs text-ios-label2">{t(s.label)}</p>
             </div>
           ))}
@@ -105,12 +101,12 @@ export const PIProfile: React.FC = () => {
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div>
             <h3 className="inline-flex items-center gap-2 font-semibold text-ios-label">
-              <BookOpen className="h-4 w-4 text-ios-purple" /> {t({ zh: '學經歷', en: 'Education & positions' })}
+              <BookOpen className="h-4 w-4 text-ios-blue" /> {t({ zh: '學經歷', en: 'Education & positions' })}
             </h3>
             <ol className="mt-3 space-y-3 border-l border-ios-sep pl-4">
               {pi.timeline.map((tl) => (
                 <li key={t(tl.years) + t(tl.role)} className="relative">
-                  <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-ios-purple" aria-hidden="true" />
+                  <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-ios-blue" aria-hidden="true" />
                   <p className="text-xs text-ios-label2">{t(tl.years)}</p>
                   <p className="text-sm font-medium text-ios-label">{t(tl.role)}</p>
                   <p className="text-sm text-ios-label2">{t(tl.place)}</p>
@@ -120,12 +116,12 @@ export const PIProfile: React.FC = () => {
           </div>
           <div>
             <h3 className="inline-flex items-center gap-2 font-semibold text-ios-label">
-              <Award className="h-4 w-4 text-ios-orange" /> {t({ zh: '重要獲獎', en: 'Selected honors' })}
+              <Award className="h-4 w-4 text-ios-blue" /> {t({ zh: '重要獲獎', en: 'Selected honors' })}
             </h3>
             <ul className="mt-3 space-y-3">
               {pi.honors.map((h) => (
                 <li key={t(h.text)} className="flex gap-3 text-sm">
-                  <span className="w-16 flex-shrink-0 font-semibold text-ios-label">{h.year}</span>
+                  <span className="w-[4.75rem] flex-shrink-0 whitespace-nowrap font-semibold tabular-nums text-ios-label">{h.year}</span>
                   <span className="leading-relaxed text-ios-label2">{t(h.text)}</span>
                 </li>
               ))}
@@ -199,12 +195,12 @@ export const Team: React.FC = () => {
   const { t, to } = useLang()
   return (
   <section id="people-team" className="scroll-mt-28">
-    <SectionTitle eyebrow={{ zh: '團隊', en: 'Team' }} title={{ zh: '成員', en: 'Members' }} />
+    <SectionTitle title={{ zh: '成員', en: 'Members' }} />
     {members.length ? (
       <div className="mt-6 space-y-8">
         {ROLE_ORDER.filter((r) => members.some((m) => m.role === r)).map((r) => (
           <div key={r}>
-            <h3 className="mb-3 text-lg font-semibold text-ios-label">{t(ROLE_LABEL[r])}</h3>
+            <h3 className="t-card mb-3 text-ios-label">{t(ROLE_LABEL[r])}</h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {members
                 .filter((m) => m.role === r)
@@ -217,7 +213,7 @@ export const Team: React.FC = () => {
       </div>
     ) : (
       <Reveal className="mt-6 flex flex-col items-start gap-4 rounded-card border border-dashed border-ios-sep p-6 sm:flex-row sm:items-center">
-        <span className="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-ios-purple text-white">
+        <span className="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full tag-blue">
           <UserPlus className="h-6 w-6" />
         </span>
         <div className="flex-1">
@@ -244,7 +240,7 @@ export const Team: React.FC = () => {
 export const Alumni: React.FC = () =>
   alumni.length ? (
     <section>
-      <SectionTitle eyebrow={{ zh: '畢業成員', en: 'Alumni' }} title={{ zh: '成員去向', en: 'Where our members went' }} />
+      <SectionTitle title={{ zh: '成員去向', en: 'Where our members went' }} />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {alumni.map((m, i) => (
           <MemberCard key={m.name} m={m} i={i} />
@@ -257,7 +253,7 @@ export const Collaborators: React.FC = () => {
   const { t } = useLang()
   return collaborators.length ? (
     <section>
-      <SectionTitle eyebrow={{ zh: '合作網絡', en: 'Network' }} title={{ zh: '合作者', en: 'Collaborators' }} />
+      <SectionTitle title={{ zh: '合作者', en: 'Collaborators' }} />
       <Reveal className="mt-6 divide-y divide-ios-sep rounded-card bg-ios-card">
         {collaborators.map((c) => (
           <div key={c.name} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-4">
@@ -284,8 +280,8 @@ export const Collaborators: React.FC = () => {
 /* ------------------------------------------------------------------ */
 
 const STATE_STYLE: Record<RecruitState, string> = {
-  open: 'bg-ios-green text-white',
-  inquire: 'bg-ios-blue text-white',
+  open: 'tag-green',
+  inquire: 'tag-blue',
   paused: 'bg-ios-fill text-ios-label2',
 }
 
@@ -299,7 +295,6 @@ export const OpenPositions: React.FC = () => {
   return (
     <section id="people-join" className="scroll-mt-28">
       <SectionTitle
-        eyebrow={{ zh: '加入團隊', en: 'Join the team' }}
         title={{ zh: '招募中的名額', en: 'Open positions' }}
         note={{ zh: `狀態更新於 ${recruitment.updated}。`, en: `Status as of ${recruitment.updated}.` }}
       />
@@ -307,7 +302,7 @@ export const OpenPositions: React.FC = () => {
         {rows.map((r, i) => (
           <Reveal key={r.href + t(r.label)} delay={i * 0.08} className="h-full">
             <a href={r.href} className="group flex h-full flex-col rounded-card bg-ios-card p-5 transition-shadow hover:shadow-md">
-              <span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[r.s.state]}`}>
+              <span className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${STATE_STYLE[r.s.state]}`}>
                 {t(STATE_LABEL[r.s.state])}
               </span>
               <h3 className="mt-3 font-semibold text-ios-label">{t(r.label)}</h3>

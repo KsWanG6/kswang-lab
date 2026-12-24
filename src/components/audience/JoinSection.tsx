@@ -39,7 +39,7 @@ const TopicGrid: React.FC<{ list: typeof topics; kind: 'undergrad' | 'graduate' 
   </div>
 )
 
-const FirstWeeks: React.FC<{ accent: string }> = ({ accent }) => (
+const FirstWeeks: React.FC = () => (
   <Block
     title={{ zh: '加入後的前四週', en: 'Your first four weeks' }}
     note={
@@ -49,7 +49,7 @@ const FirstWeeks: React.FC<{ accent: string }> = ({ accent }) => (
       }
     }
   >
-    <Steps accent={accent} steps={firstWeeks} />
+    <Steps steps={firstWeeks} />
   </Block>
 )
 
@@ -98,7 +98,7 @@ const TrackSwitch: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
             {active ? (
               <motion.span
                 layoutId="join-track-thumb"
-                className="absolute inset-0 rounded-full bg-ios-blue text-white shadow-md"
+                className="absolute inset-0 rounded-full bg-ios-blue text-white"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             ) : null}
@@ -114,7 +114,7 @@ const Undergrad: React.FC = () => {
   const u = recruitment.undergrad
   return (
     <>
-      <RecruitStatus kind="undergrad" accent="bg-ios-blue" />
+      <RecruitStatus kind="undergrad" />
 
       <section id="join-topics" className="scroll-mt-28">
         <Block
@@ -138,7 +138,7 @@ const Undergrad: React.FC = () => {
         <TopicGrid list={examples} kind="undergrad" />
       </Block>
 
-      <FirstWeeks accent="bg-ios-blue" />
+      <FirstWeeks />
 
       <Block title={{ zh: '適合誰？', en: 'Who is it for?' }}>
         <ForWhom />
@@ -229,7 +229,6 @@ const Undergrad: React.FC = () => {
           zh: '信件範本已幫你列好要寫的項目：系級、感興趣的題目、可開始時間與附件。填好寄出，我們會盡快回覆並安排見面。',
           en: 'The email template lists what to include: your department and year, the topic you like, when you can start and attachments. Send it and we will reply and arrange a meeting.',
         }}
-        accent="bg-ios-blue"
       />
     </>
   )
@@ -251,7 +250,7 @@ const Graduate: React.FC = () => {
   const phd = recruitment.phd
   return (
     <>
-      <RecruitStatus kind="graduate" accent="bg-ios-purple" />
+      <RecruitStatus kind="graduate" />
 
       <Block
         title={{ zh: '申請分兩步', en: 'Applying takes two steps' }}
@@ -285,7 +284,6 @@ const Graduate: React.FC = () => {
               zh: `${stats.firstYear}–${stats.lastYear} 年累積 ${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}），${stats.covers} 篇獲選期刊封面，並取得 ${stats.patents} 項中華民國專利。`,
               en: `${stats.papers} SCI journal papers from ${stats.firstYear}–${stats.lastYear} (h-index ${stats.hIndex}), ${stats.covers} journal covers and ${stats.patents} Taiwan patents.`,
             }}
-            tint="bg-ios-orange"
           />
           <FeatureCard
             icon={Layers}
@@ -295,7 +293,6 @@ const Graduate: React.FC = () => {
               zh: '同時接觸高分子合成、奈米材料、光譜量測與電化學，培養材料與生醫感測兩端的能力。',
               en: 'Polymer synthesis, nanomaterials, spectroscopy and electrochemistry — skills on both the materials and the biosensing side.',
             }}
-            tint="bg-ios-green"
           />
           <FeatureCard
             icon={Users}
@@ -305,12 +302,11 @@ const Graduate: React.FC = () => {
               zh: '與多個研究團隊共同發表論文，題目涵蓋臨床檢測、環境監測與材料產業應用。',
               en: 'Joint papers with several research groups, spanning clinical testing, environmental monitoring and industrial materials.',
             }}
-            tint="bg-ios-purple"
           />
         </div>
       </Block>
 
-      <FirstWeeks accent="bg-ios-purple" />
+      <FirstWeeks />
 
       <Block title={{ zh: '常見問題', en: 'FAQ' }}>
         <Faq
@@ -372,7 +368,6 @@ const Graduate: React.FC = () => {
           zh: '信件範本已列好申請身分、入學管道與時間、研究興趣與附件清單。報考前或錄取後都歡迎來信。',
           en: 'The email template lists the program, admission route and year, research interests and attachments. Email before applying or after admission.',
         }}
-        accent="bg-ios-purple"
       />
     </>
   )
@@ -384,7 +379,6 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
   const dir = track === 'graduate' ? 1 : -1
   return (
     <AudiencePage
-      eyebrow={{ zh: 'Join Us · 招生', en: 'Join Us' }}
       title={
         track === 'undergrad'
           ? { zh: '大學部專題生招募', en: 'Undergraduate research projects' }
@@ -401,7 +395,6 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
               en: 'The lab is moving from SERS and nanohybrids toward molecular imprinting, MXene/COF electrochemical interfaces and solid-state batteries. Below: recruiting status, open topics, your first weeks and how to apply.',
             }
       }
-      accent={track === 'undergrad' ? 'bg-ios-blue' : 'bg-ios-purple'}
     >
       <TrackSwitch track={track} onTrackChange={onTrackChange} />
       <AnimatePresence mode="wait" initial={false}>

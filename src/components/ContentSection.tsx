@@ -26,7 +26,7 @@ const AchievementList: React.FC<{ id?: string; title: T; items: Achievement[] }>
   return (
   <section id={id} className="mt-14 scroll-mt-28">
     <Reveal>
-      <h2 className="text-2xl font-semibold text-ios-label mb-4">
+      <h2 className="t-section text-ios-label mb-4">
         {t(title)} <span className="text-base font-normal text-ios-label2">· {items.length}</span>
       </h2>
     </Reveal>
@@ -70,7 +70,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                     zh: '實驗室的未來方向，以及支撐它的五個研究領域：SERS 與光電感測、奈米與生物技術、表面分析、高分子複合材料與生物高分子，以及金屬奈米粒子／陣列。',
                     en: 'Where the lab is heading, and the five areas its work is built on: SERS & optoelectronic sensing, nanotechnology & biotechnology, surface analysis, polymer composites & biopolymers, and metal nanoparticles/arrays.',
                   })}
-                  accentGradient="bg-ios-blue"
                 />
 
                 <JumpLinks
@@ -85,12 +84,12 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
 
                 <section id="research-areas" className="scroll-mt-28">
                   <Reveal>
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">
+                    <h2 className="t-section text-ios-label">
                       {t({ zh: '現有研究領域', en: 'Current research areas' })}
-                    </p>
-                    <h2 className="mt-2 mb-6 text-2xl md:text-3xl font-bold tracking-tight text-ios-label">
-                      {t({ zh: `${stats.papers} 篇 SCI 論文累積的基礎`, en: `Foundations from ${stats.papers} SCI papers` })}
                     </h2>
+                    <p className="t-lead mb-6 mt-2 text-ios-label2">
+                      {t({ zh: `${stats.papers} 篇 SCI 論文累積的基礎`, en: `Foundations from ${stats.papers} SCI papers` })}
+                    </p>
                   </Reveal>
                   <ScrollHint label={t({ zh: '5 個研究領域・往下捲動', en: '5 research areas · scroll for more' })} />
                   <div className="space-y-5 md:space-y-6">
@@ -105,7 +104,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                         image={area.image}
                         topics={area.topics.map(t)}
                         papers={area.papers}
-                        accent={area.accent}
                         leadsTo={thrusts
                           .filter((th) => th.buildsOn.includes(area.id))
                           .map((th) => ({ stage: t(th.stage), title: t(th.title), accent: th.accent }))}
@@ -130,7 +128,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 <SectionHeader
                   title={t({ zh: '成員', en: 'People' })}
                   subtitle={t({ zh: '主持人、團隊成員，以及如何加入。', en: 'The principal investigator, the team, and how to join it.' })}
-                  accentGradient="bg-ios-purple"
                 />
                 <JumpLinks
                   items={[
@@ -176,7 +173,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                     zh: `${stats.papers} 篇 SCI 期刊論文（${stats.firstYear}–${stats.lastYear}），以及專利、研討會論文與獲獎。`,
                     en: `${stats.papers} SCI journal papers (${stats.firstYear}–${stats.lastYear}), plus patents, conference papers and honors.`,
                   })}
-                  accentGradient="bg-ios-green"
                 />
 
                 <JumpLinks
@@ -193,7 +189,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 <Reveal className="flex flex-wrap gap-3">
                   {pubStats.filter(([n]) => n !== '0').map(([n, label]) => (
                     <div key={t(label)} className="min-w-[140px] flex-1 rounded-card bg-ios-card p-4 text-center">
-                      <p className="text-2xl font-extrabold text-ios-label">{n}</p>
+                      <p className="text-2xl font-bold text-ios-label">{n}</p>
                       <p className="mt-1 text-xs text-ios-label2">{t(label)}</p>
                     </div>
                   ))}
@@ -212,7 +208,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
 
                 <section id="pub-featured" className="mt-14 scroll-mt-28">
                   <Reveal>
-                    <h2 className="mb-4 text-2xl font-semibold text-ios-label">{t({ zh: '精選論文', en: 'Featured' })}</h2>
+                    <h2 className="t-section mb-4 text-ios-label">{t({ zh: '精選論文', en: 'Featured' })}</h2>
                   </Reveal>
                   <div className="space-y-4">
                     {featured.map((p, i) => (
@@ -223,7 +219,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
 
                 <section id="pub-journal" className="mt-14 scroll-mt-28">
                   <Reveal>
-                    <h2 className="mb-4 text-2xl font-semibold text-ios-label">{t({ zh: '期刊論文', en: 'Journal papers' })}</h2>
+                    <h2 className="t-section mb-4 text-ios-label">{t({ zh: '期刊論文', en: 'Journal papers' })}</h2>
                   </Reveal>
                   <PublicationsList items={publications} initialYearsToShow={5} loadMoreYears={3} />
                 </section>
@@ -257,7 +253,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                     zh: '招生、新研究、論文、專利與獲獎，依時間由新到舊。',
                     en: 'Recruiting, new research, papers, patents and awards — newest first.',
                   })}
-                  accentGradient="bg-ios-blue"
                 />
                 <NewsFeed />
               </div>
@@ -276,12 +271,11 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                     zh: '歡迎有興趣的學生與合作夥伴來信。',
                     en: 'We welcome inquiries from prospective students and collaborators.',
                   })}
-                  accentGradient="bg-ios-pink"
                 />
 
                 <div className="grid md:grid-cols-2 gap-8">
                   <Reveal>
-                    <h2 className="text-xl font-semibold text-ios-label mb-4">
+                    <h2 className="t-card text-ios-label mb-4">
                       {t({ zh: '實驗室資訊', en: 'Lab Information' })}
                     </h2>
                     <div className="space-y-3 text-ios-label2">
@@ -307,7 +301,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                   </Reveal>
 
                   <Reveal delay={0.1}>
-                    <h2 className="text-xl font-semibold text-ios-label mb-4">
+                    <h2 className="t-card text-ios-label mb-4">
                       {t({ zh: '聯絡方式', en: 'Get in Touch' })}
                     </h2>
                     <div className="space-y-3 text-ios-label2">
@@ -328,7 +322,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 </div>
 
                 <Reveal delay={0.1} className="mt-8 p-6 bg-ios-card rounded-card border border-transparent">
-                  <h2 className="text-lg font-semibold text-ios-label mb-3">
+                  <h2 className="t-card text-ios-label mb-3">
                     {t({ zh: '想加入的同學', en: 'Prospective Students' })}
                   </h2>
                   <p className="text-ios-label2">

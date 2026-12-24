@@ -55,8 +55,8 @@ export const PaperLink: React.FC<{ p: Paper }> = ({ p }) => (
 
 const STATE_STYLE: Record<ThrustState, string> = {
   planned: 'bg-ios-fill text-ios-label2',
-  active: 'bg-ios-green text-white',
-  results: 'bg-ios-blue text-white',
+  active: 'tag-green',
+  results: 'tag-blue',
 }
 
 const Line: React.FC<{ label: T; value: T | null }> = ({ label, value }) => {
@@ -86,13 +86,13 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
         <ScienceFigure scene={th.scene} className={`md:col-span-2 ${flip ? 'md:order-2' : ''}`} />
         <div className="p-6 md:col-span-3 md:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full ${th.accent} px-3 py-1 text-xs font-bold text-white`}>{t(th.stage)}</span>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[th.state]}`}>
+            <span className={`rounded-full ${th.accent} px-3 py-1 text-xs font-semibold text-white`}>{t(th.stage)}</span>
+            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STATE_STYLE[th.state]}`}>
               {t(THRUST_STATE_LABEL[th.state])}
             </span>
-            <span className="text-xs uppercase tracking-[0.15em] text-ios-label2">{t(th.field)}</span>
+            <span className="text-xs text-ios-label2">{t(th.field)}</span>
           </div>
-          <h3 className="mt-4 text-xl font-semibold leading-snug text-ios-label md:text-2xl">{t(th.title)}</h3>
+          <h3 className="t-panel mt-4 text-ios-label">{t(th.title)}</h3>
 
           <dl className="mt-4 space-y-4 text-sm leading-relaxed">
             <div>
@@ -159,7 +159,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
               </a>
             ) : null}
             {th.industry ? (
-              <a href={to('/industry')} className="inline-flex items-center gap-1.5 text-ios-pink hover:opacity-70">
+              <a href={to('/industry')} className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
                 <Building2 className="h-4 w-4" />
                 {t({ zh: '產學共同開發', en: 'Industry co-development' })} ›
               </a>
@@ -206,44 +206,39 @@ const collabBody: T = {
 
 export const GetInvolved: React.FC = () => {
   const { t, to } = useLang()
-  const entries: { icon: typeof GraduationCap; title: T; text: T; href: string; tint: string }[] = [
+  const entries: { icon: typeof GraduationCap; title: T; text: T; href: string }[] = [
     {
       icon: GraduationCap,
       title: { zh: '大學部專題', en: 'Undergraduate projects' },
       text: { zh: '從主軸一延伸的小題目開始。', en: 'Start with a small topic drawn from Thrust 1.' },
       href: to('/join/undergrad'),
-      tint: 'bg-ios-blue',
     },
     {
       icon: Users,
       title: { zh: '碩士與博士班', en: 'Master’s & PhD' },
       text: { zh: '三個主軸都有開放題目。', en: 'Open topics across all three thrusts.' },
       href: to('/join/graduate'),
-      tint: 'bg-ios-purple',
     },
     {
       icon: Building2,
       title: { zh: '產業合作', en: 'Industry' },
       text: { zh: '專利技術、樣品測試與共同開發。', en: 'Patented technologies, testing and co-development.' },
       href: to('/industry'),
-      tint: 'bg-ios-pink',
     },
   ]
   return (
     <section id="research-involved" className="scroll-mt-28">
       <Reveal>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">
-          {t({ zh: '參與方式', en: 'Get involved' })}
-        </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-ios-label md:text-3xl">
+        <h2 className="t-section text-ios-label">{t({ zh: '參與方式', en: 'Get involved' })}</h2>
+        <p className="t-lead mt-2 text-ios-label2">
           {t({ zh: '一起研究這些問題', en: 'Work on these questions with us' })}
-        </h2>
+        </p>
       </Reveal>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {entries.map((e, i) => (
           <Reveal key={e.href} delay={i * 0.08} className="h-full">
             <a href={e.href} className="group flex h-full flex-col rounded-card bg-ios-card p-5 transition-shadow hover:shadow-md">
-              <span className={`inline-flex h-10 w-10 items-center justify-center rounded-[12px] ${e.tint} text-white`}>
+              <span className="tag-blue inline-flex h-10 w-10 items-center justify-center rounded-[12px]">
                 <e.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-semibold text-ios-label">{t(e.title)}</h3>
@@ -257,8 +252,8 @@ export const GetInvolved: React.FC = () => {
         ))}
       </div>
 
-      <Reveal className="mt-6 rounded-card bg-ios-blue p-8 text-white md:p-10">
-        <h3 className="text-2xl font-bold">{t({ zh: '學術合作', en: 'Academic collaboration' })}</h3>
+      <Reveal className="mt-6 rounded-card bg-ios-navy p-8 text-white md:p-10">
+        <h3 className="t-section">{t({ zh: '學術合作', en: 'Academic collaboration' })}</h3>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({
             zh: '臨床樣品、互補的分析技術、理論與模擬，或共同提案都歡迎——信件範本列出了能幫我們快速回覆的資訊。',

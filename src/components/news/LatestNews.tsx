@@ -18,7 +18,7 @@ const LatestNews: React.FC = () => {
   return (
     <section className="container mx-auto max-w-5xl px-4 pb-24">
       <Reveal>
-        <h2 className="text-center text-4xl font-bold tracking-tight text-ios-label md:text-5xl">
+        <h2 className="t-chapter text-center text-ios-label">
           {t({ zh: '最新消息', en: 'Latest news' })}
         </h2>
       </Reveal>
@@ -29,7 +29,7 @@ const LatestNews: React.FC = () => {
               <Badge id={n.category} />
               <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
             </div>
-            <h3 className="mt-3 text-lg font-semibold leading-snug text-ios-label">
+            <h3 className="t-card mt-3 text-ios-label">
               <ChemText text={t(n.title)} />
             </h3>
             {n.description ? (

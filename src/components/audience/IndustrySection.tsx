@@ -38,20 +38,18 @@ const IndustrySection: React.FC = () => {
 
   return (
     <AudiencePage
-      eyebrow={{ zh: 'Industry · 產學合作', en: 'Industry collaboration' }}
       title={{ zh: '把實驗室技術帶進你的產品', en: 'Bring the lab’s technology into your products' }}
       lead={{
         zh: '從感測晶片、檢測基板、功能性塗層到儲能材料，每項技術都有已發表論文或專利支持。下面依序是合作狀態、技術項目、專利、合作方式與洽詢方式。',
         en: 'From sensing chips and test substrates to functional coatings and energy materials, every technology is backed by published papers or patents. Below: status, technologies, patents, ways to work together and how to reach us.',
       }}
-      accent="bg-ios-pink"
     >
       <IndustryStatusPanel />
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {statTiles.map(([n, label]) => (
           <div key={n + t(label)} className="rounded-card bg-ios-card p-5 text-center">
-            <p className="text-3xl font-extrabold text-ios-label">{n}</p>
+            <p className="text-3xl font-bold text-ios-label">{n}</p>
             <p className="mt-1 text-xs text-ios-label2">{t(label)}</p>
           </div>
         ))}
@@ -86,7 +84,7 @@ const IndustrySection: React.FC = () => {
               ) : null}
               {developing.length ? (
                 <div>
-                  <h3 className="text-lg font-semibold text-ios-label">
+                  <h3 className="t-card text-ios-label">
                     {t({ zh: '開發中・歡迎共同開發', en: 'In development · co-development welcome' })}
                   </h3>
                   <p className="mt-1 text-sm text-ios-label2">
@@ -145,7 +143,6 @@ const IndustrySection: React.FC = () => {
 
       <Block title={{ zh: '合作流程', en: 'How it works' }}>
         <Steps
-          accent="bg-ios-pink"
           steps={[
             {
               title: { zh: '來信簡述需求', en: 'Tell us your need' },

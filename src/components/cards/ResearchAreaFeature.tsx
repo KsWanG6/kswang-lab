@@ -6,6 +6,7 @@
  */
 import React from 'react'
 import { ParallaxImage, Reveal } from '../motion/primitives'
+import ChemText from '../typography/ChemText'
 import { T, useLang } from '../../lib/i18n'
 
 export interface RepresentativePaper {
@@ -25,8 +26,6 @@ export interface ResearchAreaFeatureProps {
   image: string
   topics: string[]
   papers: RepresentativePaper[]
-  /** Tailwind background class for the accent bar and index badge */
-  accent: string
   /** Anchor id, so thrust cards can scroll here */
   id?: string
   /** The question this area asks, in one sentence */
@@ -42,7 +41,6 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
   image,
   topics,
   papers,
-  accent,
   id,
   question,
   leadsTo,
@@ -60,12 +58,7 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
           className="h-full w-full object-cover"
         />
         <div className="p-6 md:p-8">
-          <span
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${accent} text-sm font-bold text-white`}
-          >
-            {index + 1}
-          </span>
-          <h3 className="mt-4 text-xl md:text-2xl font-semibold leading-snug text-ios-label">{title}</h3>
+          <h3 className="t-panel text-ios-label">{title}</h3>
           {question ? <p className="mt-3 font-medium leading-relaxed text-ios-label">{question}</p> : null}
           <p className="mt-3 leading-relaxed text-ios-label2">{description}</p>
 
@@ -77,7 +70,7 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
             ))}
           </div>
 
-          <h4 className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-ios-label2">
+          <h4 className="mt-6 text-sm font-semibold text-ios-label">
             {t({ zh: '代表論文', en: 'Representative publications' })}
           </h4>
           <ul className="mt-3 divide-y divide-ios-sep">
@@ -91,10 +84,10 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
                       rel="noreferrer"
                       className="hover:text-ios-blue transition-colors"
                     >
-                      {p.title}
+                      <ChemText text={p.title} />
                     </a>
                   ) : (
-                    p.title
+                    <ChemText text={p.title} />
                   )}
                 </p>
                 <p className="mt-1 text-xs text-ios-label2">
@@ -107,7 +100,7 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
 
           {leadsTo && leadsTo.length ? (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-ios-sep pt-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ios-label2">{t({ zh: '延伸到', en: 'Leads to' })}</span>
+              <span className="text-sm font-semibold text-ios-label">{t({ zh: '延伸到', en: 'Leads to' })}</span>
               {leadsTo.map((tl) => (
                 <button
                   key={tl.stage}

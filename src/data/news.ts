@@ -25,12 +25,12 @@ export const newsMeta = {
 export type NewsCategory = 'recruiting' | 'research' | 'publication' | 'patent' | 'award' | 'people'
 
 export const NEWS_CATEGORIES: { id: NewsCategory; label: T; tint: string }[] = [
-  { id: 'recruiting', label: { zh: '招生', en: 'Recruiting' }, tint: 'bg-ios-green' },
-  { id: 'research', label: { zh: '研究', en: 'Research' }, tint: 'bg-ios-blue' },
-  { id: 'publication', label: { zh: '論文', en: 'Papers' }, tint: 'bg-ios-indigo' },
-  { id: 'patent', label: { zh: '專利', en: 'Patents' }, tint: 'bg-ios-orange' },
-  { id: 'award', label: { zh: '獲獎', en: 'Awards' }, tint: 'bg-ios-pink' },
-  { id: 'people', label: { zh: '人員', en: 'People' }, tint: 'bg-ios-purple' },
+  { id: 'recruiting', label: { zh: '招生', en: 'Recruiting' }, tint: 'tag-green' },
+  { id: 'research', label: { zh: '研究', en: 'Research' }, tint: 'tag-blue' },
+  { id: 'publication', label: { zh: '論文', en: 'Papers' }, tint: 'tag-blue' },
+  { id: 'patent', label: { zh: '專利', en: 'Patents' }, tint: 'tag-amber' },
+  { id: 'award', label: { zh: '獲獎', en: 'Awards' }, tint: 'tag-amber' },
+  { id: 'people', label: { zh: '人員', en: 'People' }, tint: 'tag-violet' },
 ]
 
 export interface NewsItem {

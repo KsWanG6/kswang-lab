@@ -8,6 +8,8 @@ module.exports = {
     },
     extend: {
       fontFamily: { sans: ['var(--font-sans)'] },
+      // Bundled fonts stop at 700
+      fontWeight: { extrabold: '700' },
       // Running text was 14.9px and notes 12.75px; both were hard to read
       fontSize: {
         xs: ['13.5px', { lineHeight: '1.45' }],

@@ -1,6 +1,6 @@
 import * as esbuild from 'esbuild'
 import { rimraf } from 'rimraf'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import stylePlugin from 'esbuild-style-plugin'
 import autoprefixer from 'autoprefixer'
 import tailwindcss from 'tailwindcss'
@@ -18,6 +18,7 @@ const ORIGIN = isProd ? SITE.origin : 'http://localhost:8000'
 const SITE_URL = ORIGIN + BASE
 
 await rimraf('dist')
+await checkFonts()
 
 /** Paper, patent and h-index counts, from the same data the pages show */
 async function loadStats() {
@@ -52,6 +53,7 @@ const esbuildOpts = {
     '.svg': 'file',
     '.jpg': 'file',
     '.mp4': 'file',
+    '.woff2': 'file',
   },
   plugins: [
     stylePlugin({
@@ -111,8 +113,20 @@ function pageHead(page, lang) {
   return tags.join('\n    ')
 }
 
+/** Text set in characters the bundled Chinese font was not cut for falls back to the visitor's own font */
+async function checkFonts() {
+  const names = (await readdir('src', { recursive: true })).filter((f) => /\.tsx?$/.test(f)).map((f) => `src/${f}`)
+  const text = (await Promise.all([...names, 'scripts/pages.mjs'].map((f) => readFile(f, 'utf8')))).join('')
+  const have = new Set(await readFile('src/assets/fonts/characters.txt', 'utf8'))
+  const missing = [...new Set(text)].filter((c) => c.codePointAt(0) >= 0x2e80 && !have.has(c))
+  if (missing.length) console.warn(`\nNew characters are not in the site's font yet: ${missing.join('')}\nRun  python3 scripts/fonts.py  and build again.\n`)
+}
+
 async function writePages() {
-  const template = await readFile('index.html', 'utf8')
+  // Fetch the fonts together with the page, so text is not redrawn in another font
+  const fonts = (await readdir('dist/assets')).filter((f) => f.endsWith('.woff2'))
+  const preload = fonts.map((f) => `<link rel="preload" href="${BASE}/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ')
+  const template = (await readFile('index.html', 'utf8')).replace('<!--FONTS-->', preload)
   const render = (head, lang, noscript) =>
     template
       .replace('<!--PAGE_HEAD-->', head)

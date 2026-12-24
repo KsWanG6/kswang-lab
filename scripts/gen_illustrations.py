@@ -1,4 +1,7 @@
-"""Generate topic illustrations (SVG) for the KSWang Lab website."""
+"""Generate topic illustrations (SVG) for the KSWang Lab website.
+
+Earlier flat versions: the site now shows the 3D pictures from scripts/blender/areas.py instead.
+"""
 import math, random, os, sys
 
 OUT = sys.argv[1]  # e.g. src/assets/illustrations/svg (then rasterize to ../*.jpg for the site)

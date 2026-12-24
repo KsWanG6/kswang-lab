@@ -1,7 +1,6 @@
 /**
  * Shared building blocks for the audience pages (undergraduates, graduate students, industry).
- * Keeps the same visual language as the rest of the site: white surfaces, soft borders,
- * gradient accents and rounded corners.
+ * Keeps the same visual language as the rest of the site: white surfaces, one blue and rounded corners.
  */
 import React from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -13,24 +12,18 @@ export const LAB_EMAIL = 'kuansyunwang@gmail.com'
 
 /** Page wrapper with a bilingual heading */
 export const AudiencePage: React.FC<{
-  eyebrow: T
   title: T
   lead: T
-  accent: string
   children: React.ReactNode
-}> = ({ eyebrow, title, lead, accent, children }) => {
+}> = ({ title, lead, children }) => {
   const { t } = useLang()
   return (
   <div>
     <div className="container mx-auto px-4 py-12 md:py-16">
       <div className="max-w-5xl mx-auto">
         <Reveal y={20}>
-        <p className="text-xs font-semibold tracking-[0.2em] text-ios-label2 uppercase">{t(eyebrow)}</p>
-        <div className="mt-2 flex items-center gap-3">
-          <span className={`inline-block h-8 w-1.5 rounded-full ${accent}`} aria-hidden="true" />
-          <h1 className="t-page-title">{t(title)}</h1>
-        </div>
-        <p className="mt-4 text-ios-label2 leading-relaxed max-w-3xl">{t(lead)}</p>
+        <h1 className="t-page-title">{t(title)}</h1>
+        <p className="t-lead mt-4 max-w-3xl text-ios-label2">{t(lead)}</p>
         </Reveal>
         <div className="mt-10 space-y-14">{children}</div>
       </div>
@@ -49,7 +42,7 @@ export const Block: React.FC<{ title: T; note?: T; children: React.ReactNode }> 
   return (
   <section>
     <Reveal>
-      <h2 className="text-2xl font-semibold text-ios-label">{t(title)}</h2>
+      <h2 className="t-section text-ios-label">{t(title)}</h2>
       {note ? <p className="mt-2 text-ios-label2">{t(note)}</p> : null}
     </Reveal>
     <div className="mt-6">{children}</div>
@@ -63,20 +56,19 @@ export const FeatureCard: React.FC<{
   title: T
   text: T
   tags?: T[]
-  tint?: string
   /** Position in its grid; staggers the entrance */
   i?: number
-}> = ({ icon: Icon, title, text, tags, tint = 'bg-ios-blue', i = 0 }) => {
+}> = ({ icon: Icon, title, text, tags, i = 0 }) => {
   const { t } = useLang()
   return (
   <Reveal delay={(i % 4) * 0.09} className="h-full">
   <div className="h-full rounded-card border border-transparent bg-ios-card p-6 transition-shadow hover:shadow-md">
     <span
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-[12px] ${tint} text-white shadow`}
+      className="tag-blue inline-flex h-10 w-10 items-center justify-center rounded-[12px]"
     >
       <Icon className="h-5 w-5" />
     </span>
-    <h3 className="mt-4 text-lg font-semibold text-ios-label">{t(title)}</h3>
+    <h3 className="t-card mt-4 text-ios-label">{t(title)}</h3>
     <p className="mt-2 text-sm leading-relaxed text-ios-label2">{t(text)}</p>
     {tags && tags.length > 0 ? (
       <div className="mt-4 flex flex-wrap gap-2">
@@ -93,10 +85,7 @@ export const FeatureCard: React.FC<{
 }
 
 /** Numbered process steps */
-export const Steps: React.FC<{ steps: { title: T; text: T }[]; accent?: string }> = ({
-  steps,
-  accent = 'bg-ios-blue',
-}) => {
+export const Steps: React.FC<{ steps: { title: T; text: T }[] }> = ({ steps }) => {
   const { t } = useLang()
   return (
   <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -104,7 +93,7 @@ export const Steps: React.FC<{ steps: { title: T; text: T }[]; accent?: string }
       <li key={t(s.title)} className="list-none">
       <Reveal delay={i * 0.09} className="relative h-full rounded-card bg-ios-card p-5 border border-transparent">
         <span
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${accent} text-sm font-bold text-white`}
+          className="tag-blue inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
         >
           {i + 1}
         </span>

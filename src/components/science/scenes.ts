@@ -13,7 +13,7 @@ import type { T } from '../../lib/i18n'
 import sersFilm from '../../assets/films/sers.mp4'
 import sersPoster from '../../assets/films/sers.jpg'
 
-export type SceneId = 'sers' | 'sers3d' | 'nanoislands' | 'dendrimer' | 'mip' | 'pec' | 'ion'
+export type SceneId = 'sers' | 'sers3d' | 'mip' | 'pec' | 'ion'
 
 /** What a scene gets to draw with */
 export interface Pen {
@@ -107,7 +107,7 @@ const label = (
   /** Symbols inside a particle scale with it; every other label stays at 12 real pixels or more */
   inside = false,
 ) => {
-  c.font = `600 ${inside ? size : Math.max(size, 12 / k)}px "SF Pro Text", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif`
+  c.font = `600 ${inside ? size : Math.max(size, 12 / k)}px "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`
   c.textAlign = align
   c.textBaseline = 'middle'
   c.fillStyle = color
@@ -275,143 +275,6 @@ const sers3d: Scene = {
 }
 
 /* ------------------------------------------------------------------ */
-/* Gold nano-islands growing on a graphene sheet                        */
-/* ------------------------------------------------------------------ */
-
-/** Honeycomb bonds in sheet coordinates, built once */
-const bonds: [number, number, number, number][] = []
-const sites: [number, number][] = []
-{
-  const h = Math.sqrt(3) / 2
-  const inside = (x: number, y: number) => Math.abs(x) <= 8.6 && Math.abs(y) <= 8.6
-  for (let a = -14; a <= 14; a++)
-    for (let b = -14; b <= 14; b++) {
-      const x = (a + b * 0.5) * 2 * h
-      const y = b * 1.5
-      const nbr: [number, number][] = [
-        [x, y + 1],
-        [x - h, y - 0.5],
-        [x + h, y - 0.5],
-      ]
-      if (!inside(x, y)) continue
-      sites.push([x, y])
-      nbr.forEach(([u, v]) => inside(u, v) && bonds.push([x, y, u, v]))
-    }
-  // Trim dangling bonds, so the sheet has a clean edge
-  const key = (x: number, y: number) => `${x.toFixed(2)},${y.toFixed(2)}`
-  for (let cut = true; cut; ) {
-    const deg = new Map<string, number>()
-    bonds.forEach(([a, b, u, v]) => [key(a, b), key(u, v)].forEach((n) => deg.set(n, (deg.get(n) ?? 0) + 1)))
-    const keep = bonds.filter(([a, b, u, v]) => deg.get(key(a, b))! > 1 && deg.get(key(u, v))! > 1)
-    cut = keep.length < bonds.length
-    bonds.splice(0, bonds.length, ...keep)
-    const on = sites.filter(([x, y]) => (deg.get(key(x, y)) ?? 0) > 1)
-    sites.splice(0, sites.length, ...on)
-  }
-}
-
-const nanoislands: Scene = {
-  size: [480, 300],
-  still: 8,
-  caption: {
-    zh: '金奈米島在石墨烯表面成核、長大，形成具 SERS 活性的混成材料。',
-    en: 'Gold nano-islands nucleate and grow on graphene, forming a SERS-active hybrid.',
-  },
-  draw: (p, time) => {
-    const { c, tr } = p
-    const s = time % 14
-    const wave = (x: number, y: number) => 5 * Math.sin(x * 0.45 + time * 0.9) + 4 * Math.sin(y * 0.5 - time * 0.7)
-    const at = (x: number, y: number): [number, number] => [
-      240 + (x - y) * 13.2,
-      158 + (x + y) * 6.4 - wave(x, y),
-    ]
-    c.lineWidth = 1.6
-    c.strokeStyle = 'rgba(95,214,238,0.8)'
-    c.beginPath()
-    bonds.forEach(([a, b, u, v]) => {
-      c.moveTo(...at(a, b))
-      c.lineTo(...at(u, v))
-    })
-    c.stroke()
-
-    const away = 1 - ramp(s, 12.4, 13.8)
-    Array.from({ length: 22 }, (_, i) => {
-      const [x, y] = sites[Math.floor(rnd(i + 3) * sites.length)]
-      return { x, y, i }
-    })
-      .sort((a, b) => a.x + a.y - (b.x + b.y))
-      .forEach(({ x, y, i }) => {
-        const start = 0.4 + rnd(i + 40) * 5
-        const land = ramp(s, start, start + 1)
-        const grow = ramp(s, start + 0.8, start + 5)
-        const [px, py] = at(x, y)
-        const r = (2.5 + grow * (5 + rnd(i + 70) * 7)) * away
-        if (land <= 0) return
-        c.globalAlpha = land
-        // Atoms arrive from above, then the island grows where they landed
-        goldBall(c, px, py - r * 0.7 - (1 - land) * 90, r)
-        c.globalAlpha = 1
-      })
-    label(p, tr({ zh: '金奈米島', en: 'Au nano-islands' }), 24, 28, GOLD)
-    label(p, tr({ zh: '石墨烯', en: 'Graphene' }), 24, 274, CYAN)
-  },
-}
-
-/* ------------------------------------------------------------------ */
-/* Dendrimer growing level by level                                     */
-/* ------------------------------------------------------------------ */
-
-const RADII = [0, 40, 74, 103, 127]
-
-const dendrimer: Scene = {
-  size: [480, 300],
-  still: 10,
-  caption: {
-    zh: '樹枝狀高分子逐層分支：每多一層，末端官能基數量加倍。',
-    en: 'A dendrimer branches level by level, doubling its end groups each time.',
-  },
-  draw: (p, time) => {
-    const { c, tr } = p
-    const s = time % 14
-    const spin = time * 0.07
-    const out = 1 - ramp(s, 12.8, 13.8)
-    const grown = (g: number) => ramp(s, 0.4 + (g - 1) * 2.1, 2 + (g - 1) * 2.1)
-    const angle = (g: number, i: number) => spin + ((i + 0.5) / (4 * 2 ** (g - 1))) * TAU
-    c.globalAlpha = out
-    glow(c, 276, 150, 150, '120,100,255', 0.2)
-    let gen = 0
-    for (let g = 4; g >= 1; g--) {
-      const u = grown(g)
-      if (u <= 0) continue
-      gen = Math.max(gen, g)
-      const n = 4 * 2 ** (g - 1)
-      const tip = g === 4 ? 1 : 1 - grown(g + 1)
-      for (let i = 0; i < n; i++) {
-        const a = angle(g, i)
-        const b = g > 1 ? angle(g - 1, Math.floor(i / 2)) : a
-        const x0 = 276 + Math.cos(b) * RADII[g - 1]
-        const y0 = 150 + Math.sin(b) * RADII[g - 1]
-        const x = mix(x0, 276 + Math.cos(a) * RADII[g], u)
-        const y = mix(y0, 150 + Math.sin(a) * RADII[g], u)
-        c.beginPath()
-        c.moveTo(x0, y0)
-        c.lineTo(x, y)
-        c.strokeStyle = g < 3 ? VIOLET : '#6fa8ff'
-        c.lineWidth = 5 - g * 0.8
-        c.stroke()
-        disc(c, x, y, 2.4, '#6fa8ff')
-        // End groups sit only on the outermost level
-        disc(c, x, y, 4.4 * tip * u, GREEN)
-      }
-    }
-    disc(c, 276, 150, 11, '#d9ccff')
-    c.globalAlpha = 1
-    label(p, tr({ zh: `第 ${gen} 層分支`, en: `Branching level ${gen}` }), 24, 28, INK, 'left', 15)
-    label(p, tr({ zh: `${gen ? 4 * 2 ** (gen - 1) : 0} 個末端基`, en: `${gen ? 4 * 2 ** (gen - 1) : 0} end groups` }), 24, 52, GREEN)
-  },
-}
-
-/* ------------------------------------------------------------------ */
 /* Thrust 1 — molecularly imprinted film on MXene                       */
 /* ------------------------------------------------------------------ */
 
@@ -546,7 +409,7 @@ const pec: Scene = {
         hexPath(c, i * 26 + (row % 2) * 13, COF + 17 + row * 22.5, 15)
         c.stroke()
       }
-    c.fillStyle = '#3a4a70'
+    c.fillStyle = '#2a3759'
     c.fillRect(-FAR, BASE, FAR * 2, FAR)
     c.fillStyle = '#1c6672'
     c.fillRect(-FAR, TOP, FAR * 2, 16)
@@ -614,9 +477,9 @@ const ion: Scene = {
     const IN = 136
     const OUT = 330
     const STEP = 82
-    c.fillStyle = '#4a4014'
+    c.fillStyle = '#2f2a1c'
     c.fillRect(-FAR, -FAR, FAR * 2, FAR + 54)
-    c.fillStyle = '#56627e'
+    c.fillStyle = '#38435f'
     c.fillRect(-FAR, OUT + 22, FAR * 2, FAR)
 
     // Pore walls, with fixed sulfonate groups alternating from side to side
@@ -670,4 +533,4 @@ const ion: Scene = {
   },
 }
 
-export const SCENES: Record<SceneId, Scene> = { sers, sers3d, nanoislands, dendrimer, mip, pec, ion }
+export const SCENES: Record<SceneId, Scene> = { sers, sers3d, mip, pec, ion }

@@ -71,7 +71,13 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
       lang,
       setLang: (l) => {
         saveLang(l)
-        if (l !== lang) navigate(pathInLang(pathname, l), { replace: true })
+        if (l === lang) return
+        // The page keeps its scroll position. Without this the browser moves it as well, to follow
+        // text that has just become longer or shorter.
+        const root = document.documentElement
+        root.style.setProperty('overflow-anchor', 'none')
+        setTimeout(() => root.style.removeProperty('overflow-anchor'), 1500)
+        navigate(pathInLang(pathname, l), { replace: true })
       },
       t: (v) => pick(v, lang),
       to: (path) => BASE + pathInLang(path, lang),

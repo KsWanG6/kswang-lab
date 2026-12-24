@@ -46,7 +46,7 @@ export const NewsLinks: React.FC<{ links?: NewsItem['links'] }> = ({ links }) =>
 export const Badge: React.FC<{ id: NewsCategory }> = ({ id }) => {
   const { t } = useLang()
   const c = cat(id)
-  return <span className={`rounded-full ${c.tint} px-2.5 py-0.5 text-xs font-bold text-white`}>{t(c.label)}</span>
+  return <span className={`rounded-full ${c.tint} px-2.5 py-0.5 text-xs font-semibold`}>{t(c.label)}</span>
 }
 
 const NewsCard: React.FC<{ n: NewsItem; i: number }> = ({ n, i }) => {
@@ -54,7 +54,7 @@ const NewsCard: React.FC<{ n: NewsItem; i: number }> = ({ n, i }) => {
   return (
   <Reveal delay={(i % 3) * 0.05} y={20} className="relative pl-8">
     <span
-      className={`absolute left-0 top-2 h-3 w-3 rounded-full ${cat(n.category).tint}`}
+      className="absolute left-0 top-2 h-3 w-3 rounded-full bg-ios-blue"
       aria-hidden="true"
     />
     <div className="rounded-card bg-ios-card p-5">
@@ -62,7 +62,7 @@ const NewsCard: React.FC<{ n: NewsItem; i: number }> = ({ n, i }) => {
         <Badge id={n.category} />
         <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
       </div>
-      <h3 className="mt-2 text-lg font-semibold leading-snug text-ios-label">
+      <h3 className="t-card mt-2 text-ios-label">
         <ChemText text={t(n.title)} />
       </h3>
       {n.description ? (
@@ -106,13 +106,13 @@ const NewsFeed: React.FC = () => {
       {pinned.map((n) => (
         <Reveal key={pick(n.title, 'en')} className="rounded-card border border-ios-sep bg-ios-card p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-ios-fill px-2.5 py-0.5 text-xs font-bold text-ios-label">
+            <span className="inline-flex items-center gap-1 rounded-full bg-ios-fill px-2.5 py-0.5 text-xs font-semibold text-ios-label">
               <Pin className="h-3 w-3" /> {t({ zh: '置頂', en: 'Pinned' })}
             </span>
             <Badge id={n.category} />
             <span className="text-xs text-ios-label2">{formatDate(n.date, lang)}</span>
           </div>
-          <h2 className="mt-3 text-xl font-semibold text-ios-label">{t(n.title)}</h2>
+          <h2 className="t-card mt-3 text-ios-label">{t(n.title)}</h2>
           {n.description ? <p className="mt-2 leading-relaxed text-ios-label2">{t(n.description)}</p> : null}
           <NewsLinks links={n.links} />
         </Reveal>
@@ -146,7 +146,7 @@ const NewsFeed: React.FC = () => {
       {byYear.map(([year, items]) => (
         <section key={year}>
           <Reveal>
-            <h2 className="mb-4 text-xl font-semibold text-ios-label">
+            <h2 className="t-card mb-4 text-ios-label">
               {year} <span className="text-sm font-normal text-ios-label2">· {items.length}</span>
             </h2>
           </Reveal>

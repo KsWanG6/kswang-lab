@@ -211,7 +211,6 @@ export interface Area {
   id: string
   title: T
   short: T
-  accent: string
   image: string
   question: T
   description: T
@@ -224,7 +223,6 @@ export const areas: Area[] = [
     id: 'sers',
     title: { zh: '光電感測與電磁增強（SERS）', en: 'Optoelectronic Sensing and Electromagnetic Enhancement (SERS)' },
     short: { zh: 'SERS 與感測', en: 'SERS & sensing' },
-    accent: 'bg-ios-blue',
     image: imgBiochip,
     question: { zh: '如何讓拉曼與電化學檢測更靈敏、可重現、可攜帶？', en: 'How do we make Raman and electrochemical detection sensitive, reproducible and portable?' },
     description:
@@ -263,7 +261,6 @@ export const areas: Area[] = [
     id: 'nanobio',
     title: { zh: '奈米技術與生物技術', en: 'Nanotechnology and Biotechnology' },
     short: { zh: '奈米生醫', en: 'Nano-bio' },
-    accent: 'bg-ios-green',
     image: imgNanoBio,
     question: { zh: '一種奈米材料能否同時捕捉、檢測與治療？', en: 'Can one nanomaterial capture, detect and treat at the same time?' },
     description:
@@ -300,7 +297,6 @@ export const areas: Area[] = [
     id: 'surface',
     title: { zh: '表面分析', en: 'Surface Analysis' },
     short: { zh: '表面與塗層', en: 'Surfaces & coatings' },
-    accent: 'bg-ios-purple',
     image: imgSurface,
     question: { zh: '表面化學如何決定塗層或感測器的功能？', en: 'How does the chemistry of a surface decide what a coating or sensor can do?' },
     description:
@@ -337,7 +333,6 @@ export const areas: Area[] = [
     id: 'polymer',
     title: { zh: '高分子複合材料與生物高分子合成', en: 'Polymer Composite and Biopolymer Synthesis' },
     short: { zh: '高分子', en: 'Polymers' },
-    accent: 'bg-ios-orange',
     image: imgDendrimer,
     question: { zh: '高分子結構如何讓材料具應答性、強韌且易於加工？', en: 'How can polymer architecture make materials responsive, robust and easy to process?' },
     description:
@@ -376,7 +371,6 @@ export const areas: Area[] = [
     id: 'nanoarray',
     title: { zh: '金屬奈米粒子與奈米陣列', en: 'Metal Nanoparticles and Nanoarrays' },
     short: { zh: '奈米陣列', en: 'Nanoarrays' },
-    accent: 'bg-ios-indigo',
     image: imgNanoarray,
     question: { zh: '有序金屬奈米結構如何帶來強、均勻且乾淨的拉曼增強？', en: 'How do ordered metal nanostructures give strong, uniform and clean Raman enhancement?' },
     description:

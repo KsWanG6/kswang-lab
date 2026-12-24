@@ -2,10 +2,33 @@
  * iOS & iPadOS 27 design tokens, taken from the "iOS 27 Design System" artifact
  * (project/tokens/ios.css + fig-tokens.css). Values not present in the excerpts we read
  * (labels, separators, grouped background) use Apple's standard light-mode system values.
- * SF Pro is not bundled (web licence); the stack falls back to the platform system font.
+ * SF Pro is not bundled (web licence). Inter and Noto Sans TC take its place on every device, cut
+ * down to the characters the site uses by scripts/fonts.py; both are under the SIL Open Font License.
  */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* For Chinese pages: the long dash and the ellipsis come from the Chinese font, where they are two
+   characters wide, joined up and centred on the line */
+@font-face {
+  font-family: "Inter for Chinese";
+  src: url("./assets/fonts/Inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-2013, U+2015-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Noto Sans TC";
+  src: url("./assets/fonts/NotoSansTC.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
-  --font-sans: "SF Pro", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang TC",
+  --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC",
     "Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --accents-blue: rgb(0, 136, 255);
@@ -17,7 +40,8 @@
   --accents-red: rgb(255, 56, 60);
   --accents-teal: rgb(0, 195, 208);
 
-  --labels-primary: #000;
+  /* The dark navy of the pictures instead of pure black */
+  --labels-primary: #0b1224;
   --labels-secondary: rgba(60, 60, 67, 0.6);
   --labels-tertiary: rgba(60, 60, 67, 0.3);
   --fills-tertiary: rgba(118, 118, 128, 0.12);
@@ -51,7 +75,7 @@
   --accents-red: rgb(255, 69, 58);
   --accents-teal: rgb(64, 200, 224);
   --labels-primary: #fff;
-  --labels-secondary: rgba(235, 235, 245, 0.6);
+  --labels-secondary: rgba(235, 235, 245, 0.72);
   --labels-tertiary: rgba(235, 235, 245, 0.3);
   --fills-tertiary: rgba(118, 118, 128, 0.24);
   --fills-quaternary: rgba(116, 116, 128, 0.18);
@@ -68,12 +92,22 @@ html { font-size: 17px; }
 body {
   font-family: var(--font-sans);
   font-size: 17px;
-  line-height: 22px;
-  letter-spacing: -0.43px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
   color: var(--labels-primary);
   background: var(--backgrounds-grouped-primary);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Chinese characters fill a square: they need more space between lines and none taken from between them */
+:root:lang(zh-Hant) {
+  --font-sans: "Inter for Chinese", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+}
+:lang(zh-Hant) body { line-height: 1.7; letter-spacing: 0; line-break: strict; }
+:lang(zh-Hant) .leading-relaxed { line-height: 1.8; }
+:lang(zh-Hant) .leading-snug { line-height: 1.45; }
+:lang(zh-Hant) .text-sm:not([class*="leading-"]) { line-height: 1.7; }
 
 /* Type scale */
 .t-large-title { font: 700 34px/41px var(--font-sans); letter-spacing: 0.4px; }
@@ -111,9 +145,23 @@ button, a { transition-timing-function: var(--ease-ios); }
 .text-white.bg-ios-pink { background-color: #d30f45; }
 .text-white.bg-ios-indigo { background-color: #4f46c8; }
 
+/* Labels that only inform (status, category, author role) are a quiet tint; solid colour is for buttons */
+.tag-blue { color: #0058b0; background-color: #e2eefb; }
+.tag-green { color: #156534; background-color: #e0f3e6; }
+.tag-amber { color: #8a4300; background-color: #fbecd9; }
+.tag-violet { color: #6b35a0; background-color: #f0e8fa; }
+.dark .tag-blue { color: #8cc6ff; background-color: #10304f; }
+.dark .tag-green { color: #7fdc9c; background-color: #14381f; }
+.dark .tag-amber { color: #ffc48a; background-color: #422708; }
+.dark .tag-violet { color: #d9b8ff; background-color: #35204c; }
+
+/* Closing panels use the navy of the pictures */
+.bg-ios-navy { background-color: #0f1d3f; }
+.dark .bg-ios-navy { background-color: #14264f; }
+
 /* Light mode: secondary grey, blue, pink and purple text were about 3.2–3.7:1; darkened to pass 4.5:1,
    including on the grey chip fills. Dark mode keeps the system values. */
-:root:not(.dark) { --labels-secondary: rgba(60, 60, 67, 0.78); }
+:root:not(.dark) { --labels-secondary: rgba(24, 32, 54, 0.76); }
 html:not(.dark) .text-ios-blue { color: #0066cc; }
 html:not(.dark) .text-ios-pink { color: #c70d40; }
 html:not(.dark) .text-ios-purple { color: #8a2eae; }
@@ -123,6 +171,26 @@ html:not(.dark) .text-ios-purple { color: #8a2eae; }
 .text-white[class*="bg-ios-"] [class*="bg-white/15"] { background-color: rgba(0, 0, 0, 0.18); }
 .text-white[class*="bg-ios-"] [class*="bg-white/15"]:hover { background-color: rgba(0, 0, 0, 0.28); }
 
-/* The one heading of each page, and tidier line breaks in headings (no lone last character) */
-.t-page-title { font: 700 clamp(38px, 5.5vw, 56px)/1.15 var(--font-sans); letter-spacing: -0.01em; }
-h1, h2, h3, h4 { text-wrap: balance; }
+/* Heading sizes, largest first. Nothing on the site is set between two of these steps. */
+.t-hero { font: 700 clamp(46px, min(13.4vw, 17svh), 104px)/1.02 var(--font-sans); letter-spacing: -0.04em; }
+.t-chapter { font: 700 clamp(32px, 4.7vw, 60px)/1.1 var(--font-sans); letter-spacing: -0.028em; }
+.t-statement { font: 600 clamp(31px, 5vw, 60px)/1.16 var(--font-sans); letter-spacing: -0.028em; }
+.t-page-title { font: 700 clamp(36px, 5vw, 56px)/1.12 var(--font-sans); letter-spacing: -0.026em; }
+.t-section { font: 700 clamp(26px, 3vw, 34px)/1.22 var(--font-sans); letter-spacing: -0.02em; }
+/* Titles of the big research panels */
+.t-panel { font: 700 clamp(22px, 2.2vw, 26px)/1.3 var(--font-sans); letter-spacing: -0.018em; }
+.t-card { font: 600 20px/1.35 var(--font-sans); letter-spacing: -0.014em; }
+.t-lead { font: 400 clamp(19px, 1.8vw, 23px)/1.45 var(--font-sans); letter-spacing: -0.014em; }
+:is(.t-chapter, .t-statement, .t-page-title, .t-section, .t-panel, .t-card, .t-lead):lang(zh-Hant) { letter-spacing: 0; }
+:is(.t-chapter, .t-page-title):lang(zh-Hant) { line-height: 1.25; }
+:is(.t-statement, .t-section, .t-panel):lang(zh-Hant) { line-height: 1.4; }
+.t-card:lang(zh-Hant) { line-height: 1.5; }
+.t-lead:lang(zh-Hant) { line-height: 1.65; }
+
+/* Line breaks: large headings in even lines, the rest without a lone last word. Chinese headings
+   break at punctuation and spaces, never inside a term such as 電化學 */
+h3, h4, p, li, dd { text-wrap: pretty; }
+h1, h2, .t-statement, .t-phrases, h3:lang(zh-Hant) { text-wrap: balance; }
+:is(h1, h2, h3, h4, .t-phrases):lang(zh-Hant) { word-break: keep-all; overflow-wrap: anywhere; }
+
+::selection { background: #0071e3; color: #fff; }

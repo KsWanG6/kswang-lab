@@ -81,17 +81,19 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
     [`inset(${top}% 10% 6% 10% round 38px)`, 'inset(0% 0% 0% 0% round 0px)'],
   )
   const imgScale = useMap(p, [0, 0.55], [1.18, 1])
+  // The frame starts in the lower half of the screen: move the picture down, so it shows the hot spots
+  const imgY = useMap(p, [0, 0.55], ['17%', '0%'])
   const capOpacity = useMap(p, [0.4, 0.65], [0, 1])
   const capY = useMap(p, [0.4, 0.65], [30, 0])
 
   const heading = (
     <>
-      <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-ios-label" style={{ lineHeight: 1.02 }}>
+      <h1 lang="en" className="t-hero whitespace-nowrap text-ios-label">
         KSWang Lab
       </h1>
-      <p className="mt-5 mx-auto max-w-2xl text-xl md:text-2xl text-ios-label2" style={{ lineHeight: 1.3 }}>
+      <p className="t-lead t-phrases mx-auto mt-5 max-w-2xl text-ios-label2">
         {t({
-          zh: '以光電感測（SERS）、奈米技術與高分子–生醫界面，偵測生物分子與環境汙染物。',
+          zh: '以光電感測（SERS）、奈米技術與高分子\u2060–\u2060生醫界面，偵測生物分子與環境汙染物。',
           en: 'Optoelectronic sensing (SERS), nanotechnology and polymer biointerfaces for detecting biomolecules and pollutants.',
         })}
       </p>
@@ -120,7 +122,7 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
       <div ref={stage} className="sticky top-0 h-screen overflow-hidden">
         <motion.div
           ref={text}
-          className="absolute inset-x-0 top-0 z-10 px-4 pt-32 text-center"
+          className="absolute inset-x-0 top-0 z-10 px-4 pt-[min(8rem,26vh)] text-center"
           style={{ opacity: titleOpacity, y: titleY, willChange: 'transform, opacity' }}
         >
           <motion.div
@@ -140,15 +142,15 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
               alt=""
               {...{ fetchpriority: 'high' }}
               className="h-full w-full object-cover"
-              style={{ scale: imgScale, willChange: 'transform' }}
+              style={{ y: imgY, scale: imgScale, willChange: 'transform' }}
             />
           </picture>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <motion.div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" style={{ opacity: capOpacity }} />
           <motion.div
             className="absolute inset-x-0 bottom-[12%] px-6 text-center text-white"
             style={{ opacity: capOpacity, y: capY, willChange: 'transform, opacity' }}
           >
-            <p className="text-4xl md:text-6xl font-semibold tracking-tight">
+            <p className="t-chapter">
               <span className="inline-block">{t({ zh: '看見肉眼', en: 'Detect what is' })}</span>
               {t({ zh: '', en: ' ' })}
               <span className="inline-block">{t({ zh: '看不見的分子。', en: 'too small to see.' })}</span>
@@ -187,14 +189,21 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 0.8', 'end end'] })
-  // Spaced languages scrub word by word; Chinese scrubs character by character
+  // Spaced languages scrub word by word; Chinese scrubs character by character, and its lines break
+  // only where the text has a | mark, so no term is split
   const spaced = text.includes(' ')
-  const words = spaced ? text.split(' ') : Array.from(text)
+  const phrases = spaced ? text.split(' ').map((w) => [w]) : text.split('|').map((x) => x.match(/——|./gu) ?? [])
+  const count = phrases.flat().length
+  let n = 0
 
   if (reduce) {
     return (
       <section className="container mx-auto max-w-5xl px-6 py-24">
-        <p className="text-4xl md:text-6xl font-semibold tracking-tight text-ios-label" style={{ textWrap: 'balance' }}>{text}</p>
+        <p className="t-statement text-ios-label">
+          {text.split('|').map((x) => (
+            <span key={x} className={spaced ? undefined : 'inline-block'}>{x}</span>
+          ))}
+        </p>
       </section>
     )
   }
@@ -203,18 +212,17 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
     <section ref={ref} className="relative h-[140vh]">
       <div className="sticky top-0 flex h-screen items-center">
         <p
-          className="container mx-auto max-w-5xl px-6 text-4xl md:text-6xl font-semibold tracking-tight text-ios-label"
-          style={{ lineHeight: 1.12, textWrap: 'balance' }}
+          className="t-statement container mx-auto max-w-5xl px-6 text-ios-label"
         >
-          {words.map((w, i) => (
-            <Word
-              key={`${w}-${i}`}
-              word={w}
-              spaced={spaced}
-              p={p}
-              start={0.05 + (i / words.length) * 0.7}
-              end={0.05 + ((i + 1) / words.length) * 0.7}
-            />
+          {phrases.map((phrase, k) => (
+            <span key={k} className="inline-block">
+              {phrase.map((w) => {
+                const i = n++
+                return (
+                  <Word key={i} word={w} spaced={spaced} p={p} start={0.05 + (i / count) * 0.7} end={0.05 + ((i + 1) / count) * 0.7} />
+                )
+              })}
+            </span>
           ))}
         </p>
       </div>
@@ -227,13 +235,22 @@ export const ScrubStatement: React.FC<{ text: string }> = ({ text }) => {
 /* ------------------------------------------------------------------ */
 
 export interface Chapter {
-  kicker: string
   title: string
   description: string
-  /** Schematic animation (components/science/scenes.ts) */
-  scene: SceneId
+  /** Schematic animation (components/science/scenes.ts) or a picture */
+  scene?: SceneId
+  image?: string
   section?: string
 }
+
+const ChapterArt: React.FC<{ chapter: Chapter; drift?: MotionValue<number> }> = ({ chapter, drift }) =>
+  chapter.scene ? (
+    <ScienceCanvas scene={chapter.scene} className="rounded-card" />
+  ) : (
+    <div className="absolute inset-0 overflow-hidden rounded-card">
+      <motion.img src={chapter.image} alt="" decoding="async" className="h-full w-full object-cover" style={{ scale: drift }} />
+    </div>
+  )
 
 const ChapterView: React.FC<{
   chapter: Chapter
@@ -264,6 +281,7 @@ const ChapterView: React.FC<{
     ...(last ? [0] : [0, -60]),
   ])
   const imgScale = useMap(p, [s, e], [0.92, 1])
+  const drift = useMap<number>(p, [s, e], [1.16, 1])
   const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'))
   // Fully faded chapters are taken out of painting entirely, so only the visible one costs anything
   const visibility = useTransform(opacity, (o) => (o < 0.01 ? 'hidden' : 'visible'))
@@ -275,11 +293,10 @@ const ChapterView: React.FC<{
     >
       <div className="container mx-auto grid max-w-6xl items-center gap-8 px-6 md:grid-cols-2 md:gap-14">
         <div className="order-2 md:order-1">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">{chapter.kicker}</p>
-          <h2 className="mt-3 text-4xl md:text-6xl font-bold tracking-tight text-ios-label" style={{ lineHeight: 1.05 }}>
+          <h2 className="t-chapter text-ios-label">
             {chapter.title}
           </h2>
-          <p className="mt-5 text-lg md:text-xl text-ios-label2" style={{ lineHeight: 1.4 }}>
+          <p className="t-lead mt-5 text-ios-label2">
             {chapter.description}
           </p>
           <button
@@ -294,7 +311,7 @@ const ChapterView: React.FC<{
           className="relative order-1 aspect-[16/10] w-full md:order-2"
           style={{ scale: imgScale, willChange: 'transform' }}
         >
-          <ScienceCanvas scene={chapter.scene} className="rounded-card" />
+          <ChapterArt chapter={chapter} drift={drift} />
         </motion.div>
       </div>
     </motion.div>
@@ -315,12 +332,11 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
         {chapters.map((c) => (
           <div key={c.title} className="grid items-center gap-8 md:grid-cols-2">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-ios-blue">{c.kicker}</p>
-              <h2 className="mt-3 text-4xl font-bold text-ios-label">{c.title}</h2>
-              <p className="mt-4 text-lg text-ios-label2">{c.description}</p>
+              <h2 className="t-chapter text-ios-label">{c.title}</h2>
+              <p className="t-lead mt-4 text-ios-label2">{c.description}</p>
             </div>
             <div className="relative aspect-[16/10] w-full">
-              <ScienceCanvas scene={c.scene} className="rounded-card" />
+              <ChapterArt chapter={c} />
             </div>
           </div>
         ))}
@@ -374,7 +390,7 @@ export const StatsRow: React.FC = () => {
         [stats.patents, t({ zh: '中華民國發明專利', en: 'Taiwan invention patents' })],
       ].map(([n, label], i) => (
         <Reveal key={String(label)} delay={i * 0.12}>
-          <p className="text-7xl md:text-8xl font-bold tracking-tight text-ios-label tabular-nums">
+          <p className="text-7xl md:text-8xl font-bold tracking-[-0.04em] text-ios-label tabular-nums">
             <CountUp to={Number(n)} />
           </p>
           <p className="mt-2 text-lg text-ios-label2">{label}</p>

@@ -72,8 +72,8 @@ export const inquirySubject = (lang: Lang, tech?: string) =>
 /* ------------------------------------------------------------------ */
 
 const STATE_STYLE: Record<IndustryState, string> = {
-  open: 'bg-ios-green text-white',
-  limited: 'bg-ios-orange text-white',
+  open: 'tag-green',
+  limited: 'tag-amber',
   paused: 'bg-ios-fill text-ios-label2',
 }
 
@@ -85,8 +85,8 @@ export const IndustryStatusPanel: React.FC = () => {
     <Reveal className="rounded-card border border-ios-sep p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-semibold text-ios-label">{t({ zh: '合作洽詢', en: 'Collaboration inquiries' })}</h2>
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[s.state]}`}>
+          <h2 className="t-card text-ios-label">{t({ zh: '合作洽詢', en: 'Collaboration inquiries' })}</h2>
+          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STATE_STYLE[s.state]}`}>
             {t(INDUSTRY_STATE_LABEL[s.state])}
           </span>
         </div>
@@ -112,7 +112,7 @@ export const IndustryStatusPanel: React.FC = () => {
         <button
           type="button"
           onClick={() => scrollToId('industry-tech')}
-          className="inline-flex items-center gap-2 rounded-full bg-ios-pink px-5 py-2.5 font-semibold text-white hover:opacity-80"
+          className="inline-flex items-center gap-2 rounded-full bg-ios-blue px-5 py-2.5 font-semibold text-white hover:opacity-80"
         >
           {t({ zh: '看技術項目', en: 'Technologies' })} <ArrowRight className="h-4 w-4" />
         </button>
@@ -167,9 +167,9 @@ export const FilterChips: React.FC<{
 /* ------------------------------------------------------------------ */
 
 const MATURITY_STYLE: Record<Maturity, string> = {
-  patented: 'bg-ios-orange text-white',
-  published: 'bg-ios-blue text-white',
-  developing: 'bg-ios-purple text-white',
+  patented: 'tag-amber',
+  published: 'tag-blue',
+  developing: 'tag-violet',
 }
 
 export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, i }) => {
@@ -181,7 +181,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
         <img src={tc.image} alt="" loading="lazy" decoding="async" className="h-40 w-full object-cover" />
         <div className="flex flex-1 flex-col p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${MATURITY_STYLE[tc.maturity]}`}>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${MATURITY_STYLE[tc.maturity]}`}>
               {t(MATURITY_LABEL[tc.maturity])}
             </span>
             {tc.industries.map((x) => (
@@ -190,7 +190,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
               </span>
             ))}
           </div>
-          <h3 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h3>
+          <h3 className="t-card mt-3 text-ios-label">{title}</h3>
           {tc.thrust ? (
             <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t({ zh: '未來研究', en: 'Future research · ' })}
@@ -235,7 +235,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
                   ))}
                   {tc.patents?.length ? (
                     <p className="flex items-center gap-1 text-ios-label2">
-                      <Award className="h-3.5 w-3.5 flex-shrink-0 text-ios-orange" />
+                      <Award className="h-3.5 w-3.5 flex-shrink-0 text-ios-blue" />
                       {t({ zh: '中華民國專利 ', en: 'Taiwan patent ' })}
                       {tc.patents.join(t({ zh: '、', en: ', ' }))}
                     </p>
@@ -247,7 +247,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
 
           <a
             href={mailtoApply(inquirySubject(lang, title), inquiryBody(lang, title))}
-            className="mt-auto inline-flex items-center gap-2 self-start pt-5 text-sm font-semibold text-ios-pink hover:opacity-70"
+            className="mt-auto inline-flex items-center gap-2 self-start pt-5 text-sm font-semibold text-ios-blue hover:opacity-70"
           >
             <Mail className="h-4 w-4" /> {t({ zh: '洽詢這項技術', en: 'Ask about this technology' })}
           </a>
@@ -286,8 +286,8 @@ export const InquiryPanel: React.FC = () => {
   const body = inquiryBody(lang)
   return (
     <section id="industry-contact" className="scroll-mt-28">
-      <Reveal className="rounded-card bg-ios-pink p-8 text-white md:p-10">
-        <h2 className="text-2xl font-bold">{t({ zh: '有合作想法？', en: 'Have a collaboration in mind?' })}</h2>
+      <Reveal className="rounded-card bg-ios-navy p-8 text-white md:p-10">
+        <h2 className="t-section">{t({ zh: '有合作想法？', en: 'Have a collaboration in mind?' })}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({
             zh: '信件範本已列好要說明的項目：產品背景、想解決的問題、合作方式與時程。簡單寫幾句就好，我們了解後會安排會議討論。',

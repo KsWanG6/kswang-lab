@@ -166,15 +166,15 @@ export const InfoLine: React.FC<{ label: T; value: T | null | undefined }> = ({ 
 /* ------------------------------------------------------------------ */
 
 const STATE_STYLE: Record<RecruitState, string> = {
-  open: 'bg-ios-green text-white',
-  inquire: 'bg-ios-blue text-white',
+  open: 'tag-green',
+  inquire: 'tag-blue',
   paused: 'bg-ios-fill text-ios-label2',
 }
 
 export const StateBadge: React.FC<{ state: RecruitState }> = ({ state }) => {
   const { t } = useLang()
   return (
-    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${STATE_STYLE[state]}`}>
+    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${STATE_STYLE[state]}`}>
       {t(STATE_LABEL[state])}
     </span>
   )
@@ -191,7 +191,7 @@ const StatusCard: React.FC<{
   return (
     <div className="h-full rounded-card bg-ios-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold text-ios-label">{t(s.label)}</h3>
+        <h3 className="t-card text-ios-label">{t(s.label)}</h3>
         <StateBadge state={s.state} />
       </div>
       <div className="mt-3 space-y-1.5 text-sm text-ios-label2">
@@ -239,13 +239,13 @@ const AdmissionLink: React.FC<{ url: string | null }> = ({ url }) => {
 }
 
 /** Status panel at the top of each track, with the two main entry points */
-export const RecruitStatus: React.FC<{ kind: ApplyKind; accent: string }> = ({ kind, accent }) => {
+export const RecruitStatus: React.FC<{ kind: ApplyKind }> = ({ kind }) => {
   const { t } = useLang()
   const r = recruitment
   return (
     <Reveal className="rounded-card border border-ios-sep p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-semibold text-ios-label">{t({ zh: '本期招募', en: 'Recruiting this term' })}</h2>
+        <h2 className="t-card text-ios-label">{t({ zh: '本期招募', en: 'Recruiting this term' })}</h2>
         <p className="text-xs text-ios-label2">
           {t({ zh: '更新於', en: 'Updated' })} {r.updated}
         </p>
@@ -282,7 +282,7 @@ export const RecruitStatus: React.FC<{ kind: ApplyKind; accent: string }> = ({ k
         <button
           type="button"
           onClick={() => scrollToId('join-topics')}
-          className={`inline-flex items-center gap-2 rounded-full ${accent} px-5 py-2.5 font-semibold text-white hover:opacity-80`}
+          className="inline-flex items-center gap-2 rounded-full bg-ios-blue px-5 py-2.5 font-semibold text-white hover:opacity-80"
         >
           {t({ zh: '看開放題目', en: 'Open topics' })} <ArrowRight className="h-4 w-4" />
         </button>
@@ -323,7 +323,7 @@ export const TwoSteps: React.FC = () => {
     <div className="grid gap-4 md:grid-cols-2">
       {steps.map((s, i) => (
         <Reveal key={s.n} delay={i * 0.08} className="rounded-card bg-ios-card p-5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ios-purple text-sm font-bold text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center tag-blue rounded-full text-sm font-bold">
             {s.n}
           </span>
           <h3 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h3>
@@ -349,8 +349,8 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
         <div className="flex flex-1 flex-col p-6">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                open ? 'bg-ios-green text-white' : 'bg-ios-fill text-ios-label2'
+              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                open ? 'tag-green' : 'bg-ios-fill text-ios-label2'
               }`}
             >
               {open ? t({ zh: '本期開放', en: 'Open now' }) : t({ zh: '歷年題目範例', en: 'Past example' })}
@@ -361,7 +361,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
               </span>
             ))}
           </div>
-          <h3 className="mt-3 text-lg font-semibold leading-snug text-ios-label">{title}</h3>
+          <h3 className="t-card mt-3 text-ios-label">{title}</h3>
           {tp.thrust ? (
             <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
               {t(tp.thrust)} ›
@@ -429,15 +429,14 @@ export const ApplyPanel: React.FC<{
   kind: ApplyKind
   title: T
   text: T
-  accent: string
-}> = ({ kind, title, text, accent }) => {
+}> = ({ kind, title, text }) => {
   const { t, lang } = useLang()
   const subject = applySubject(kind, lang)
   const body = applyBody(kind, lang)
   return (
     <section id="join-apply" className="scroll-mt-28">
-      <Reveal className={`rounded-card ${accent} p-8 md:p-10 text-white`}>
-        <h2 className="text-2xl font-bold">{t(title)}</h2>
+      <Reveal className="rounded-card bg-ios-navy p-8 text-white md:p-10">
+        <h2 className="t-section">{t(title)}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">{t(text)}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a

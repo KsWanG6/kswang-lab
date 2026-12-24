@@ -87,10 +87,10 @@ export const PaperCard: React.FC<{ p: Publication; i?: number; heading?: 'h3' | 
     <Reveal y={24} delay={(i % 3) * 0.06} className="rounded-card bg-ios-card p-5">
       {role.first || role.corresponding || role.cover ? (
         <div className="mb-2 flex flex-wrap gap-1.5">
-          {role.cover ? <span className="rounded-full bg-ios-orange px-2.5 py-0.5 text-xs font-bold text-white">{t({ zh: '封面', en: 'Cover' })}</span> : null}
-          {role.first ? <span className="rounded-full bg-ios-blue px-2.5 py-0.5 text-xs font-bold text-white">{t({ zh: '第一作者', en: 'First / co-first' })}</span> : null}
+          {role.cover ? <span className="rounded-full tag-amber px-2.5 py-0.5 text-xs font-semibold">{t({ zh: '封面', en: 'Cover' })}</span> : null}
+          {role.first ? <span className="rounded-full tag-blue px-2.5 py-0.5 text-xs font-semibold">{t({ zh: '第一作者', en: 'First / co-first' })}</span> : null}
           {role.corresponding ? (
-            <span className="rounded-full bg-ios-purple px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-full tag-violet px-2.5 py-0.5 text-xs font-semibold">
               {t({ zh: '通訊作者', en: 'Corresponding' })}
             </span>
           ) : null}
@@ -267,7 +267,7 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
       {visibleYears.map((year) => (
         <div key={year}>
           <Reveal y={20}>
-            <h3 className="mb-3 text-xl font-semibold text-ios-label">
+            <h3 className="t-card mb-3 text-ios-label">
               {year} <span className="text-sm font-normal text-ios-label2">· {byYear.get(year)!.length}</span>
             </h3>
           </Reveal>
