@@ -2,6 +2,7 @@
 <html lang="%LANG%">
   <head>
     <meta charset="UTF-8" />
+    <!--SECURITY-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Template: scripts/build.mjs fills in each page's title, description and share tags -->
     <!--PAGE_HEAD-->
@@ -15,13 +16,7 @@
       } catch (e) {}
     </script>
   </head>
-  <script>
-    // Live reload for the local dev server only (not on the published site)
-    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      new EventSource('/esbuild').addEventListener('change', () =>
-        location.reload()
-      )
-  </script>
+  <!--LIVE_RELOAD-->
   <body>
     <div id="app"></div>
     <!--NOSCRIPT-->

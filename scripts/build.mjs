@@ -1,5 +1,6 @@
 import * as esbuild from 'esbuild'
 import { rimraf } from 'rimraf'
+import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import stylePlugin from 'esbuild-style-plugin'
 import autoprefixer from 'autoprefixer'
@@ -122,11 +123,40 @@ async function checkFonts() {
   if (missing.length) console.warn(`\nNew characters are not in the site's font yet: ${missing.join('')}\nRun  python3 scripts/fonts.py  and build again.\n`)
 }
 
+/** Reloads the page after each change; local dev server only */
+const LIVE_RELOAD = `<script>new EventSource('/esbuild').addEventListener('change', () => location.reload())</script>`
+
+/**
+ * Content security policy of the published pages: the browser runs and loads only this site's own
+ * files. The inline script in index.html is allowed by its hash, counted here on every build.
+ * To use an outside service (visitor statistics, a map), add its address to the matching line.
+ */
+function securityPolicy(template) {
+  const inline = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+    ([, code]) => `'sha256-${createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64')}'`,
+  )
+  const policy = [
+    `default-src 'self'`,
+    `script-src 'self' ${inline.join(' ')}`,
+    `style-src 'self'`,
+    `img-src 'self' data:`,
+    `connect-src 'self'`,
+    `object-src 'none'`,
+    `base-uri 'none'`,
+    `form-action 'none'`,
+  ].join('; ')
+  return `<meta http-equiv="Content-Security-Policy" content="${policy}" />`
+}
+
 async function writePages() {
   // Fetch the fonts together with the page, so text is not redrawn in another font
   const fonts = (await readdir('dist/assets')).filter((f) => f.endsWith('.woff2'))
   const preload = fonts.map((f) => `<link rel="preload" href="${BASE}/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ')
-  const template = (await readFile('index.html', 'utf8')).replace('<!--FONTS-->', preload)
+  const source = await readFile('index.html', 'utf8')
+  const template = source
+    .replace('<!--SECURITY-->', isProd ? securityPolicy(source) : '')
+    .replace('<!--LIVE_RELOAD-->', isProd ? '' : LIVE_RELOAD)
+    .replace('<!--FONTS-->', preload)
   const render = (head, lang, noscript) =>
     template
       .replace('<!--PAGE_HEAD-->', head)
