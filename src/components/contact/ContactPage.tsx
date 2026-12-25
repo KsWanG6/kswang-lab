@@ -92,7 +92,7 @@ const gmail = (subject: string, body: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${LAB_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
 const FIELD =
-  'mt-1.5 block w-full rounded-[14px] border bg-ios-grouped px-4 py-3 text-[17px] text-ios-label placeholder:text-ios-label2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ios-blue'
+  'mt-1.5 block w-full scroll-mt-32 rounded-[14px] border bg-ios-grouped px-4 py-3 text-[17px] text-ios-label placeholder:text-ios-label2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ios-blue'
 
 const EmailForm: React.FC = () => {
   const { t, lang, to } = useLang()
@@ -121,8 +121,9 @@ const EmailForm: React.FC = () => {
   const ready = () => {
     const missing = { name: !name.trim(), message: !message.trim() || message.trim() === outline.trim() }
     setWrong(missing)
-    if (missing.name) nameField.current?.focus()
-    else if (missing.message) messageField.current?.focus()
+    const first = missing.name ? nameField.current : missing.message ? messageField.current : null
+    first?.focus({ preventScroll: true })
+    first?.scrollIntoView({ block: 'nearest' }) // clear of the fixed menu (scroll-mt)
     if (missing.name || missing.message) setDone(null)
     return !missing.name && !missing.message
   }
@@ -203,7 +204,10 @@ const EmailForm: React.FC = () => {
           <input
             ref={nameField}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value)
+              setWrong((w) => ({ ...w, name: false }))
+            }}
             autoComplete="name"
             required
             aria-invalid={wrong.name || undefined}
@@ -231,7 +235,10 @@ const EmailForm: React.FC = () => {
           ref={messageField}
           rows={6}
           value={message}
-          onChange={(e) => setTyped(e.target.value)}
+          onChange={(e) => {
+            setTyped(e.target.value)
+            setWrong((w) => ({ ...w, message: false }))
+          }}
           required
           aria-invalid={wrong.message || undefined}
           aria-describedby={wrong.message ? 'contact-message-error' : undefined}

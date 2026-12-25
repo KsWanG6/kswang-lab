@@ -120,7 +120,7 @@ function collect(): Entry[] {
       title: tp.title,
       meta: join(
         ' · ',
-        tp.status === 'open' ? { zh: '本期開放', en: 'Open' } : { zh: '歷年範例', en: 'Past example' },
+        tp.status === 'open' ? { zh: '本期開放', en: 'Open' } : { zh: '延伸自已發表研究', en: 'From published work' },
         { zh: join('、', ...tp.audience.map((a) => AUDIENCE_LABEL[a])).zh, en: join(', ', ...tp.audience.map((a) => AUDIENCE_LABEL[a])).en },
       ),
       texts: [tp.question, tp.tasks, { zh: join('、', ...tp.skills).zh, en: join(', ', ...tp.skills).en }],

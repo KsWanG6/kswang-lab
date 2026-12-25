@@ -216,7 +216,7 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
               zh: '搜尋標題、作者、期刊或關鍵字（如 uremic、MXene、graphene）',
               en: 'Search title, author, journal or keyword (e.g. uremic, MXene, graphene)',
             })}
-            className="w-full rounded-full bg-ios-card py-3 pl-11 pr-11 text-[15px] text-ios-label placeholder:text-ios-label2 outline-none ring-1 ring-inset ring-ios-sep focus:ring-2 focus:ring-ios-blue [&::-webkit-search-cancel-button]:appearance-none"
+            className="w-full rounded-full bg-ios-card py-3 pl-11 pr-11 text-[15px] text-ios-label placeholder:text-ios-label2 outline-none ring-1 ring-inset ring-ios-sep focus:ring-2 focus:ring-ios-blue"
           />
           {query ? (
             <button

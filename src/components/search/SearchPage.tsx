@@ -283,7 +283,7 @@ const SearchPage: React.FC = () => {
               spellCheck={false}
               enterKeyHint="search"
               placeholder={t({ zh: '研究、論文、題目、技術…', en: 'Research, papers, topics…' })}
-              className="w-full rounded-full bg-ios-card py-4 pl-[3.25rem] pr-14 text-[17px] text-ios-label outline-none ring-1 ring-inset ring-ios-sep placeholder:text-ios-label2 focus:ring-2 focus:ring-ios-blue [&::-webkit-search-cancel-button]:appearance-none"
+              className="w-full rounded-full bg-ios-card py-4 pl-[3.25rem] pr-14 text-[17px] text-ios-label outline-none ring-1 ring-inset ring-ios-sep placeholder:text-ios-label2 focus:ring-2 focus:ring-ios-blue"
             />
             {text ? (
               <button

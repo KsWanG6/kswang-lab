@@ -104,7 +104,7 @@ const PrivacyPage: React.FC = () => {
         </div>
         <p className="mt-10 text-sm text-ios-label2">
           {t({ zh: '聯絡信箱：', en: 'Contact: ' })}
-          <a href={`mailto:${LAB_EMAIL}`} className="text-ios-blue hover:opacity-70">{LAB_EMAIL}</a>
+          <a href={`mailto:${LAB_EMAIL}`} className="text-ios-blue underline hover:opacity-70">{LAB_EMAIL}</a>
           <span className="mx-2" aria-hidden="true">·</span>
           {t({ zh: '更新於', en: 'Updated' })} {UPDATED}
         </p>
