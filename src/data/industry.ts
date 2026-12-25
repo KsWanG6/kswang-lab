@@ -24,7 +24,7 @@ export type IndustryState = 'open' | 'limited' | 'paused'
 
 export const industryStatus = {
   /** Shown as 「更新於 …」 — change it whenever you edit this file */
-  updated: '2026-12-23',
+  updated: '2026-12-25',
   state: 'open' as IndustryState,
   /** e.g. { zh: '來信後 3 個工作天內回覆', en: 'Reply within 3 working days' } */
   responseTime: null as T | null,
@@ -48,9 +48,9 @@ export const INDUSTRIES = ['medical', 'environment', 'coatings', 'electronics', 
 export type Industry = (typeof INDUSTRIES)[number]
 
 export const INDUSTRY_LABEL: Record<Industry, T> = {
-  medical: { zh: '醫療檢驗', en: 'Medical diagnostics' },
-  environment: { zh: '環境監測', en: 'Environmental monitoring' },
-  coatings: { zh: '塗料與表面處理', en: 'Coatings & surface treatment' },
+  medical: { zh: '醫療檢驗', en: 'Medical testing' },
+  environment: { zh: '環境監測', en: 'Environment' },
+  coatings: { zh: '塗料與表面處理', en: 'Coatings & surfaces' },
   electronics: { zh: '電子與屏蔽', en: 'Electronics & shielding' },
   additive: { zh: '積層製造', en: 'Additive manufacturing' },
   energy: { zh: '儲能材料', en: 'Energy storage' },
@@ -62,7 +62,7 @@ export type Maturity = 'published' | 'patented' | 'developing'
 export const MATURITY_LABEL: Record<Maturity, T> = {
   published: { zh: '已發表驗證', en: 'Published' },
   patented: { zh: '已獲專利', en: 'Patented' },
-  developing: { zh: '開發中・歡迎共同開發', en: 'In development · co-development welcome' },
+  developing: { zh: '開發中', en: 'In development' },
 }
 
 export interface Technology {
@@ -72,8 +72,10 @@ export interface Technology {
   industries: Industry[]
   /** The customer's problem, in their words */
   problem: T
-  /** How the lab solves it */
+  /** The approach in one short sentence */
   approach: T
+  /** Technical detail that does not fit in the short sentence; shown when the card is opened */
+  detail?: T
   /** What a company can get from a collaboration on this */
   offers: T[]
   image: string
@@ -89,7 +91,7 @@ const LICENSING: T = { zh: '專利技術授權洽談', en: 'Patent licensing' }
 export const technologies: Technology[] = [
   {
     id: 'ec-sers-chip',
-    title: { zh: 'SERS／電化學雙模式快篩晶片', en: 'Dual-mode SERS / electrochemical rapid-test chip' },
+    title: { zh: '電化學與 SERS 雙模式快篩晶片', en: 'Dual-mode SERS / electrochemical rapid-test chip' },
     maturity: 'patented',
     industries: ['medical', 'environment'],
     problem: {
@@ -97,8 +99,8 @@ export const technologies: Technology[] = [
       en: 'You need on-site testing that is faster and cheaper than ELISA or LC-MS, for markers such as viral proteins or uremic toxins.',
     },
     approach: {
-      zh: '在可撓性基材上整合電化學電極與拉曼增強結構，一片晶片同時讀取電訊號與光譜，互相驗證、降低誤判。',
-      en: 'Electrochemical electrodes and Raman-enhancing structures share one flexible chip, so electrical and spectral readouts cross-check each other and cut false results.',
+      zh: '在可撓性晶片上整合電化學電極與拉曼增強結構，同時讀取電訊號與光譜，互相驗證、降低誤判。',
+      en: 'Electrodes and Raman-enhancing structures share one flexible chip, so electrical and spectral readouts cross-check each other and cut false results.',
     },
     offers: [
       { zh: '檢測方法可行性評估', en: 'Feasibility study for your assay' },
@@ -122,8 +124,12 @@ export const technologies: Technology[] = [
       en: 'Commercial SERS substrates are expensive and vary from batch to batch, which makes quantitative testing hard.',
     },
     approach: {
-      zh: '以熱蒸鍍金銀奈米島、倒金字塔微陣列與陽極氧化鋁複製奈米柱等結構，控制熱點分布，提升訊號強度與均勻性。',
-      en: 'Thermally evaporated Au/Ag nano-islands, inverted-pyramid microarrays and AAO-replicated nanorods control hot-spot distribution for stronger, more uniform signals.',
+      zh: '以金銀奈米結構控制熱點分布，提升訊號強度與均勻性。',
+      en: 'Au/Ag nanostructures control hot-spot distribution for stronger, more uniform signals.',
+    },
+    detail: {
+      zh: '結構包括熱蒸鍍金銀奈米島、倒金字塔微陣列，以及用陽極氧化鋁複製的奈米柱。',
+      en: 'Structures include thermally evaporated Au/Ag nano-islands, inverted-pyramid microarrays and AAO-replicated nanorods.',
     },
     offers: [
       { zh: '基板打樣與批次再現性測試', en: 'Prototypes and batch-reproducibility tests' },
@@ -143,11 +149,11 @@ export const technologies: Technology[] = [
     maturity: 'patented',
     industries: ['medical'],
     problem: {
-      zh: '複雜檢體（如血液、尿液）中的目標物濃度低，直接檢測容易受干擾。',
+      zh: '複雜檢體（如血液、尿液）中的目標物濃度低，直接檢測易受干擾。',
       en: 'Targets in complex samples such as blood or urine are dilute, and direct testing suffers from interference.',
     },
     approach: {
-      zh: '以磁性金屬二維奈米片先磁力捕捉、濃縮目標物或細菌，再以 SERS 快速辨識，縮短前處理時間。',
+      zh: '以磁性金屬二維奈米片捕捉、濃縮目標物或細菌，再以 SERS 辨識，縮短前處理。',
       en: 'Magnetic metal 2D nanoplatelets capture and concentrate targets or bacteria, then SERS identifies them quickly, shortening sample preparation.',
     },
     offers: [
@@ -167,12 +173,12 @@ export const technologies: Technology[] = [
     maturity: 'published',
     industries: ['coatings', 'electronics'],
     problem: {
-      zh: '產品表面需要抗菌、電磁波屏蔽或金屬防蝕，又希望使用水性、較環保的配方。',
+      zh: '產品表面需要抗菌、電磁波屏蔽或金屬防蝕，又希望配方水性、更環保。',
       en: 'Your product surfaces need antibacterial action, EMI shielding or corrosion protection — ideally with water-based, greener formulations.',
     },
     approach: {
-      zh: '以導電高分子、石墨烯與金屬奈米粒子設計複合塗層，並以水溶性聚醯胺酸作為螯合劑提升鋼材防蝕。',
-      en: 'Composite coatings from conductive polymers, graphene and metal nanoparticles, plus water-soluble polyamic acid as a chelating agent for steel protection.',
+      zh: '以導電高分子、石墨烯與金屬奈米粒子設計複合塗層；鋼材防蝕則以水溶性聚醯胺酸作為螯合劑。',
+      en: 'Composite coatings of conductive polymers, graphene and metal nanoparticles; water-soluble polyamic acid as a chelating agent protects steel.',
     },
     offers: [
       { zh: '配方與塗佈製程評估', en: 'Formulation and coating-process review' },
@@ -196,8 +202,8 @@ export const technologies: Technology[] = [
       en: 'Water pollutants have to go to a lab for analysis; there is no quick on-site screening.',
     },
     approach: {
-      zh: '仿生可撓性、超疏水 SERS 基板可貼附曲面採樣；紙基層析–SERS 平台把分離與檢測整合在一張紙上。',
-      en: 'Biomimetic, flexible, superhydrophobic SERS substrates sample curved surfaces; a paper chromatography–SERS platform puts separation and detection on one sheet.',
+      zh: '可彎折、超疏水的仿生 SERS 基板能貼附曲面採樣；紙基層析–SERS 平台把分離與檢測整合在一張紙上。',
+      en: 'Flexible, superhydrophobic biomimetic SERS substrates sample curved surfaces; paper chromatography–SERS puts separation and detection on one sheet.',
     },
     offers: [
       { zh: '現場檢測方法評估', en: 'On-site method evaluation' },
@@ -239,11 +245,11 @@ export const technologies: Technology[] = [
     maturity: 'patented',
     industries: ['energy'],
     problem: {
-      zh: '需要更高功率、更長壽命的電極材料，或改善液流電池電極的反應活性。',
+      zh: '需要更高功率、更長壽命的電極材料，或活性更好的液流電池電極。',
       en: 'You need higher-power, longer-life electrode materials, or more active flow-battery electrodes.',
     },
     approach: {
-      zh: '開發階層結構碳材與金屬氧化物電極，並以大氣電漿同時活化電極表面、形成觸媒。',
+      zh: '開發階層結構碳材與金屬氧化物電極，以大氣電漿同時活化表面、形成觸媒。',
       en: 'Hierarchical carbons and metal-oxide electrodes, with atmospheric plasma that activates the electrode surface and forms the catalyst in one step.',
     },
     offers: [
@@ -265,12 +271,16 @@ export const technologies: Technology[] = [
     maturity: 'developing',
     industries: ['medical'],
     problem: {
-      zh: '抗體試劑需要冷鏈、批次差異大，希望有更穩定、可室溫保存的辨識元件。',
+      zh: '抗體試劑需要冷鏈、批次差異大，希望有穩定、可室溫保存的辨識元件。',
       en: 'Antibody reagents need a cold chain and vary by batch; you want recognition elements that are stable at room temperature.',
     },
     approach: {
-      zh: '以分子拓印高分子作為「人工抗體」，搭配不直接使用氫氟酸製備的 MXene 電極與比率式內標訊號，提升選擇性與再現性。',
-      en: 'Molecularly imprinted polymers act as “artificial antibodies” on MXene electrodes made without direct use of HF, with a ratiometric internal standard for selectivity and reproducibility.',
+      zh: '以分子拓印高分子作為「人工抗體」，搭配 MXene 電極，目標是提升選擇性與再現性。',
+      en: 'Molecularly imprinted polymers act as “artificial antibodies” on MXene electrodes, aiming for better selectivity and reproducibility.',
+    },
+    detail: {
+      zh: 'MXene 的製備不直接使用氫氟酸，並以比率式內標訊號校正。',
+      en: 'The MXene is made without direct use of HF, and a ratiometric internal standard corrects the signal.',
     },
     offers: [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },
@@ -286,12 +296,12 @@ export const technologies: Technology[] = [
     maturity: 'developing',
     industries: ['energy'],
     problem: {
-      zh: '固態高分子電解質的室溫離子導電度不足，鋰硫與鋰空氣電池壽命受限。',
+      zh: '固態高分子電解質的室溫離子導電度不足，限制鋰硫、鋰空氣電池壽命。',
       en: 'Solid polymer electrolytes have low ionic conductivity at room temperature, limiting Li–S and Li–air battery life.',
     },
     approach: {
-      zh: '以磺酸化共價有機框架（COF）提供規則離子通道，提高鋰離子遷移數並抑制多硫化鋰的穿梭效應。',
-      en: 'Sulfonated covalent organic frameworks (COFs) provide ordered ion channels that raise the Li⁺ transference number and suppress the polysulfide shuttle effect.',
+      zh: '以磺酸化共價有機框架（COF）提供規則離子通道，目標是提高鋰離子遷移數、抑制多硫化鋰的穿梭效應。',
+      en: 'Sulfonated covalent organic frameworks (COFs) provide ordered ion channels, aiming to raise the Li⁺ transference number and suppress the polysulfide shuttle effect.',
     },
     offers: [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },
@@ -385,7 +395,7 @@ export const collaborationModes: { id: string; title: T; fit: T; deliverables: T
   {
     id: 'licensing',
     title: { zh: '專利技術授權', en: 'Patent licensing' },
-    fit: { zh: '想直接導入實驗室已取得專利的技術。', en: 'Adopting one of the lab’s patented technologies directly.' },
+    fit: { zh: '想直接導入王冠勛博士參與發明的專利技術。', en: 'Adopting a patented technology that Dr. Wang co-invented.' },
     deliverables: {
       zh: '授權條件依專利權人（學校）規定洽談。',
       en: 'Terms are negotiated under the patent holder’s (university’s) rules.',
@@ -400,8 +410,8 @@ export const collaborationModes: { id: string; title: T; fit: T; deliverables: T
       en: 'Getting to know graduate students with relevant training early.',
     },
     deliverables: {
-      zh: '合作題目由研究生參與執行，畢業後可優先媒合。',
-      en: 'Graduate students work on the joint project and can be introduced to you on graduation.',
+      zh: '合作題目可由研究生參與執行，畢業後可優先媒合。',
+      en: 'Graduate students can take part in the joint project and be introduced to you first on graduation.',
     },
     duration: null,
   },

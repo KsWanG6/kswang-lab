@@ -3,14 +3,17 @@
  * Recruiting page for prospective students, with two tracks:
  * - undergrad: 大學部專題生  (/join/undergrad)
  * - graduate: 碩士 / 博士班研究生  (/join/graduate)
- * Order follows the applicant's path: status → open topics → first weeks → FAQ → apply.
+ * Order follows the applicant's path.
+ * Undergraduates: status → who it suits → how to join → open topics → first weeks → published topics → FAQ → apply.
+ * Graduates: status → two steps → open topics → why us → first weeks → FAQ → apply.
  * Everything that changes per term lives in data/recruitment.ts. All text is bilingual.
  */
 import React from 'react'
 import { Layers, Trophy, Users } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { Reveal } from '../motion/primitives'
 import { AudiencePage, Block, Faq, FeatureCard, Steps } from './shared'
-import { ApplyPanel, RecruitStatus, TopicCard, TwoSteps } from './JoinParts'
+import { ApplyPanel, PublishedTopic, RecruitStatus, TopicCard, TwoSteps } from './JoinParts'
 import { firstWeeks, recruitment, topics } from '../../data/recruitment'
 import { stats } from '../../data/stats'
 import type { JoinTrack } from '../../lib/sections'
@@ -29,7 +32,7 @@ const openFor = (aud: 'undergrad' | 'grad') =>
       t.status === 'open' &&
       (aud === 'undergrad' ? t.audience.includes('undergrad') : !t.audience.every((a) => a === 'undergrad')),
   )
-const examples = topics.filter((t) => t.status === 'example')
+const published = topics.filter((t) => t.status === 'example')
 
 const TopicGrid: React.FC<{ list: typeof topics; kind: 'undergrad' | 'graduate' }> = ({ list, kind }) => (
   <div className="grid gap-6 md:grid-cols-2">
@@ -44,8 +47,8 @@ const FirstWeeks: React.FC = () => (
     title={{ zh: '加入後的前四週', en: 'Your first four weeks' }}
     note={
       recruitment.mentor ?? {
-        zh: '入門期有固定安排，由指導老師親自或指定的實驗室成員一對一帶領。',
-        en: 'The first weeks follow a set plan, with one-to-one guidance from the advisor or an assigned lab member.',
+        zh: '入門期有固定安排，由指導老師親自或指定的帶領者一對一帶領。',
+        en: 'The first weeks follow a set plan, with one-to-one guidance from the advisor or an assigned mentor.',
       }
     }
   >
@@ -63,10 +66,10 @@ const commonFaq: { q: T; a: T }[] = [
     },
   },
   {
-    q: { zh: '可以先參觀實驗室，或和現任學生聊聊嗎？', en: 'Can I visit the lab or talk to current students first?' },
+    q: { zh: '可以先參觀實驗室嗎？', en: 'Can I visit the lab first?' },
     a: {
-      zh: '歡迎來信約時間參觀；若有在學成員，也可以安排和他們聊聊實際的研究日常。',
-      en: 'Yes — email to arrange a visit. When there are current members, we can also set up a chat about everyday lab life.',
+      zh: '歡迎來信約時間參觀。實驗室正在組建第一批成員，之後有成員加入，也可以安排和他們聊聊研究日常。',
+      en: 'Yes, email to arrange a visit. The lab is still forming its first team; once members have joined, we can also set up a chat with them about everyday lab life.',
     },
   },
 ]
@@ -91,7 +94,7 @@ const TrackSwitch: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
             role="tab"
             aria-selected={active}
             onClick={() => onTrackChange(id)}
-            className={`relative whitespace-nowrap rounded-full px-4 py-2.5 text-[16px] font-semibold transition-colors sm:px-6 sm:text-[17px] ${
+            className={`relative whitespace-nowrap rounded-full px-3 py-2.5 text-[15px] font-semibold transition-colors min-[360px]:px-4 min-[360px]:text-[16px] sm:px-6 sm:text-[17px] ${
               active ? 'text-white' : 'text-ios-label2 hover:text-ios-label'
             }`}
           >
@@ -116,31 +119,7 @@ const Undergrad: React.FC = () => {
     <>
       <RecruitStatus kind="undergrad" />
 
-      <section id="join-topics" className="scroll-mt-28">
-        <Block
-          title={{ zh: '本期開放題目', en: 'Open topics' }}
-          note={{
-            zh: '延伸自實驗室的未來研究方向，實際題目會依你的興趣與進度調整。',
-            en: 'Drawn from the lab’s future research directions; the exact topic is adjusted to your interests and pace.',
-          }}
-        >
-          <TopicGrid list={openFor('undergrad')} kind="undergrad" />
-        </Block>
-      </section>
-
-      <Block
-        title={{ zh: '歷年題目範例', en: 'Past project examples' }}
-        note={{
-          zh: '以下題目已有發表成果，可作為入門練習或延伸題目的參考。',
-          en: 'These topics have published results and serve as starter exercises or a basis for follow-up projects.',
-        }}
-      >
-        <TopicGrid list={examples} kind="undergrad" />
-      </Block>
-
-      <FirstWeeks />
-
-      <Block title={{ zh: '適合誰？', en: 'Who is it for?' }}>
+      <Block title={{ zh: '適合誰', en: 'Who it suits' }}>
         <ForWhom />
       </Block>
 
@@ -150,8 +129,8 @@ const Undergrad: React.FC = () => {
             {
               title: { zh: '寄信聯繫', en: 'Email us' },
               text: {
-                zh: '用下方的信件範本，說明你的系級、感興趣的題目與可開始時間。',
-                en: 'Use the template below to share your department and year, the topic you like and when you can start.',
+                zh: '用本頁最後的信件範本，說明你的系級、感興趣的題目與可開始時間。',
+                en: 'Use the email template at the end of this page to share your department and year, the topic you like and when you can start.',
               },
             },
             {
@@ -177,6 +156,34 @@ const Undergrad: React.FC = () => {
             },
           ]}
         />
+      </Block>
+
+      <section id="join-topics" className="scroll-mt-28">
+        <Block
+          title={{ zh: '本期開放題目', en: 'Open topics' }}
+          note={{
+            zh: '延伸自實驗室的未來研究方向，實際題目會依你的興趣與進度調整。',
+            en: 'Drawn from the lab’s future research directions; the exact topic is adjusted to your interests and pace.',
+          }}
+        >
+          <TopicGrid list={openFor('undergrad')} kind="undergrad" />
+        </Block>
+      </section>
+
+      <FirstWeeks />
+
+      <Block
+        title={{ zh: '延伸自已發表研究的題目', en: 'Topics built on published work' }}
+        note={{
+          zh: '這些題目以王冠勛博士參與發表的論文為基礎，可作為入門練習，或延伸成新的題目。',
+          en: 'Based on papers Dr. Wang co-authored, these can serve as starter exercises or grow into new projects.',
+        }}
+      >
+        <div className="space-y-4">
+          {published.map((tp) => (
+            <PublishedTopic key={tp.id} topic={tp} kind="undergrad" />
+          ))}
+        </div>
       </Block>
 
       <Block title={{ zh: '常見問題', en: 'FAQ' }}>
@@ -206,8 +213,8 @@ const Undergrad: React.FC = () => {
             {
               q: { zh: '第一個月會由誰帶？', en: 'Who guides me in the first month?' },
               a: recruitment.mentor ?? {
-                zh: '由指導老師親自或指定的實驗室成員帶領，照上方的前四週安排逐步上手。',
-                en: 'The advisor or an assigned lab member, following the four-week plan above.',
+                zh: '由指導老師親自或指定的帶領者帶領，照「加入後的前四週」逐步上手。',
+                en: 'The advisor or an assigned mentor, following the plan in “Your first four weeks”.',
               },
             },
             {
@@ -234,15 +241,44 @@ const Undergrad: React.FC = () => {
   )
 }
 
+/** The three things students ask before anything else */
+const suits: { label: T; text: T }[] = [
+  {
+    label: { zh: '科系', en: 'Fields' },
+    text: {
+      zh: '化學、化工、材料、生醫工程、物理等相關科系都歡迎。',
+      en: 'Chemistry, chemical engineering, materials, biomedical engineering, physics and related fields are all welcome.',
+    },
+  },
+  {
+    label: { zh: '經驗', en: 'Experience' },
+    text: {
+      zh: '沒有實驗經驗沒關係，大一、大二也可以加入。',
+      en: 'No lab experience is needed, and first- and second-year students can join.',
+    },
+  },
+  {
+    label: { zh: '態度', en: 'Attitude' },
+    text: {
+      zh: '我們更在意你對問題的好奇心，以及願意穩定投入時間。',
+      en: 'We care more about your curiosity and your willingness to commit time steadily.',
+    },
+  },
+]
+
 const ForWhom: React.FC = () => {
   const { t } = useLang()
   return (
-    <div className="rounded-card border border-transparent bg-ios-card p-6 leading-relaxed text-ios-label2">
-      {t({
-        zh: '歡迎化學、化工、材料、生醫工程、物理等相關科系的同學。沒有實驗經驗沒關係——我們更在意你對問題的好奇心，以及願意穩定投入時間的態度。',
-        en: 'Students from chemistry, chemical engineering, materials, biomedical engineering, physics and related fields are welcome. No lab experience is needed — curiosity and steady commitment matter more.',
-      })}
-    </div>
+    <Reveal>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 rounded-card bg-ios-card p-5 md:grid-cols-3 md:gap-8 md:p-6">
+        {suits.map((s) => (
+          <div key={t(s.label)} className="contents md:block">
+            <dt className="font-semibold text-ios-label">{t(s.label)}</dt>
+            <dd className="text-ios-label2 md:mt-1">{t(s.text)}</dd>
+          </div>
+        ))}
+      </dl>
+    </Reveal>
   )
 }
 
@@ -279,10 +315,10 @@ const Graduate: React.FC = () => {
           <FeatureCard
             icon={Trophy}
             i={0}
-            title={{ zh: '穩定的論文產出', en: 'Steady publication record' }}
+            title={{ zh: '王冠勛博士的研究資歷', en: 'Dr. Wang’s research record' }}
             text={{
-              zh: `${stats.firstYear}–${stats.lastYear} 年累積 ${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}），${stats.covers} 篇獲選期刊封面，並取得 ${stats.patents} 項中華民國專利。`,
-              en: `${stats.papers} SCI journal papers from ${stats.firstYear}–${stats.lastYear} (h-index ${stats.hIndex}), ${stats.covers} journal covers and ${stats.patents} Taiwan patents.`,
+              zh: `${stats.firstYear}–${stats.lastYear} 年參與發表 ${stats.papers} 篇 SCI 論文（h-index ${stats.hIndex}），其中 ${stats.covers} 篇獲選期刊封面，並參與發明 ${stats.patents} 項中華民國專利。`,
+              en: `Co-author of ${stats.papers} SCI papers from ${stats.firstYear}–${stats.lastYear} (h-index ${stats.hIndex}), ${stats.covers} of them on journal covers, and co-inventor on ${stats.patents} Taiwan patents.`,
             }}
           />
           <FeatureCard
@@ -299,8 +335,8 @@ const Graduate: React.FC = () => {
             i={2}
             title={{ zh: '合作研究網絡', en: 'Collaboration network' }}
             text={{
-              zh: '與多個研究團隊共同發表論文，題目涵蓋臨床檢測、環境監測與材料產業應用。',
-              en: 'Joint papers with several research groups, spanning clinical testing, environmental monitoring and industrial materials.',
+              zh: '王冠勛博士與多個研究團隊共同發表論文，題目涵蓋臨床檢測、環境監測與材料產業應用。',
+              en: 'Dr. Wang publishes with several research groups, on topics spanning clinical testing, environmental monitoring and industrial materials.',
             }}
           />
         </div>
@@ -324,8 +360,8 @@ const Graduate: React.FC = () => {
             {
               q: { zh: '【碩士】入學後怎麼選題？', en: '[Master’s] How is the topic chosen?' },
               a: {
-                zh: '從本期開放題目出發，依你的興趣與實驗室計畫討論，通常在入學第一學期內確定。',
-                en: 'We start from the open topics and match your interests with the lab’s projects, usually settling it in the first semester.',
+                zh: '從本期開放題目出發，依你的興趣與實驗室計畫討論，目標是在入學第一學期內確定。',
+                en: 'We start from the open topics and match your interests with the lab’s projects, aiming to settle it in the first semester.',
               },
             },
             {
@@ -387,12 +423,12 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
       lead={
         track === 'undergrad'
           ? {
-              zh: '從一個小題目開始，親手做出偵測生物分子或汙染物的感測材料。下面依序是本期招募、開放題目、入門安排與申請方式。',
-              en: 'Start with a small topic and build sensing materials that detect biomolecules or pollutants. Below: recruiting status, open topics, your first weeks and how to apply.',
+              zh: '從一個小題目開始，親手做出偵測生物分子或汙染物的感測材料。先看適合誰與加入流程，再看開放題目與前四週安排。',
+              en: 'Start with a small topic and build sensing materials that detect biomolecules or pollutants. First see who it suits and how to join, then the open topics and your first four weeks.',
             }
           : {
-              zh: '實驗室正從 SERS 與奈米混成材料，走向分子拓印、MXene／COF 電化學界面與固態電池。下面依序是本期招募、開放題目、入門安排與申請方式。',
-              en: 'The lab is moving from SERS and nanohybrids toward molecular imprinting, MXene/COF electrochemical interfaces and solid-state batteries. Below: recruiting status, open topics, your first weeks and how to apply.',
+              zh: '研究方向正從 SERS 與奈米混成材料，走向分子拓印、MXene／COF 電化學界面與固態電池。下面依序是申請步驟、開放題目、前四週安排與常見問題。',
+              en: 'Our research is moving from SERS and nanohybrids toward molecular imprinting, MXene/COF electrochemical interfaces and solid-state batteries. Below: how to apply, open topics, your first four weeks and FAQ.',
             }
       }
     >
@@ -400,7 +436,7 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={track}
-          className="space-y-14"
+          className="space-y-11 md:space-y-14"
           initial={reduce ? false : { opacity: 0, x: dir * 48 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? undefined : { opacity: 0, x: dir * -48 }}

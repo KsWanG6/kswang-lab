@@ -3,11 +3,11 @@
  * application email and a copy-email button. All content comes from data/recruitment.ts.
  * Every label follows the site language (lib/i18n).
  */
-import React, { useState } from 'react'
-import { ArrowRight, Check, Copy, ExternalLink, Mail } from 'lucide-react'
+import React, { useId, useState } from 'react'
+import { ArrowRight, Check, ChevronDown, Copy, ExternalLink, Mail } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import { LAB_EMAIL } from './shared'
-import { Lang, T, useLang } from '../../lib/i18n'
+import { Lang, T, pick, useLang } from '../../lib/i18n'
 import {
   AUDIENCE_LABEL,
   GradTrackStatus,
@@ -335,25 +335,148 @@ export const TwoSteps: React.FC = () => {
 }
 
 /* ------------------------------------------------------------------ */
-/* Topic card                                                          */
+/* Cards that open                                                     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Card with a small picture beside its title, one action link, and further detail that opens
+ * below. Cards are stacked in one column, so opening one never leaves a gap beside it.
+ */
+export const RowCard: React.FC<{
+  image: string
+  tags?: React.ReactNode
+  title: string
+  /** Always visible */
+  children: React.ReactNode
+  /** Label of the button that opens the detail */
+  more: T
+  detail: React.ReactNode
+  action: { label: T; href: string }
+}> = ({ image, tags, title, children, more, detail, action }) => {
+  const { t } = useLang()
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <Reveal>
+      <article className="grid grid-cols-[1fr_60px] gap-x-3 rounded-card bg-ios-card p-4 md:grid-cols-[208px_1fr] md:gap-x-7 md:p-6">
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="order-2 h-[60px] w-full rounded-[14px] object-cover md:order-none md:row-span-2 md:h-[156px]"
+        />
+        <div className="self-center md:self-auto">
+          {tags ? <div className="mb-2 flex flex-wrap items-center gap-1.5">{tags}</div> : null}
+          <h3 className="t-card text-ios-label">{title}</h3>
+        </div>
+        <div className="order-3 col-span-2 mt-2.5 md:order-none md:col-span-1 md:mt-2">
+          {children}
+          <div className="-mb-2 mt-1 flex flex-wrap items-center gap-x-6 text-sm font-semibold text-ios-blue">
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={id}
+              onClick={() => setOpen(!open)}
+              className="inline-flex items-center gap-1 py-2.5 hover:opacity-70"
+            >
+              {t(more)}
+              <span className="sr-only">{t({ zh: `：${title}`, en: `: ${title}` })}</span>
+              <ChevronDown
+                aria-hidden="true"
+                className={`h-4 w-4 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+              />
+            </button>
+            <a href={action.href} className="inline-flex items-center gap-1.5 py-2.5 hover:opacity-70">
+              <Mail aria-hidden="true" className="h-4 w-4" /> {t(action.label)}
+              <span className="sr-only">{t({ zh: `：${title}`, en: `: ${title}` })}</span>
+            </a>
+          </div>
+          <div id={id} hidden={!open} className="mt-3 border-t border-ios-sep pt-4">
+            {detail}
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  )
+}
+
+/** Term with its text below, inside a <dl> */
+export const Term: React.FC<{ label: T; children: React.ReactNode }> = ({ label, children }) => {
+  const { t } = useLang()
+  return (
+    <div>
+      <dt className="font-semibold text-ios-label">{t(label)}</dt>
+      <dd className="text-ios-label2">{children}</dd>
+    </div>
+  )
+}
+
+/** Row of small grey labels */
+export const Chips: React.FC<{ items: T[] }> = ({ items }) => {
+  const { t } = useLang()
+  return (
+    <span className="mt-1.5 flex flex-wrap gap-1.5">
+      {items.map((s) => (
+        <span key={t(s)} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
+          {t(s)}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+export const PaperLink: React.FC<{ paper: { label: string; doi: string } }> = ({ paper }) => (
+  <a
+    href={`https://doi.org/${paper.doi}`}
+    target="_blank"
+    rel="noreferrer"
+    className="flex items-start gap-1 text-ios-blue hover:opacity-70"
+  >
+    {paper.label}
+    <ExternalLink aria-hidden="true" className="mt-1 h-3.5 w-3.5 flex-shrink-0" />
+  </a>
+)
+
+/* ------------------------------------------------------------------ */
+/* Topics                                                              */
+/* ------------------------------------------------------------------ */
+
+const askAbout = (tp: Topic, kind: ApplyKind, lang: Lang) => {
+  const title = pick(tp.title, lang)
+  return mailtoApply(applySubject(kind, lang, title), applyBody(kind, lang, title))
+}
+
+/** The question, the work and the skills of a topic */
+const TopicFacts: React.FC<{ topic: Topic }> = ({ topic: tp }) => {
+  const { t } = useLang()
+  return (
+    <>
+      <Term label={{ zh: '研究問題', en: 'Question' }}>{t(tp.question)}</Term>
+      <Term label={{ zh: '你會做什麼', en: 'What you will do' }}>{t(tp.tasks)}</Term>
+      <Term label={{ zh: '你會學到', en: 'Skills you will learn' }}>
+        <Chips items={tp.skills} />
+      </Term>
+      {tp.paper ? (
+        <Term label={tp.paper.related ? { zh: '相關已發表研究', en: 'Related published work' } : { zh: '論文', en: 'Paper' }}>
+          <PaperLink paper={tp.paper} />
+        </Term>
+      ) : null}
+    </>
+  )
+}
+
+/** An open topic, with everything visible */
 export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> = ({ topic: tp, kind, i }) => {
   const { t, lang, to } = useLang()
-  const open = tp.status === 'open'
-  const title = t(tp.title)
   return (
     <Reveal delay={(i % 2) * 0.08} className="h-full">
       <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
-        <img src={tp.image} alt="" loading="lazy" decoding="async" className="h-40 w-full object-cover" />
-        <div className="flex flex-1 flex-col p-6">
+        <img src={tp.image} alt="" loading="lazy" decoding="async" className="h-32 w-full object-cover md:h-44" />
+        <div className="flex flex-1 flex-col p-5 md:p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                open ? 'tag-green' : 'bg-ios-fill text-ios-label2'
-              }`}
-            >
-              {open ? t({ zh: '本期開放', en: 'Open now' }) : t({ zh: '歷年題目範例', en: 'Past example' })}
+            <span className="tag-green rounded-full px-2.5 py-0.5 text-xs font-semibold">
+              {t({ zh: '本期開放', en: 'Open now' })}
             </span>
             {tp.audience.map((a) => (
               <span key={a} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
@@ -361,63 +484,44 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
               </span>
             ))}
           </div>
-          <h3 className="t-card mt-3 text-ios-label">{title}</h3>
-          {tp.thrust ? (
-            <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
-              {t(tp.thrust)} ›
-            </a>
-          ) : null}
-
-          <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '研究問題', en: 'Question' })}</dt>
-              <dd className="text-ios-label2">{t(tp.question)}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '你會做什麼', en: 'What you will do' })}</dt>
-              <dd className="text-ios-label2">{t(tp.tasks)}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '你會學到', en: 'Skills you will learn' })}</dt>
-              <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                {tp.skills.map((s) => (
-                  <span key={t(s)} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
-                    {t(s)}
-                  </span>
-                ))}
-              </dd>
-            </div>
-            {tp.paper ? (
-              <div>
-                <dt className="font-semibold text-ios-label">
-                  {tp.paper.related
-                    ? t({ zh: '相關已發表研究', en: 'Related published work' })
-                    : t({ zh: '代表論文', en: 'Key paper' })}
-                </dt>
-                <dd>
-                  <a
-                    href={`https://doi.org/${tp.paper.doi}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-start gap-1 text-ios-blue hover:opacity-70"
-                  >
-                    {tp.paper.label}
-                    <ExternalLink className="mt-1 h-3.5 w-3.5 flex-shrink-0" />
-                  </a>
-                </dd>
-              </div>
-            ) : null}
+          <h3 className="t-card mt-3 text-ios-label">{t(tp.title)}</h3>
+          <p className="mt-2 leading-relaxed text-ios-label">{t(tp.plain)}</p>
+          <dl className="mt-4 space-y-3 border-t border-ios-sep pt-4 text-sm leading-relaxed">
+            <TopicFacts topic={tp} />
           </dl>
-
-          <a
-            href={mailtoApply(applySubject(kind, lang, title), applyBody(kind, lang, title))}
-            className="mt-auto inline-flex items-center gap-2 self-start pt-5 text-sm font-semibold text-ios-blue hover:opacity-70"
-          >
-            <Mail className="h-4 w-4" /> {t({ zh: '寄信詢問這個方向', en: 'Ask about this topic' })}
-          </a>
+          <div className="-mb-2 mt-auto flex flex-wrap items-center gap-x-6 pt-2 text-sm text-ios-blue">
+            <a href={askAbout(tp, kind, lang)} className="inline-flex items-center gap-1.5 py-2.5 font-semibold hover:opacity-70">
+              <Mail aria-hidden="true" className="h-4 w-4" /> {t({ zh: '寄信詢問這個題目', en: 'Ask about this topic' })}
+            </a>
+            {tp.thrust ? (
+              <a href={to('/research')} className="pb-2.5 pt-1 hover:opacity-70">
+                {t(tp.thrust)} ›
+              </a>
+            ) : null}
+          </div>
         </div>
       </article>
     </Reveal>
+  )
+}
+
+/** A topic built on a published paper, with the detail closed at first */
+export const PublishedTopic: React.FC<{ topic: Topic; kind: ApplyKind }> = ({ topic: tp, kind }) => {
+  const { t, lang } = useLang()
+  return (
+    <RowCard
+      image={tp.image}
+      title={t(tp.title)}
+      more={{ zh: '題目內容', en: 'Details' }}
+      detail={
+        <dl className="space-y-3 text-sm leading-relaxed">
+          <TopicFacts topic={tp} />
+        </dl>
+      }
+      action={{ label: { zh: '寄信詢問', en: 'Ask about this' }, href: askAbout(tp, kind, lang) }}
+    >
+      <p className="text-sm leading-relaxed text-ios-label2 md:text-base">{t(tp.plain)}</p>
+    </RowCard>
   )
 }
 
@@ -435,7 +539,7 @@ export const ApplyPanel: React.FC<{
   const body = applyBody(kind, lang)
   return (
     <section id="join-apply" className="scroll-mt-28">
-      <Reveal className="rounded-card bg-ios-navy p-8 text-white md:p-10">
+      <Reveal className="rounded-card bg-ios-navy p-6 text-white md:p-10">
         <h2 className="t-section">{t(title)}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">{t(text)}</p>
         <div className="mt-6 flex flex-wrap gap-3">

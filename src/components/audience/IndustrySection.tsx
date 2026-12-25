@@ -1,7 +1,7 @@
 /**
  * IndustrySection
  * Page for companies interested in collaboration (產學合作).
- * Order follows a company's path: status → technologies (filterable) → patents →
+ * Order follows a company's path: status → track record → technologies (filterable) → patents →
  * ways to work together → process → FAQ → inquiry.
  * Everything that changes lives in data/industry.ts. All text is bilingual.
  */
@@ -9,16 +9,18 @@ import React, { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { AudiencePage, Block, Faq, Steps } from './shared'
 import { Reveal } from '../motion/primitives'
+import { InfoLine } from './JoinParts'
 import { FilterChips, IndustryStatusPanel, InquiryPanel, PatentList, TechCard } from './IndustryParts'
 import { INDUSTRIES, Industry, collaborationModes, industryStatus, technologies } from '../../data/industry'
 import { stats } from '../../data/stats'
 import { T, useLang } from '../../lib/i18n'
 
+/** Dr. Wang's own record, made with other groups: the labels must not claim it for the lab */
 const statTiles: [string, T][] = [
-  [String(stats.papers), { zh: `SCI 期刊論文（${stats.firstYear}–${stats.lastYear}）`, en: `SCI papers (${stats.firstYear}–${stats.lastYear})` }],
+  [String(stats.papers), { zh: '參與發表的 SCI 論文', en: 'SCI papers co-authored' }],
   [String(stats.hIndex), 'h-index'],
-  [String(stats.patents), { zh: '中華民國發明專利', en: 'Taiwan invention patents' }],
-  [String(stats.covers), { zh: '期刊封面論文', en: 'Journal covers' }],
+  [String(stats.patents), { zh: '參與發明的專利', en: 'Patents co-invented' }],
+  [String(stats.covers), { zh: '獲選期刊封面的論文', en: 'Papers on journal covers' }],
 ]
 
 const IndustrySection: React.FC = () => {
@@ -38,29 +40,38 @@ const IndustrySection: React.FC = () => {
 
   return (
     <AudiencePage
-      title={{ zh: '把實驗室技術帶進你的產品', en: 'Bring the lab’s technology into your products' }}
+      title={{ zh: '把感測與材料技術帶進你的產品', en: 'Bring sensing and materials technology into your products' }}
       lead={{
-        zh: '從感測晶片、檢測基板、功能性塗層到儲能材料，每項技術都有已發表論文或專利支持。下面依序是合作狀態、技術項目、專利、合作方式與洽詢方式。',
-        en: 'From sensing chips and test substrates to functional coatings and energy materials, every technology is backed by published papers or patents. Below: status, technologies, patents, ways to work together and how to reach us.',
+        zh: '感測晶片、檢測基板、功能性塗層與儲能材料，都以王冠勛博士參與發表的論文與專利為基礎。下面依序是技術項目、專利、合作方式與洽詢方式。',
+        en: 'Sensing chips, test substrates, functional coatings and energy materials, all built on papers and patents Dr. Wang has contributed to. Below: technologies, patents, ways to work together and how to reach us.',
       }}
     >
       <IndustryStatusPanel />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {statTiles.map(([n, label]) => (
-          <div key={n + t(label)} className="rounded-card bg-ios-card p-5 text-center">
-            <p className="text-3xl font-bold text-ios-label">{n}</p>
-            <p className="mt-1 text-xs text-ios-label2">{t(label)}</p>
-          </div>
-        ))}
-      </div>
+      <Reveal className="rounded-card bg-ios-card p-5 md:p-6">
+        <h2 className="t-card text-ios-label">{t({ zh: '王冠勛博士的研究紀錄', en: 'Dr. Wang’s research record' })}</h2>
+        <p className="mt-1 text-sm text-ios-label2">
+          {t({
+            zh: `${stats.firstYear}–${stats.lastYear} 年與多個研究團隊共同完成。`,
+            en: `Built up with several research groups, ${stats.firstYear}–${stats.lastYear}.`,
+          })}
+        </p>
+        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-4">
+          {statTiles.map(([n, label]) => (
+            <div key={n + t(label)} className="flex flex-col-reverse justify-end">
+              <dt className="text-xs text-ios-label2 [text-wrap:balance]">{t(label)}</dt>
+              <dd className="text-3xl font-bold leading-tight text-ios-label">{n}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
 
       <section id="industry-tech" className="scroll-mt-28">
         <Block
           title={{ zh: '技術項目', en: 'Technologies' }}
           note={{
-            zh: '依你的產業篩選。每張卡片都列出對應的論文與專利，點「洽詢這項技術」會帶入技術名稱。',
-            en: 'Filter by your industry. Each card lists its papers and patents; “Ask about this technology” fills in its name for you.',
+            zh: '依你的產業篩選。展開卡片可看合作項目、論文與專利；洽詢信會自動帶入技術名稱。',
+            en: 'Filter by your industry. Open a card for what we can offer, papers and patents; the inquiry email already names the technology.',
           }}
         >
           <Reveal>
@@ -76,16 +87,16 @@ const IndustrySection: React.FC = () => {
               className="mt-6 space-y-10"
             >
               {ready.length ? (
-                <div className="grid gap-6 md:grid-cols-2">
-                  {ready.map((tc, i) => (
-                    <TechCard key={tc.id} tech={tc} i={i} />
+                <div className="space-y-3 md:space-y-4">
+                  {ready.map((tc) => (
+                    <TechCard key={tc.id} tech={tc} />
                   ))}
                 </div>
               ) : null}
               {developing.length ? (
                 <div>
                   <h3 className="t-card text-ios-label">
-                    {t({ zh: '開發中・歡迎共同開發', en: 'In development · co-development welcome' })}
+                    {t({ zh: '開發中・歡迎共同開發', en: 'In development · partners welcome' })}
                   </h3>
                   <p className="mt-1 text-sm text-ios-label2">
                     {t({
@@ -93,9 +104,9 @@ const IndustrySection: React.FC = () => {
                       en: 'From the lab’s future research thrusts — for partners who want to join early and shape the specifications.',
                     })}
                   </p>
-                  <div className="mt-4 grid gap-6 md:grid-cols-2">
-                    {developing.map((tc, i) => (
-                      <TechCard key={tc.id} tech={tc} i={i} />
+                  <div className="mt-4 space-y-3 md:space-y-4">
+                    {developing.map((tc) => (
+                      <TechCard key={tc.id} tech={tc} />
                     ))}
                   </div>
                 </div>
@@ -108,37 +119,26 @@ const IndustrySection: React.FC = () => {
       <Block
         title={{ zh: '專利', en: 'Patents' }}
         note={{
-          zh: '均為中華民國發明專利，授權條件依專利權人規定洽談。',
-          en: 'All are Taiwan invention patents; licensing terms follow the patent holder’s rules.',
+          zh: `王冠勛博士參與發明 ${stats.patents} 項中華民國專利，第一發明人皆為劉定宇。專利權人為學校，授權條件依學校規定洽談。`,
+          en: `Dr. Wang is a co-inventor on ${stats.patents} Taiwan patents; the first inventor on all of them is Ting-Yu Liu. The university holds the patents, and licensing follows its rules.`,
         }}
       >
         <PatentList />
       </Block>
 
       <Block title={{ zh: '合作方式', en: 'Ways to work together' }}>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {collaborationModes.map((m, i) => (
-            <Reveal key={m.id} delay={(i % 3) * 0.08} className="h-full rounded-card bg-ios-card p-5">
+        <Reveal className="divide-y divide-ios-sep rounded-card bg-ios-card">
+          {collaborationModes.map((m) => (
+            <div key={m.id} className="px-5 py-3.5 md:grid md:grid-cols-[208px_1fr] md:gap-x-7 md:px-6 md:py-5">
               <h3 className="font-semibold text-ios-label">{t(m.title)}</h3>
-              <dl className="mt-2 space-y-2 text-sm leading-relaxed">
-                <div>
-                  <dt className="font-medium text-ios-label">{t({ zh: '適合', en: 'Best for' })}</dt>
-                  <dd className="text-ios-label2">{t(m.fit)}</dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-ios-label">{t({ zh: '交付內容', en: 'Deliverables' })}</dt>
-                  <dd className="text-ios-label2">{t(m.deliverables)}</dd>
-                </div>
-                {m.duration ? (
-                  <div>
-                    <dt className="font-medium text-ios-label">{t({ zh: '一般期程', en: 'Typical duration' })}</dt>
-                    <dd className="text-ios-label2">{t(m.duration)}</dd>
-                  </div>
-                ) : null}
+              <dl className="mt-1 space-y-1 text-sm leading-relaxed text-ios-label2 md:mt-0">
+                <InfoLine label={{ zh: '適合', en: 'Best for' }} value={m.fit} />
+                <InfoLine label={{ zh: '交付內容', en: 'Deliverables' }} value={m.deliverables} />
+                <InfoLine label={{ zh: '一般期程', en: 'Typical duration' }} value={m.duration} />
               </dl>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </Block>
 
       <Block title={{ zh: '合作流程', en: 'How it works' }}>
@@ -147,8 +147,8 @@ const IndustrySection: React.FC = () => {
             {
               title: { zh: '來信簡述需求', en: 'Tell us your need' },
               text: {
-                zh: '用下方的信件範本，說明產品背景、想解決的問題與時程。',
-                en: 'Use the template below to describe your product, the problem and your timeline.',
+                zh: '用本頁最後的信件範本，說明產品背景、想解決的問題與時程。',
+                en: 'Use the email template at the end of this page to describe your product, the problem and your timeline.',
               },
             },
             {
@@ -180,14 +180,14 @@ const IndustrySection: React.FC = () => {
         <Faq
           items={[
             {
-              q: { zh: '只是想先問問看可不可行，也可以來信嗎？', en: 'Can I just ask whether something is feasible?' },
+              q: { zh: '只想先問可不可行，也能來信嗎？', en: 'Can I just ask whether something is feasible?' },
               a: {
-                zh: '可以。很多合作都是從一封簡短的信開始，先判斷技術方向是否合適，再決定要不要進一步合作。',
-                en: 'Yes. Many collaborations start with a short email; we first judge whether the direction fits, then decide on next steps.',
+                zh: '可以。一封簡短的信就夠了，我們先判斷技術方向是否合適，再一起決定要不要進一步合作。',
+                en: 'Yes. A short email is enough; we first judge whether the direction fits, then decide together on next steps.',
               },
             },
             {
-              q: { zh: '可以先簽保密協議（NDA）再談細節嗎？', en: 'Can we sign an NDA before sharing details?' },
+              q: { zh: '可以先簽保密協議（NDA）嗎？', en: 'Can we sign an NDA first?' },
               a: {
                 zh: '可以。初次來信只需描述大方向，涉及配方、製程等機密內容時，先簽署 NDA 再討論。',
                 en: 'Yes. Your first email only needs the general direction; formulations, processes and other confidential details come after an NDA.',

@@ -25,7 +25,7 @@ export const AudiencePage: React.FC<{
         <h1 className="t-page-title">{t(title)}</h1>
         <p className="t-lead mt-4 max-w-3xl text-ios-label2">{t(lead)}</p>
         </Reveal>
-        <div className="mt-10 space-y-14">{children}</div>
+        <div className="mt-10 space-y-11 md:space-y-14">{children}</div>
       </div>
     </div>
   </div>
@@ -88,17 +88,19 @@ export const FeatureCard: React.FC<{
 export const Steps: React.FC<{ steps: { title: T; text: T }[] }> = ({ steps }) => {
   const { t } = useLang()
   return (
-  <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+  <ol className="grid gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-4">
     {steps.map((s, i) => (
       <li key={t(s.title)} className="list-none">
-      <Reveal delay={i * 0.09} className="relative h-full rounded-card bg-ios-card p-5 border border-transparent">
+      <Reveal delay={i * 0.09} className="relative flex h-full gap-4 rounded-card bg-ios-card p-4 border border-transparent md:block md:p-5">
         <span
-          className="tag-blue inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
+          className="tag-blue inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold"
         >
           {i + 1}
         </span>
-        <h3 className="mt-3 font-semibold text-ios-label">{t(s.title)}</h3>
+        <div>
+        <h3 className="mt-0.5 font-semibold text-ios-label md:mt-3">{t(s.title)}</h3>
         <p className="mt-1 text-sm leading-relaxed text-ios-label2">{t(s.text)}</p>
+        </div>
       </Reveal>
       </li>
     ))}
