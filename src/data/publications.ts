@@ -55,6 +55,8 @@ export const roleOf = (p: Publication) => {
   const me = authors.find((a) => a.replace('*', '') === publicationsMeta.piName)
   return {
     first: authors[0]?.replace('*', '') === publicationsMeta.piName || /co-first author/i.test(p.journalMeta),
+    /** Shares first authorship */
+    coFirst: /co-first author/i.test(p.journalMeta),
     corresponding: !!me && me.includes('*'),
     cover: /cover image/i.test(p.journalMeta),
   }

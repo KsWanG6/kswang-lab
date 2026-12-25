@@ -14,6 +14,8 @@ import ContentSection from '../components/ContentSection'
 import Footer from '../components/Footer'
 import LangSuggestion from '../components/LangSuggestion'
 import NotFound from '../components/NotFound'
+import ContactPage from '../components/contact/ContactPage'
+import PrivacyPage from '../components/site/PrivacyPage'
 import JoinSection from '../components/audience/JoinSection'
 import IndustrySection from '../components/audience/IndustrySection'
 import { PageShown, useScrollMemory } from '../hooks/use-scroll-memory'
@@ -85,9 +87,11 @@ const Home: React.FC = () => {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <PageShown page={currentSection} onShown={onShown} />
-            {currentSection === 'home' && <Hero onNavigate={handleNavigation} />}
+            {currentSection === 'home' && <Hero />}
             {currentSection === 'join' && <JoinSection track={joinTrack} onTrackChange={setJoinTrack} />}
             {currentSection === 'industry' && <IndustrySection />}
+            {currentSection === 'contact' && <ContactPage />}
+            {currentSection === 'privacy' && <PrivacyPage />}
             {currentSection === 'notfound' && <NotFound />}
             <ContentSection currentSection={currentSection} />
           </motion.div>

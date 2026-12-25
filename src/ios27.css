@@ -253,7 +253,7 @@ html:not(.dark) .text-ios-purple { color: #8a2eae; }
 }
 @media (orientation: landscape) and (max-height: 480px) {
   .chapter-stage .t-lead { font-size: 15px; margin-top: 8px; }
-  .chapter-stage button:not(.chapter-art button) { font-size: 16px; margin-top: 8px; }
+  .chapter-stage a { font-size: 16px; margin-top: 8px; }
 }
 
 /* Line breaks: large headings in even lines, the rest without a lone last word. Chinese headings

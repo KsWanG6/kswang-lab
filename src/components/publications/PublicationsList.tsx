@@ -88,7 +88,7 @@ export const PaperCard: React.FC<{ p: Publication; i?: number; heading?: 'h3' | 
       {role.first || role.corresponding || role.cover ? (
         <div className="mb-2 flex flex-wrap gap-1.5">
           {role.cover ? <span className="rounded-full tag-amber px-2.5 py-0.5 text-xs font-semibold">{t({ zh: '封面', en: 'Cover' })}</span> : null}
-          {role.first ? <span className="rounded-full tag-blue px-2.5 py-0.5 text-xs font-semibold">{t({ zh: '第一作者', en: 'First / co-first' })}</span> : null}
+          {role.first ? <span className="rounded-full tag-blue px-2.5 py-0.5 text-xs font-semibold">{role.coFirst ? t({ zh: '共同第一作者', en: 'Co-first author' }) : t({ zh: '第一作者', en: 'First author' })}</span> : null}
           {role.corresponding ? (
             <span className="rounded-full tag-violet px-2.5 py-0.5 text-xs font-semibold">
               {t({ zh: '通訊作者', en: 'Corresponding' })}

@@ -6,6 +6,7 @@
  */
 import React from 'react'
 import { ParallaxImage, Reveal } from '../motion/primitives'
+import { More } from '../research/ResearchParts'
 import ChemText from '../typography/ChemText'
 import { T, useLang } from '../../lib/i18n'
 
@@ -70,11 +71,9 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
             ))}
           </div>
 
-          <h4 className="mt-6 text-sm font-semibold text-ios-label">
-            {t({ zh: '代表論文', en: 'Representative publications' })}
-          </h4>
-          <ul className="mt-3 divide-y divide-ios-sep">
-            {papers.slice(0, 2).map((p) => (
+          <More label={{ zh: `代表論文 ${papers.length} 篇`, en: `${papers.length} representative papers` }}>
+          <ul className="divide-y divide-ios-sep">
+            {papers.map((p) => (
               <li key={p.title} className="py-3">
                 <p className="text-sm font-medium leading-snug text-ios-label">
                   {p.doi ? (
@@ -97,6 +96,7 @@ const ResearchAreaFeature: React.FC<ResearchAreaFeatureProps> = ({
               </li>
             ))}
           </ul>
+          </More>
 
           {leadsTo && leadsTo.length ? (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-ios-sep pt-4">

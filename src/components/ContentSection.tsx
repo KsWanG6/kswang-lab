@@ -16,7 +16,6 @@ import { GetInvolved, JumpLinks } from './research/ResearchParts'
 import { stats } from '../data/stats'
 import { areas, thrusts } from '../data/research'
 import { patents, conferencePapers, honors, otherJournalPapers, Achievement } from '../data/achievements'
-import { LAB_EMAIL } from './audience/shared'
 import { T, useLang } from '../lib/i18n'
 
 
@@ -53,7 +52,7 @@ interface ContentSectionProps {
  * Renders different sections based on the current selection.
  */
 const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
-  const { t, to } = useLang()
+  const { t } = useLang()
   /**
    * Render the section content chosen by user
    */
@@ -65,10 +64,10 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
             <div className="container mx-auto px-4 py-12">
               <div className="max-w-5xl mx-auto">
                 <SectionHeader
-                  title={t({ zh: '研究領域', en: 'Research Areas' })}
+                  title={t({ zh: '研究', en: 'Research' })}
                   subtitle={t({
-                    zh: '實驗室的未來方向，以及支撐它的五個研究領域：SERS 與光電感測、奈米與生物技術、表面分析、高分子複合材料與生物高分子，以及金屬奈米粒子／陣列。',
-                    en: 'Where the lab is heading, and the five areas its work is built on: SERS & optoelectronic sensing, nanotechnology & biotechnology, surface analysis, polymer composites & biopolymers, and metal nanoparticles/arrays.',
+                    zh: '先看接下來的三個研究主軸，再看支撐它們的五個研究領域。',
+                    en: 'The three thrusts ahead, then the five areas of published work they grow out of.',
                   })}
                 />
 
@@ -88,7 +87,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                       {t({ zh: '現有研究領域', en: 'Current research areas' })}
                     </h2>
                     <p className="t-lead mb-6 mt-2 text-ios-label2">
-                      {t({ zh: `${stats.papers} 篇 SCI 論文累積的基礎`, en: `Foundations from ${stats.papers} SCI papers` })}
+                      {t({ zh: `來自王冠勛博士參與發表的 ${stats.papers} 篇 SCI 論文`, en: `Drawn from the ${stats.papers} SCI papers Dr. Wang has co-authored` })}
                     </p>
                   </Reveal>
                   <div className="space-y-5 md:space-y-6">
@@ -169,8 +168,8 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 <SectionHeader
                   title={t({ zh: '研究發表', en: 'Publications' })}
                   subtitle={t({
-                    zh: `${stats.papers} 篇 SCI 期刊論文（${stats.firstYear}–${stats.lastYear}），以及專利、研討會論文與獲獎。`,
-                    en: `${stats.papers} SCI journal papers (${stats.firstYear}–${stats.lastYear}), plus patents, conference papers and honors.`,
+                    zh: `王冠勛博士參與發表的 ${stats.papers} 篇 SCI 期刊論文（${stats.firstYear}–${stats.lastYear}），以及專利、研討會論文與獲獎。`,
+                    en: `${stats.papers} SCI journal papers co-authored by Dr. Wang (${stats.firstYear}–${stats.lastYear}), plus patents, conference papers and honors.`,
                   })}
                 />
 
@@ -220,7 +219,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                   <Reveal>
                     <h2 className="t-section mb-4 text-ios-label">{t({ zh: '期刊論文', en: 'Journal papers' })}</h2>
                   </Reveal>
-                  <PublicationsList items={publications} initialYearsToShow={5} loadMoreYears={3} />
+                  <PublicationsList items={publications} initialYearsToShow={3} loadMoreYears={3} />
                 </section>
 
                 <AchievementList id="pub-patents" title={{ zh: '專利', en: 'Patents' }} items={patents} />
@@ -254,86 +253,6 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                   })}
                 />
                 <NewsFeed />
-              </div>
-            </div>
-          </div>
-        )
-
-      case 'contact':
-        return (
-          <div>
-            <div className="container mx-auto px-4 py-12">
-              <div className="max-w-5xl mx-auto">
-                <SectionHeader
-                  title={t({ zh: '聯絡我們', en: 'Contact' })}
-                  subtitle={t({
-                    zh: '歡迎有興趣的學生與合作夥伴來信。',
-                    en: 'We welcome inquiries from prospective students and collaborators.',
-                  })}
-                />
-
-                <div className="grid md:grid-cols-2 gap-8">
-                  <Reveal>
-                    <h2 className="t-card text-ios-label mb-4">
-                      {t({ zh: '實驗室資訊', en: 'Lab Information' })}
-                    </h2>
-                    <div className="space-y-3 text-ios-label2">
-                      <p>
-                        <strong>{t({ zh: '聯絡人：', en: 'Contact person: ' })}</strong>
-                        {t({ zh: '王冠勛 博士', en: 'Dr. Kuan-Syun Wang (王冠勛)' })}
-                      </p>
-                      <p>
-                        <strong>{t({ zh: '職稱：', en: 'Position: ' })}</strong>
-                        {t({
-                          zh: '博士後研究員（2023–迄今）；兼任助理教授（2025–迄今）',
-                          en: 'Postdoctoral Fellow (2023–present); Adjunct Assistant Professor (2025–present)',
-                        })}
-                      </p>
-                      <p>
-                        <strong>{t({ zh: '單位：', en: 'Affiliation: ' })}</strong>
-                        {t({
-                          zh: '明志科技大學 材料工程系',
-                          en: 'Department of Materials Engineering, Ming Chi University of Technology, Taiwan',
-                        })}
-                      </p>
-                    </div>
-                  </Reveal>
-
-                  <Reveal delay={0.1}>
-                    <h2 className="t-card text-ios-label mb-4">
-                      {t({ zh: '聯絡方式', en: 'Get in Touch' })}
-                    </h2>
-                    <div className="space-y-3 text-ios-label2">
-                      <p>
-                        <strong>Email{t({ zh: '：', en: ': ' })}</strong>
-                        <a href={`mailto:${LAB_EMAIL}`} className="text-ios-blue hover:opacity-70">
-                          {LAB_EMAIL}
-                        </a>
-                      </p>
-                      <p className="text-sm">
-                        {t({
-                          zh: '請以 Email 聯繫，我們會盡快回覆。',
-                          en: 'Email is the best way to reach us; we reply as soon as we can.',
-                        })}
-                      </p>
-                    </div>
-                  </Reveal>
-                </div>
-
-                <Reveal delay={0.1} className="mt-8 p-6 bg-ios-card rounded-card border border-transparent">
-                  <h2 className="t-card text-ios-label mb-3">
-                    {t({ zh: '想加入的同學', en: 'Prospective Students' })}
-                  </h2>
-                  <p className="text-ios-label2">
-                    {t({
-                      zh: '如果你對 SERS 與電化學感測、分子拓印高分子、MXene／COF 材料、固態電池或相關領域有興趣，歡迎附上履歷與研究興趣來信。「加入我們」頁有大學部與研究生的詳細說明。',
-                      en: 'If you are interested in SERS and electrochemical sensing, molecularly imprinted polymers, MXene / COF materials, solid-state batteries, or related fields, email Dr. Wang with your CV and research interests. The Join Us page has details for undergraduate and graduate students.',
-                    })}
-                  </p>
-                  <a href={to('/join/undergrad')} className="mt-3 inline-block text-sm font-semibold text-ios-blue hover:opacity-70">
-                    {t({ zh: '前往「加入我們」', en: 'Go to Join Us' })} ›
-                  </a>
-                </Reveal>
               </div>
             </div>
           </div>

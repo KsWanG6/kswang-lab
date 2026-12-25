@@ -80,8 +80,8 @@ export const pages = (stats) => [
     priority: '0.8',
     title: { zh: '發表 · KSWang Lab', en: 'Publications · KSWang Lab' },
     description: {
-      zh: `${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}）、${stats.patents} 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。`,
-      en: `${stats.papers} SCI journal papers (h-index ${stats.hIndex}), ${stats.patents} Taiwan patents, conference papers and honors, searchable by topic and author role.`,
+      zh: `王冠勛博士參與發表的 ${stats.papers} 篇 SCI 期刊論文（h-index ${stats.hIndex}）、${stats.patents} 項中華民國專利、研討會論文與獲獎，可依主題與作者角色篩選。`,
+      en: `Dr. Wang’s ${stats.papers} SCI journal papers (h-index ${stats.hIndex}), ${stats.patents} Taiwan patents, conference papers and honors, searchable by topic and author role.`,
     },
   },
   {
@@ -125,8 +125,17 @@ export const pages = (stats) => [
     priority: '0.5',
     title: { zh: '聯絡 · KSWang Lab', en: 'Contact · KSWang Lab' },
     description: {
-      zh: '聯絡王冠勛博士：kuansyunwang@gmail.com。',
-      en: 'Contact Dr. Kuan-Syun Wang: kuansyunwang@gmail.com.',
+      zh: '聯絡明志科技大學材料工程系王冠勛博士：專題、研究所、產學合作與學術合作都歡迎來信。',
+      en: 'Contact Dr. Kuan-Syun Wang at Ming Chi University of Technology about student projects, graduate study, industry or research collaboration.',
+    },
+  },
+  {
+    path: '/privacy',
+    priority: '0.2',
+    title: { zh: '隱私與網站說明 · KSWang Lab', en: 'Privacy & Site Information · KSWang Lab' },
+    description: {
+      zh: '本站不使用 cookie 或訪客追蹤。說明網站會存什麼、寄信資料的用途、無障礙與圖片使用方式。',
+      en: 'No cookies or visitor tracking. What this site stores, how email is used, accessibility and use of pictures.',
     },
   },
 ]

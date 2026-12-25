@@ -4,12 +4,12 @@
  * All content comes from data/research.ts.
  */
 import React from 'react'
-import { ArrowRight, Building2, ExternalLink, GraduationCap, Mail, Users } from 'lucide-react'
+import { ArrowRight, Building2, ExternalLink, GraduationCap, Mail, Plus, Users } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import ChemText from '../typography/ChemText'
 import { ScienceFigure } from '../science/ScienceCanvas'
 import { LAB_EMAIL } from '../audience/shared'
-import { CopyEmailButton, mailtoApply, scrollToId } from '../audience/JoinParts'
+import { CopyEmailButton, scrollToId } from '../audience/JoinParts'
 import { THRUST_STATE_LABEL, Thrust, ThrustState, areas, Paper } from '../../data/research'
 import { T, useLang } from '../../lib/i18n'
 
@@ -53,6 +53,19 @@ export const PaperLink: React.FC<{ p: Paper }> = ({ p }) => (
   </a>
 )
 
+/** Detail that opens on request, so that a page can be scanned first */
+export const More: React.FC<{ label: T; children: React.ReactNode }> = ({ label, children }) => {
+  const { t } = useLang()
+  return (
+    <details className="group mt-5">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full bg-ios-fill px-4 py-2 text-sm font-semibold text-ios-label hover:opacity-80 [&::-webkit-details-marker]:hidden">
+        <Plus className="h-4 w-4 transition-transform group-open:rotate-45" /> {t(label)}
+      </summary>
+      <div className="mt-4">{children}</div>
+    </details>
+  )
+}
+
 const STATE_STYLE: Record<ThrustState, string> = {
   planned: 'bg-ios-fill text-ios-label2',
   active: 'tag-green',
@@ -81,7 +94,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
   const flip = i % 2 === 1
   const roots = areas.filter((a) => th.buildsOn.includes(a.id))
   return (
-    <Reveal delay={0.04} y={24} className="overflow-hidden rounded-card bg-ios-card">
+    <Reveal id={`thrust-${th.id}`} delay={0.04} y={24} className="scroll-mt-28 overflow-hidden rounded-card bg-ios-card">
       <article className="grid md:grid-cols-5">
         <ScienceFigure scene={th.scene} className={`md:col-span-2 ${flip ? 'md:order-2' : ''}`} />
         <div className="p-6 md:col-span-3 md:p-8">
@@ -107,6 +120,9 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
                 <ChemText text={t(th.approach)} />
               </dd>
             </div>
+          </dl>
+          <More label={{ zh: '量化目標與延伸自哪些研究', en: 'Targets and the work it builds on' }}>
+          <dl className="space-y-4 text-sm leading-relaxed">
             <div>
               <dt className="font-semibold text-ios-label">{t({ zh: '量化目標', en: 'Targets' })}</dt>
               <dd>
@@ -142,6 +158,9 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
                 ))}
               </dd>
             </div>
+          </dl>
+          </More>
+          <dl className="mt-4 space-y-4 text-sm leading-relaxed empty:hidden">
             <Line label={{ zh: '目前進度', en: 'Progress' }} value={th.progress} />
             <Line label={{ zh: '經費', en: 'Funding' }} value={th.funding} />
             <Line label={{ zh: '合作單位', en: 'Partners' }} value={th.partners} />
@@ -174,35 +193,6 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
 /* ------------------------------------------------------------------ */
 /* Get involved                                                        */
 /* ------------------------------------------------------------------ */
-
-const collabBody: T = {
-  en: [
-    'Dear Dr. Wang,',
-    '',
-    'I am ___ (name, position, institution). I am interested in collaborating on ___ (thrust / research area).',
-    '',
-    '- What I / my group work on:',
-    '- What we could bring (samples, methods, instruments, funding):',
-    '- What we hope to do together:',
-    '- Timeline:',
-    '',
-    'Best regards,',
-    '___',
-  ].join('\n'),
-  zh: [
-    '王老師您好：',
-    '',
-    '我是＿＿＿（姓名／職稱／單位），想在＿＿＿（研究主軸／領域）上與您合作。',
-    '',
-    '・我／我們團隊的研究方向：',
-    '・我們能提供的資源（樣品、方法、儀器、經費）：',
-    '・希望一起完成的事：',
-    '・預計時程：',
-    '',
-    '敬祝 研安',
-    '＿＿＿ 敬上',
-  ].join('\n'),
-}
 
 export const GetInvolved: React.FC = () => {
   const { t, to } = useLang()
@@ -256,19 +246,16 @@ export const GetInvolved: React.FC = () => {
         <h3 className="t-section">{t({ zh: '學術合作', en: 'Academic collaboration' })}</h3>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({
-            zh: '臨床樣品、互補的分析技術、理論與模擬，或共同提案都歡迎——信件範本列出了能幫我們快速回覆的資訊。',
-            en: 'Clinical samples, complementary characterization, theory and simulation, or a shared proposal — the email template lists what helps us reply quickly.',
+            zh: '臨床樣品、互補的分析技術、理論與模擬，或共同提案都歡迎。聯絡表單會列出能幫我們快速回覆的資訊。',
+            en: 'Clinical samples, complementary characterization, theory and simulation, or a shared proposal — the contact form lists what helps us reply quickly.',
           })}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={mailtoApply(
-              t({ zh: '【研究合作】姓名／單位', en: '[Research collaboration] Name / Institution' }),
-              t(collabBody),
-            )}
+            href={`${to('/contact')}?type=academic`}
             className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-opacity hover:opacity-70"
           >
-            <Mail className="h-4 w-4" /> {t({ zh: '用信件範本寄信', en: 'Email with template' })}
+            <Mail className="h-4 w-4" /> {t({ zh: '寫信談合作', en: 'Write to us' })}
           </a>
           <CopyEmailButton className="bg-white/15 text-white ring-1 ring-inset ring-white/40" />
         </div>

@@ -62,7 +62,6 @@ interface HeroZoomProps {
   image: string
   /** Upright version of the same picture, for phones */
   imageTall: string
-  onNavigate?: (section: string) => void
 }
 
 /**
@@ -73,9 +72,9 @@ interface HeroZoomProps {
  */
 const CSS_ZOOM = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0 44vh')
 
-export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate }) => {
+export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall }) => {
   const reduce = useReducedMotion()
-  const { t } = useLang()
+  const { t, to } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const p = useSectionProgress(ref, 0, 1, CSS_ZOOM)
 
@@ -97,19 +96,28 @@ export const HeroZoom: React.FC<HeroZoomProps> = ({ image, imageTall, onNavigate
       <h1 lang="en" className="t-hero whitespace-nowrap text-ios-label">
         KSWang Lab
       </h1>
-      <p className="t-lead t-phrases mx-auto mt-5 max-w-2xl text-ios-label2">
+      <p className="t-phrases mx-auto mt-4 max-w-2xl text-[17px] font-semibold leading-snug text-ios-label md:text-[21px]">
         {t({
-          zh: '以光電感測（SERS）、奈米技術與高分子\u2060–\u2060生醫界面，偵測生物分子與環境汙染物。',
-          en: 'Optoelectronic sensing (SERS), nanotechnology and polymer biointerfaces for detecting biomolecules and pollutants.',
+          zh: '明志科技大學材料工程系 王冠勛博士實驗室',
+          en: 'Dr. Kuan-Syun Wang’s group at Ming Chi University of Technology, Taiwan',
         })}
       </p>
-      <div className="mt-6 flex items-center justify-center gap-6 text-[19px] text-ios-blue">
-        <button type="button" onClick={() => onNavigate?.('join:undergrad')} className="hover:underline">
+      <p className="t-lead t-phrases mx-auto mt-2 max-w-2xl text-ios-label2">
+        {t({
+          zh: '開發能偵測生物分子\u200b與環境汙染物的\u200b感測晶片與奈米材料。',
+          en: 'Sensor chips and nanomaterials that detect biomolecules and environmental pollutants.',
+        })}
+      </p>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 text-[17px] text-ios-blue md:gap-x-6 md:text-[19px]">
+        <a href={to('/research')} className="hover:underline">
+          {t({ zh: '看研究', en: 'Research' })} &rsaquo;
+        </a>
+        <a href={to('/join/undergrad')} className="hover:underline">
           {t({ zh: '加入實驗室', en: 'Join the lab' })} &rsaquo;
-        </button>
-        <button type="button" onClick={() => onNavigate?.('industry')} className="hover:underline">
+        </a>
+        <a href={to('/industry')} className="hover:underline">
           {t({ zh: '產學合作', en: 'Collaborate' })} &rsaquo;
-        </button>
+        </a>
       </div>
     </>
   )
@@ -310,7 +318,8 @@ export interface Chapter {
   /** Schematic animation (components/science/scenes.ts) or a picture */
   scene?: SceneId
   image?: string
-  section?: string
+  /** Where 'Explore the research' leads, e.g. '#area-sers' on the research page */
+  anchor: string
 }
 
 const ChapterArt: React.FC<{ chapter: Chapter; drift?: MotionValue<number>; isShown?: () => boolean }> = ({ chapter, drift, isShown }) =>
@@ -322,15 +331,21 @@ const ChapterArt: React.FC<{ chapter: Chapter; drift?: MotionValue<number>; isSh
     </div>
   )
 
+const ExploreLink: React.FC<{ anchor: string }> = ({ anchor }) => {
+  const { t, to } = useLang()
+  return (
+    <a href={to('/research') + anchor} className="mt-5 inline-block text-[19px] text-ios-blue hover:underline">
+      {t({ zh: '看研究內容', en: 'Explore the research' })} &rsaquo;
+    </a>
+  )
+}
+
 const ChapterView: React.FC<{
   chapter: Chapter
   index: number
   count: number
   p: MotionValue<number>
-  onNavigate?: (section: string) => void
-}> = ({ chapter, index, count, p, onNavigate }) => {
-  const { t } = useLang()
-  const exploreLabel = t({ zh: '看研究內容', en: 'Explore the research' })
+}> = ({ chapter, index, count, p }) => {
   const seg = 1 / count
   const s = index * seg
   const e = s + seg
@@ -374,13 +389,7 @@ const ChapterView: React.FC<{
           <p className="t-lead mt-4 text-ios-label2">
             {chapter.description}
           </p>
-          <button
-            type="button"
-            onClick={() => chapter.section && onNavigate?.(chapter.section)}
-            className="mt-5 text-[19px] text-ios-blue hover:underline"
-          >
-            {exploreLabel} &rsaquo;
-          </button>
+          <ExploreLink anchor={chapter.anchor} />
         </motion.div>
         <motion.div className="chapter-art" style={{ opacity: artOpacity, visibility: chapter.scene ? filmVisibility : 'visible', willChange: 'opacity' }}>
           <ChapterArt chapter={chapter} drift={drift} isShown={isShown} />
@@ -390,10 +399,7 @@ const ChapterView: React.FC<{
   )
 }
 
-export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (section: string) => void }> = ({
-  chapters,
-  onNavigate,
-}) => {
+export const ThemeChapters: React.FC<{ chapters: Chapter[] }> = ({ chapters }) => {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const p = useSectionProgress(ref)
@@ -406,6 +412,7 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
             <div>
               <h2 className="t-chapter text-ios-label">{c.title}</h2>
               <p className="t-lead mt-4 text-ios-label2">{c.description}</p>
+              <ExploreLink anchor={c.anchor} />
             </div>
             <div className="chapter-art">
               <ChapterArt chapter={c} />
@@ -420,7 +427,7 @@ export const ThemeChapters: React.FC<{ chapters: Chapter[]; onNavigate?: (sectio
     <section ref={ref} className="relative" style={{ height: `${chapters.length * 80 + 40}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         {chapters.map((c, i) => (
-          <ChapterView key={c.title} chapter={c} index={i} count={chapters.length} p={p} onNavigate={onNavigate} />
+          <ChapterView key={c.title} chapter={c} index={i} count={chapters.length} p={p} />
         ))}
         <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2" aria-hidden="true">
           {chapters.map((c, i) => (
@@ -452,10 +459,13 @@ const Dot: React.FC<{ index: number; count: number; p: MotionValue<number> }> = 
 /* ------------------------------------------------------------------ */
 
 export const StatsRow: React.FC = () => {
-  const { t } = useLang()
+  const { t, to } = useLang()
   return (
-  <section className="home-frame pb-24 pt-16 md:pt-24">
-    <div className="grid grid-cols-3 gap-4">
+  <section className="home-frame pb-8 pt-16 md:pt-24">
+    <Reveal>
+      <h2 className="t-chapter text-ios-label">{t({ zh: '王冠勛博士\u200b參與的研究成果', en: 'Dr. Wang’s record so far' })}</h2>
+    </Reveal>
+    <div className="mt-10 grid grid-cols-3 gap-4">
       {[
         [stats.papers, t({ zh: `SCI 期刊論文|（${stats.firstYear}\u2060–\u2060${stats.lastYear}）`, en: `SCI journal papers, |${stats.firstYear}\u2060–\u2060${stats.lastYear}` })],
         [stats.hIndex, 'h-index'],
@@ -474,6 +484,9 @@ export const StatsRow: React.FC = () => {
         </Reveal>
       ))}
     </div>
+    <a href={to('/publications')} className="mt-8 inline-block text-[19px] text-ios-blue hover:underline">
+      {t({ zh: '看論文、專利與獲獎', en: 'See papers, patents and awards' })} &rsaquo;
+    </a>
   </section>
   )
 }

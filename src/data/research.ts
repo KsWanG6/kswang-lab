@@ -295,12 +295,12 @@ export const areas: Area[] = [
   },
   {
     id: 'surface',
-    title: { zh: '表面分析', en: 'Surface Analysis' },
+    title: { zh: '功能性塗層與表面工程', en: 'Functional Coatings and Surface Engineering' },
     short: { zh: '表面與塗層', en: 'Surfaces & coatings' },
     image: imgSurface,
     question: { zh: '表面化學如何決定塗層或感測器的功能？', en: 'How does the chemistry of a surface decide what a coating or sensor can do?' },
     description:
-      { zh: '功能性塗層與感測界面的表面工程與分析，包括抗菌塗層、電磁波屏蔽與鋼材防蝕。', en: 'Surface engineering and characterization for functional coatings and sensor interfaces, including antibacterial coatings, electromagnetic interference (EMI) shielding and corrosion protection for steel.' },
+      { zh: '設計並分析塗層與感測界面的表面，用於抗菌、電磁波屏蔽與鋼材防蝕。', en: 'Surface engineering and characterization for functional coatings and sensor interfaces, including antibacterial coatings, electromagnetic interference (EMI) shielding and corrosion protection for steel.' },
     topics: [
       { zh: '抗菌塗層', en: 'Antibacterial coatings' },
       { zh: '電磁屏蔽', en: 'EMI shielding' },

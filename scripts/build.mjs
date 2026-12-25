@@ -1,7 +1,7 @@
 import * as esbuild from 'esbuild'
 import { rimraf } from 'rimraf'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { copyFile, cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import stylePlugin from 'esbuild-style-plugin'
 import autoprefixer from 'autoprefixer'
 import tailwindcss from 'tailwindcss'
@@ -75,6 +75,13 @@ const LANGS = [
   { id: 'en', prefix: '/en', html: 'en', og: 'en_US' },
 ]
 
+/** Browser tab, iPhone home screen, and Android home screen (through the manifest) */
+const ICONS = [
+  `<link rel="icon" href="${BASE}/favicon.png" type="image/png" />`,
+  `<link rel="apple-touch-icon" href="${BASE}/icons/apple-touch-icon.png" />`,
+  `<link rel="manifest" href="${BASE}/site.webmanifest" />`,
+]
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 /** Folder of a page inside the site: '/', '/research/', '/en/', '/en/research/' */
@@ -91,7 +98,7 @@ function pageHead(page, lang) {
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${SITE_URL}${folder(page, l)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${folder(page, LANGS[0])}" />`,
-    `<link rel="icon" href="${BASE}/favicon.png" type="image/png" />`,
+    ...ICONS,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="KSWang Lab" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
@@ -179,7 +186,7 @@ async function writePages() {
   const notFoundHead = [
     `<title>${both(NOT_FOUND.title)}</title>`,
     `<meta name="robots" content="noindex" />`,
-    `<link rel="icon" href="${BASE}/favicon.png" type="image/png" />`,
+    ...ICONS,
   ].join('\n    ')
   await writeFile(
     'dist/404.html',
@@ -201,6 +208,20 @@ async function writePages() {
 
   await copyFile(`src/assets/${SITE.image.file}`, `dist/${SITE.image.file}`)
   await copyFile('src/assets/favicon.png', 'dist/favicon.png')
+  await cp('src/assets/icons', 'dist/icons', { recursive: true })
+  await writeFile(
+    'dist/site.webmanifest',
+    JSON.stringify({
+      name: 'KSWang Lab',
+      short_name: 'KSWang Lab',
+      start_url: `${BASE}/`,
+      scope: `${BASE}/`,
+      display: 'browser',
+      background_color: '#f2f2f7',
+      theme_color: '#f2f2f7',
+      icons: [192, 512].map((n) => ({ src: `${BASE}/icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
+    }),
+  )
 }
 
 if (isProd) {
