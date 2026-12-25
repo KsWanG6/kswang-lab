@@ -46,6 +46,7 @@ export const SITE = {
 /**
  * Every page of the site, each written once in Chinese (/research/) and once in English
  * (/en/research/). The first entry is the home page. `stats` comes from src/data/stats.ts.
+ * `noindex: true` keeps a page out of search engines and sitemap.xml.
  */
 export const pages = (stats) => [
   {
@@ -136,6 +137,15 @@ export const pages = (stats) => [
     description: {
       zh: '本站不使用 cookie 或訪客追蹤。說明網站會存什麼、寄信資料的用途、無障礙與圖片使用方式。',
       en: 'No cookies or visitor tracking. What this site stores, how email is used, accessibility and use of pictures.',
+    },
+  },
+  {
+    path: '/search',
+    noindex: true,
+    title: { zh: '搜尋 · KSWang Lab', en: 'Search · KSWang Lab' },
+    description: {
+      zh: '搜尋 KSWang Lab 網站：研究、論文、專利、學生題目與合作技術。',
+      en: 'Search the KSWang Lab site: research, papers, patents, student topics and technologies.',
     },
   },
 ]

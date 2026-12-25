@@ -343,6 +343,8 @@ export const TwoSteps: React.FC = () => {
  * below. Cards are stacked in one column, so opening one never leaves a gap beside it.
  */
 export const RowCard: React.FC<{
+  /** For links to this card (/industry/#tech-…) */
+  id: string
   image: string
   tags?: React.ReactNode
   title: string
@@ -352,12 +354,12 @@ export const RowCard: React.FC<{
   more: T
   detail: React.ReactNode
   action: { label: T; href: string }
-}> = ({ image, tags, title, children, more, detail, action }) => {
+}> = ({ id: cardId, image, tags, title, children, more, detail, action }) => {
   const { t } = useLang()
   const [open, setOpen] = useState(false)
   const id = useId()
   return (
-    <Reveal>
+    <Reveal id={cardId} className="scroll-mt-28">
       <article className="grid grid-cols-[1fr_60px] gap-x-3 rounded-card bg-ios-card p-4 md:grid-cols-[208px_1fr] md:gap-x-7 md:p-6">
         <img
           src={image}
@@ -470,7 +472,7 @@ const TopicFacts: React.FC<{ topic: Topic }> = ({ topic: tp }) => {
 export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> = ({ topic: tp, kind, i }) => {
   const { t, lang, to } = useLang()
   return (
-    <Reveal delay={(i % 2) * 0.08} className="h-full">
+    <Reveal id={`topic-${tp.id}`} delay={(i % 2) * 0.08} className="h-full scroll-mt-28">
       <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
         <img src={tp.image} alt="" loading="lazy" decoding="async" className="h-32 w-full object-cover md:h-44" />
         <div className="flex flex-1 flex-col p-5 md:p-6">
@@ -494,7 +496,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
               <Mail aria-hidden="true" className="h-4 w-4" /> {t({ zh: '寄信詢問這個題目', en: 'Ask about this topic' })}
             </a>
             {tp.thrust ? (
-              <a href={to('/research')} className="pb-2.5 pt-1 hover:opacity-70">
+              <a href={`${to('/research')}#research-future`} className="pb-2.5 pt-1 hover:opacity-70">
                 {t(tp.thrust)} ›
               </a>
             ) : null}
@@ -510,6 +512,7 @@ export const PublishedTopic: React.FC<{ topic: Topic; kind: ApplyKind }> = ({ to
   const { t, lang } = useLang()
   return (
     <RowCard
+      id={`topic-${tp.id}`}
       image={tp.image}
       title={t(tp.title)}
       more={{ zh: '題目內容', en: 'Details' }}

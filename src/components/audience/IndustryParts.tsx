@@ -177,6 +177,7 @@ export const TechCard: React.FC<{ tech: Technology }> = ({ tech: tc }) => {
   const title = t(tc.title)
   return (
     <RowCard
+      id={`tech-${tc.id}`}
       image={tc.image}
       title={title}
       tags={
@@ -214,7 +215,7 @@ export const TechCard: React.FC<{ tech: Technology }> = ({ tech: tc }) => {
           ) : null}
           {tc.thrust ? (
             <Term label={{ zh: '未來研究', en: 'Future research' }}>
-              <a href={to('/research')} className="text-ios-blue hover:opacity-70">
+              <a href={`${to('/research')}#research-future`} className="text-ios-blue hover:opacity-70">
                 {t(tc.thrust)} ›
               </a>
             </Term>

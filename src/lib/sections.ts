@@ -42,6 +42,7 @@ export const SECTION_TITLES: Record<string, { zh: string; en: string }> = {
   industry: { zh: '產學合作 · KSWang Lab', en: 'Industry Collaboration · KSWang Lab' },
   contact: { zh: '聯絡 · KSWang Lab', en: 'Contact · KSWang Lab' },
   privacy: { zh: '隱私與網站說明 · KSWang Lab', en: 'Privacy & Site Information · KSWang Lab' },
+  search: { zh: '搜尋 · KSWang Lab', en: 'Search · KSWang Lab' },
 }
 
 /** Which page a path (without BASE, either language) shows; null when there is no such page */
