@@ -11,6 +11,7 @@ import { ScienceFigure } from '../science/ScienceCanvas'
 import { LAB_EMAIL } from '../audience/shared'
 import { CopyEmailButton, scrollToId } from '../audience/JoinParts'
 import { THRUST_STATE_LABEL, Thrust, ThrustState, areas, Paper } from '../../data/research'
+import { topics } from '../../data/recruitment'
 import { T, useLang } from '../../lib/i18n'
 
 /* ------------------------------------------------------------------ */
@@ -92,6 +93,7 @@ const Line: React.FC<{ label: T; value: T | null }> = ({ label, value }) => {
 export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => {
   const { t, to } = useLang()
   const flip = i % 2 === 1
+  const undergrad = topics.find((tp) => tp.id === th.topics[0])?.audience.includes('undergrad')
   const roots = areas.filter((a) => th.buildsOn.includes(a.id))
   return (
     <Reveal id={`thrust-${th.id}`} delay={0.04} y={24} className="scroll-mt-28 overflow-hidden rounded-card bg-ios-card">
@@ -121,7 +123,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
               </dd>
             </div>
           </dl>
-          <More label={{ zh: '量化目標與延伸自哪些研究', en: 'Targets and the work it builds on' }}>
+          <More label={{ zh: '量化目標與研究基礎', en: 'Targets and groundwork' }}>
           <dl className="space-y-4 text-sm leading-relaxed">
             <div>
               <dt className="font-semibold text-ios-label">{t({ zh: '量化目標', en: 'Targets' })}</dt>
@@ -167,22 +169,21 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
           </dl>
 
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-ios-sep pt-4 text-sm font-semibold">
-            {th.studentTopics > 0 ? (
-              <a href={to('/join/graduate')} className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
-                <GraduationCap className="h-4 w-4" />
-                {t({
-                  zh: `${th.studentTopics} 個開放學生題目`,
-                  en: `${th.studentTopics} open student topic${th.studentTopics > 1 ? 's' : ''}`,
-                })}{' '}
-                ›
-              </a>
-            ) : null}
-            {th.industry ? (
-              <a href={to('/industry')} className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
-                <Building2 className="h-4 w-4" />
-                {t({ zh: '產學共同開發', en: 'Industry co-development' })} ›
-              </a>
-            ) : null}
+            <a
+              href={`${to(undergrad ? '/join/undergrad' : '/join/graduate')}#topic-${th.topics[0]}`}
+              className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70"
+            >
+              <GraduationCap className="h-4 w-4" />
+              {t({
+                zh: `${th.topics.length} 個開放學生題目`,
+                en: `${th.topics.length} open student topic${th.topics.length > 1 ? 's' : ''}`,
+              })}{' '}
+              ›
+            </a>
+            <a href={`${to('/industry')}#tech-${th.tech}`} className="inline-flex items-center gap-1.5 text-ios-blue hover:opacity-70">
+              <Building2 className="h-4 w-4" />
+              {t({ zh: '產學共同開發', en: 'Industry co-development' })} ›
+            </a>
           </div>
         </div>
       </article>

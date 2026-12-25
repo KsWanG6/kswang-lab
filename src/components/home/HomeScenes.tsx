@@ -464,6 +464,12 @@ export const StatsRow: React.FC = () => {
   <section className="home-frame pb-8 pt-16 md:pt-24">
     <Reveal>
       <h2 className="t-chapter text-ios-label">{t({ zh: '王冠勛博士\u200b參與的研究成果', en: 'Dr. Wang’s record so far' })}</h2>
+      <p className="t-lead mt-4 max-w-2xl text-ios-label2">
+        {t({
+          zh: '實驗室正在籌組第一批成員。這些成果來自王冠勛博士與多個研究團隊的合作。',
+          en: 'The lab is now gathering its first members. This work was done together with several research groups.',
+        })}
+      </p>
     </Reveal>
     <div className="mt-10 grid grid-cols-3 gap-4">
       {[

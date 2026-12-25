@@ -6,7 +6,8 @@
  * placeholder. Fill a field in and it appears in the right place.
  */
 import type { T } from '../lib/i18n'
-import imgHero from '../assets/illustrations/hero-sers-3d-card.jpg'
+import imgMip from '../assets/illustrations/mip.jpg'
+import imgBeetle from '../assets/illustrations/beetle-wing.jpg'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgElectrolyte from '../assets/illustrations/cof-electrolyte-3d.jpg'
@@ -56,11 +57,11 @@ export const INDUSTRY_LABEL: Record<Industry, T> = {
   energy: { zh: '儲能材料', en: 'Energy storage' },
 }
 
-/** published = 已發表驗證 · patented = 已獲專利 · developing = 開發中（歡迎共同開發） */
+/** published = 已發表 · patented = 已獲專利 · developing = 開發中（歡迎共同開發） */
 export type Maturity = 'published' | 'patented' | 'developing'
 
 export const MATURITY_LABEL: Record<Maturity, T> = {
-  published: { zh: '已發表驗證', en: 'Published' },
+  published: { zh: '已發表', en: 'Published' },
   patented: { zh: '已獲專利', en: 'Patented' },
   developing: { zh: '開發中', en: 'In development' },
 }
@@ -82,11 +83,9 @@ export interface Technology {
   papers: { label: string; doi: string }[]
   /** Patent numbers from the CV */
   patents?: string[]
-  /** Future research thrust (links to the Research page) */
-  thrust?: T
 }
 
-const LICENSING: T = { zh: '專利技術授權洽談', en: 'Patent licensing' }
+const LICENSING: T = { zh: '協助聯繫專利權人洽談授權', en: 'Introduction to the patent holder for licensing' }
 
 export const technologies: Technology[] = [
   {
@@ -210,7 +209,7 @@ export const technologies: Technology[] = [
       { zh: '基板打樣', en: 'Substrate prototypes' },
       { zh: '樣品測試', en: 'Sample testing' },
     ],
-    image: imgHero,
+    image: imgBeetle,
     papers: [
       { label: 'Beetle-wing replicated PDMS SERS substrates · Polymers 2023', doi: '10.3390/polym15010191' },
       { label: 'AuNPs@GO paper chromatography–SERS · Spectrochim. Acta A 2026', doi: '10.1016/j.saa.2026.128061' },
@@ -286,9 +285,8 @@ export const technologies: Technology[] = [
       { zh: '共同開發與驗證計畫', en: 'Joint development and validation' },
       { zh: '目標分子可行性評估', en: 'Feasibility for your target molecule' },
     ],
-    image: imgBiochip,
+    image: imgMip,
     papers: [],
-    thrust: { zh: '主軸一・主軸二', en: 'Thrusts 1 and 2' },
   },
   {
     id: 'cof-electrolyte',
@@ -309,7 +307,6 @@ export const technologies: Technology[] = [
     ],
     image: imgElectrolyte,
     papers: [],
-    thrust: { zh: '主軸三', en: 'Thrust 3' },
   },
 ]
 
@@ -410,8 +407,8 @@ export const collaborationModes: { id: string; title: T; fit: T; deliverables: T
       en: 'Getting to know graduate students with relevant training early.',
     },
     deliverables: {
-      zh: '合作題目可由研究生參與執行，畢業後可優先媒合。',
-      en: 'Graduate students can take part in the joint project and be introduced to you first on graduation.',
+      zh: '合作題目可由研究生參與執行，讓雙方提早認識。',
+      en: 'Graduate students can take part in the joint project, so both sides get to know each other early.',
     },
     duration: null,
   },

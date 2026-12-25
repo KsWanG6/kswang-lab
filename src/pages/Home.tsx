@@ -20,7 +20,7 @@ import JoinSection from '../components/audience/JoinSection'
 import IndustrySection from '../components/audience/IndustrySection'
 import SearchPage from '../components/search/SearchPage'
 import { PageShown, useScrollMemory } from '../hooks/use-scroll-memory'
-import { JoinTrack, SECTION_TITLES, pageOfPath, pathInLang, sectionPath, stripBase, withSlash } from '../lib/sections'
+import { JoinTrack, titleOf, pageOfPath, pathInLang, sectionPath, stripBase, withSlash } from '../lib/sections'
 import { useLang } from '../lib/i18n'
 
 const NOT_FOUND_TITLE = { zh: '找不到頁面 · KSWang Lab', en: 'Page not found · KSWang Lab' }
@@ -39,9 +39,9 @@ const Home: React.FC = () => {
 
   // Tab title follows the page and the language
   useEffect(() => {
-    document.title = t(SECTION_TITLES[currentSection] ?? NOT_FOUND_TITLE)
+    document.title = t(page ? titleOf(page) : NOT_FOUND_TITLE)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSection, lang])
+  }, [currentSection, joinTrack, lang])
 
   // After moving to another page, the Tab key and screen readers continue from its content
   const main = useRef<HTMLElement>(null)

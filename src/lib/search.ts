@@ -109,7 +109,7 @@ function collect(): Entry[] {
       type: 'research',
       href: `/research/#area-${a.id}`,
       title: a.title,
-      meta: { zh: '現有研究領域', en: 'Current research area' },
+      meta: { zh: '已發表的研究基礎', en: 'Published groundwork' },
       texts: [a.description, a.question, { zh: join('、', ...a.topics).zh, en: join(', ', ...a.topics).en }],
       keys: [a.short],
     })),

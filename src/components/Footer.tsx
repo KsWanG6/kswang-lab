@@ -13,7 +13,7 @@ const COLUMNS = [
     links: [
       { path: '/research', label: { zh: '研究', en: 'Research' } },
       { path: '/publications', label: { zh: '發表', en: 'Publications' } },
-      { path: '/people', label: { zh: '成員', en: 'Group' } },
+      { path: '/people', label: { zh: '成員', en: 'People' } },
       { path: '/news', label: { zh: '最新消息', en: 'News' } },
     ],
   },

@@ -25,26 +25,26 @@ const Hero: React.FC = () => {
     {
       title: t({ zh: 'SERS 與電化學感測', en: 'SERS and Electrochemical Sensing' }),
       description: t({
-        zh: '高靈敏度檢測生物分子與環境汙染物，例如尿毒素與 SARS-CoV-2 S1 蛋白。',
-        en: 'Highly sensitive detection of biomolecules and environmental pollutants, such as uremic toxins and the SARS‑CoV‑2 S1 protein.',
+        zh: '用雷射與金屬奈米結構放大分子的訊號（表面增強拉曼散射，SERS），檢測尿毒素、病毒蛋白與環境汙染物。',
+        en: 'Laser light and metal nanostructures amplify the signal of molecules (surface-enhanced Raman scattering, SERS) to detect uremic toxins, viral proteins and pollutants.',
       }),
       scene: 'sers3d',
       anchor: '#area-sers',
     },
     {
-      title: t({ zh: '奈米混成與二維材料', en: 'Nanohybrids and Two-Dimensional Materials' }),
+      title: t({ zh: '奈米技術與生物技術', en: 'Nanotechnology and Biotechnology' }),
       description: t({
-        zh: '石墨烯／rGO、金銀奈米島與磁性奈米粒子的功能化與應用。',
-        en: 'Functionalization and applications of graphene/rGO, Au/Ag nano-islands, and magnetic nanoparticles.',
+        zh: '把磁性與金奈米粒子放上石墨烯等二維材料，讓一種材料就能捕捉並檢測細菌與生物分子。',
+        en: 'Magnetic and gold nanoparticles on graphene and other two-dimensional sheets, so that one material can capture and detect bacteria and biomolecules.',
       }),
       image: imgSheets,
       anchor: '#area-nanobio',
     },
     {
-      title: t({ zh: '高分子與生醫材料', en: 'Polymers and Biomedical Materials' }),
+      title: t({ zh: '高分子複合材料', en: 'Polymer Composites' }),
       description: t({
-        zh: '樹枝狀高分子、自組裝奈米膠囊，以及可撓性、超疏水基板的合成與加工。',
-        en: 'Synthesis and processing of dendritic polymers, self-assembled nanocapsules, and flexible, superhydrophobic substrates.',
+        zh: '樹枝狀高分子、自組裝奈米膠囊與石墨烯填充樹脂，用於可撓性感測器與應答型材料。',
+        en: 'Dendritic polymers, self-assembled nanocapsules and graphene-filled resins for flexible sensors and responsive materials.',
       }),
       image: imgDendrimer,
       anchor: '#area-polymer',

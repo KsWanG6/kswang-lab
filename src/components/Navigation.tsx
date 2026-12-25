@@ -21,7 +21,7 @@ interface NavigationProps {
 
 const NAV_ITEMS = [
   { id: 'home', label: { zh: '首頁', en: 'Home' } },
-  { id: 'people', label: { zh: '成員', en: 'Group' } },
+  { id: 'people', label: { zh: '成員', en: 'People' } },
   { id: 'research', label: { zh: '研究', en: 'Research' } },
   { id: 'publications', label: { zh: '發表', en: 'Publications' } },
   { id: 'news', label: { zh: '最新消息', en: 'News' } },

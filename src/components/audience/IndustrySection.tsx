@@ -9,8 +9,8 @@ import React, { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { AudiencePage, Block, Faq, Steps } from './shared'
 import { Reveal } from '../motion/primitives'
-import { InfoLine } from './JoinParts'
-import { FilterChips, IndustryStatusPanel, InquiryPanel, PatentList, TechCard } from './IndustryParts'
+import { InfoLine, WritePanel } from './JoinParts'
+import { FilterChips, IndustryStatusPanel, PatentList, TechCard } from './IndustryParts'
 import { INDUSTRIES, Industry, collaborationModes, industryStatus, technologies } from '../../data/industry'
 import { stats } from '../../data/stats'
 import { T, useLang } from '../../lib/i18n'
@@ -70,8 +70,8 @@ const IndustrySection: React.FC = () => {
         <Block
           title={{ zh: '技術項目', en: 'Technologies' }}
           note={{
-            zh: '依你的產業篩選。展開卡片可看合作項目、論文與專利；洽詢信會自動帶入技術名稱。',
-            en: 'Filter by your industry. Open a card for what we can offer, papers and patents; the inquiry email already names the technology.',
+            zh: '依你的產業篩選。展開卡片可看合作項目、論文與專利；洽詢時會自動帶入技術名稱。',
+            en: 'Filter by your industry. Open a card for what we can offer, papers and patents; the contact form already names the technology.',
           }}
         >
           <Reveal>
@@ -147,8 +147,8 @@ const IndustrySection: React.FC = () => {
             {
               title: { zh: '來信簡述需求', en: 'Tell us your need' },
               text: {
-                zh: '用本頁最後的信件範本，說明產品背景、想解決的問題與時程。',
-                en: 'Use the email template at the end of this page to describe your product, the problem and your timeline.',
+                zh: '用聯絡表單寫信，說明產品背景、想解決的問題與時程。',
+                en: 'Use the contact form to describe your product, the problem and your timeline.',
               },
             },
             {
@@ -228,7 +228,15 @@ const IndustrySection: React.FC = () => {
         />
       </Block>
 
-      <InquiryPanel />
+      <WritePanel
+        id="industry-contact"
+        kind="industry"
+        title={{ zh: '有合作想法？', en: 'Have a collaboration in mind?' }}
+        text={{
+          zh: '表單已列好要說明的項目：產品背景、想解決的問題、合作方式與時程。簡單寫幾句就好，我們了解後會安排會議討論。',
+          en: 'The form lists what helps: product background, the problem, the kind of collaboration and timing. A few lines are enough — we will follow up with a meeting.',
+        }}
+      />
     </AudiencePage>
   )
 }

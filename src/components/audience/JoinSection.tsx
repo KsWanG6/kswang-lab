@@ -13,7 +13,7 @@ import { Layers, Trophy, Users } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Reveal } from '../motion/primitives'
 import { AudiencePage, Block, Faq, FeatureCard, Steps } from './shared'
-import { ApplyPanel, PublishedTopic, RecruitStatus, TopicCard, TwoSteps } from './JoinParts'
+import { WritePanel, PublishedTopic, RecruitStatus, TopicCard, TwoSteps } from './JoinParts'
 import { firstWeeks, recruitment, topics } from '../../data/recruitment'
 import { stats } from '../../data/stats'
 import type { JoinTrack } from '../../lib/sections'
@@ -47,8 +47,8 @@ const FirstWeeks: React.FC = () => (
     title={{ zh: '加入後的前四週', en: 'Your first four weeks' }}
     note={
       recruitment.mentor ?? {
-        zh: '入門期有固定安排，由指導老師親自或指定的帶領者一對一帶領。',
-        en: 'The first weeks follow a set plan, with one-to-one guidance from the advisor or an assigned mentor.',
+        zh: '入門期有固定安排，由王冠勛博士親自或指定的帶領者一對一帶領。',
+        en: 'The first weeks follow a set plan, with one-to-one guidance from Dr. Wang or an assigned mentor.',
       }
     }
   >
@@ -129,8 +129,8 @@ const Undergrad: React.FC = () => {
             {
               title: { zh: '寄信聯繫', en: 'Email us' },
               text: {
-                zh: '用本頁最後的信件範本，說明你的系級、感興趣的題目與可開始時間。',
-                en: 'Use the email template at the end of this page to share your department and year, the topic you like and when you can start.',
+                zh: '用聯絡表單寫信，說明你的系級、感興趣的題目與可開始時間。',
+                en: 'Use the contact form to share your department and year, the topic you like and when you can start.',
               },
             },
             {
@@ -141,17 +141,10 @@ const Undergrad: React.FC = () => {
               },
             },
             {
-              title: { zh: '安全訓練', en: 'Safety training' },
-              text: {
-                zh: '完成實驗室安全與化學品操作訓練後才開始進實驗室。',
-                en: 'Complete lab-safety and chemical-handling training before starting lab work.',
-              },
-            },
-            {
               title: { zh: '開始專題', en: 'Start your project' },
               text: {
-                zh: '依前四週安排入門，再逐步獨立完成一個小題目。',
-                en: 'Follow the four-week plan, then work toward completing a small project on your own.',
+                zh: '先完成安全訓練，再依前四週安排入門，逐步獨立完成一個小題目。',
+                en: 'Start with safety training and the four-week plan, then work toward completing a small project on your own.',
               },
             },
           ]}
@@ -213,8 +206,8 @@ const Undergrad: React.FC = () => {
             {
               q: { zh: '第一個月會由誰帶？', en: 'Who guides me in the first month?' },
               a: recruitment.mentor ?? {
-                zh: '由指導老師親自或指定的帶領者帶領，照「加入後的前四週」逐步上手。',
-                en: 'The advisor or an assigned mentor, following the plan in “Your first four weeks”.',
+                zh: '由王冠勛博士親自或指定的帶領者帶領，照「加入後的前四週」逐步上手。',
+                en: 'Dr. Wang or an assigned mentor, following the plan in “Your first four weeks”.',
               },
             },
             {
@@ -229,12 +222,13 @@ const Undergrad: React.FC = () => {
         />
       </Block>
 
-      <ApplyPanel
+      <WritePanel
+        id="join-apply"
         kind="undergrad"
         title={{ zh: '對專題有興趣？', en: 'Interested in a project?' }}
         text={{
-          zh: '信件範本已幫你列好要寫的項目：系級、感興趣的題目、可開始時間與附件。填好寄出，我們會盡快回覆並安排見面。',
-          en: 'The email template lists what to include: your department and year, the topic you like, when you can start and attachments. Send it and we will reply and arrange a meeting.',
+          zh: '表單已幫你列好要寫的項目：系級、感興趣的題目、可開始時間與附件。填好寄出，我們會盡快回覆並安排見面。',
+          en: 'The form lists what to include: your department and year, the topic you like, when you can start and attachments. Send it and we will reply and arrange a meeting.',
         }}
       />
     </>
@@ -291,8 +285,8 @@ const Graduate: React.FC = () => {
       <Block
         title={{ zh: '申請分兩步', en: 'Applying takes two steps' }}
         note={{
-          zh: '聯繫指導老師與正式報考是兩件事，兩步都完成才算加入。',
-          en: 'Contacting the advisor and formal admission are separate; you join once both are done.',
+          zh: '先聯繫與正式報考是兩件事，兩步都完成才算加入。',
+          en: 'Contacting us and formal admission are separate; you join once both are done.',
         }}
       >
         <TwoSteps />
@@ -397,12 +391,13 @@ const Graduate: React.FC = () => {
         />
       </Block>
 
-      <ApplyPanel
+      <WritePanel
+        id="join-apply"
         kind="graduate"
         title={{ zh: '想一起做研究？', en: 'Want to do research with us?' }}
         text={{
-          zh: '信件範本已列好申請身分、入學管道與時間、研究興趣與附件清單。報考前或錄取後都歡迎來信。',
-          en: 'The email template lists the program, admission route and year, research interests and attachments. Email before applying or after admission.',
+          zh: '表單已列好申請身分、入學管道與時間、研究興趣與附件。報考前或錄取後都歡迎來信。',
+          en: 'The form lists the program, admission route and year, research interests and attachments. Email before applying or after admission.',
         }}
       />
     </>
@@ -418,7 +413,7 @@ const JoinSection: React.FC<JoinSectionProps> = ({ track, onTrackChange }) => {
       title={
         track === 'undergrad'
           ? { zh: '大學部專題生招募', en: 'Undergraduate research projects' }
-          : { zh: '碩士／博士班研究生招募', en: 'Master’s and PhD students' }
+          : { zh: '碩博士班招募', en: 'Master’s and PhD students' }
       }
       lead={
         track === 'undergrad'

@@ -4,9 +4,9 @@
  * Content comes from data/people.ts; open positions reuse data/recruitment.ts.
  */
 import React from 'react'
-import { ArrowRight, Award, BookOpen, ExternalLink, FileText, GraduationCap, Mail, MapPin, UserPlus } from 'lucide-react'
+import { ArrowDown, ArrowRight, Award, BookOpen, ExternalLink, FileText, GraduationCap, Mail, MapPin, UserPlus } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
-import { CopyEmailButton } from '../audience/JoinParts'
+import { CopyEmailButton, scrollToId } from '../audience/JoinParts'
 import { ROLE_LABEL, Role, Member, alumni, collaborators, members, pi } from '../../data/people'
 import { RecruitState, STATE_LABEL, recruitment } from '../../data/recruitment'
 import { thrusts } from '../../data/research'
@@ -225,12 +225,13 @@ export const Team: React.FC = () => {
             })}
           </p>
         </div>
-        <a
-          href={to('/join/graduate')}
+        <button
+          type="button"
+          onClick={() => scrollToId('people-join')}
           className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-ios-blue hover:opacity-70"
         >
-          {t({ zh: '看開放題目', en: 'See open topics' })} <ArrowRight className="h-4 w-4" />
-        </a>
+          {t({ zh: '看招募對象與題目', en: 'See who can join' })} <ArrowDown className="h-4 w-4" />
+        </button>
       </Reveal>
     )}
   </section>
@@ -295,7 +296,7 @@ export const OpenPositions: React.FC = () => {
   return (
     <section id="people-join" className="scroll-mt-28">
       <SectionTitle
-        title={{ zh: '招募中的名額', en: 'Open positions' }}
+        title={{ zh: '招募對象', en: 'Who can join' }}
         note={{ zh: `狀態更新於 ${recruitment.updated}。`, en: `Status as of ${recruitment.updated}.` }}
       />
       <div className="mt-6 grid gap-4 md:grid-cols-3">

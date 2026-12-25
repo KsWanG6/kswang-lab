@@ -1,13 +1,13 @@
 /**
- * Building blocks for the Join Us page: recruiting status, topic cards, the prefilled
- * application email and a copy-email button. All content comes from data/recruitment.ts.
+ * Building blocks for the Join Us page: recruiting status, topic cards, the panel that leads to the
+ * contact form and a copy-email button. All content comes from data/recruitment.ts.
  * Every label follows the site language (lib/i18n).
  */
 import React, { useId, useState } from 'react'
 import { ArrowRight, Check, ChevronDown, Copy, ExternalLink, Mail } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import { LAB_EMAIL } from './shared'
-import { Lang, T, pick, useLang } from '../../lib/i18n'
+import { T, useLang } from '../../lib/i18n'
 import {
   AUDIENCE_LABEL,
   GradTrackStatus,
@@ -17,96 +17,17 @@ import {
   TrackStatus,
   recruitment,
 } from '../../data/recruitment'
+import { thrusts } from '../../data/research'
 
 /* ------------------------------------------------------------------ */
-/* Email helpers                                                       */
+/* Writing to the lab                                                     */
 /* ------------------------------------------------------------------ */
 
 export type ApplyKind = 'undergrad' | 'graduate'
 
-/** Email body template for each kind of applicant, optionally naming a topic */
-export function applyBody(kind: ApplyKind, lang: Lang, topic?: string): string {
-  if (lang === 'en') {
-    const topicLine = topic ? `I am interested in the topic “${topic}”.` : 'I am interested in the lab’s work on ________.'
-    if (kind === 'undergrad') {
-      return [
-        'Dear Dr. Wang,',
-        '',
-        `I am ___ (university, department and year). ${topicLine}`,
-        '',
-        '- When I can start:',
-        '- Hours per week I can commit:',
-        '- Relevant courses or lab experience:',
-        '- Taking it for project credit (yes/no):',
-        '',
-        'Attached: a short introduction and my transcript',
-        '',
-        'Best regards,',
-        '___',
-      ].join('\n')
-    }
-    return [
-      'Dear Dr. Wang,',
-      '',
-      `I am ___ (current university and department). ${topicLine}`,
-      '',
-      '- Applying for: Master’s / PhD',
-      '- Planned admission route and year:',
-      '- Research interests and experience:',
-      '- Publications or project results (if any):',
-      '',
-      'Attached: CV, transcript, statement of research interests (PhD applicants may add a one-page research idea)',
-      '',
-      'Best regards,',
-      '___',
-    ].join('\n')
-  }
-  const topicLine = topic ? `對「${topic}」這個題目有興趣。` : '對實驗室的＿＿＿＿方向有興趣。'
-  if (kind === 'undergrad') {
-    return [
-      '王老師您好：',
-      '',
-      `我是＿＿＿（學校／系級），${topicLine}`,
-      '',
-      '・可開始時間：',
-      '・每週可投入時間：',
-      '・相關修課或實驗經驗：',
-      '・是否修專題學分：',
-      '',
-      '附件：簡短自我介紹、歷年成績單',
-      '',
-      '謝謝您！',
-      '＿＿＿ 敬上',
-    ].join('\n')
-  }
-  return [
-    '王老師您好：',
-    '',
-    `我是＿＿＿（目前學校／系所），${topicLine}`,
-    '',
-    '・申請身分：碩士班／博士班',
-    '・預計入學管道與時間：甄試／考試，＿＿ 年',
-    '・研究興趣與相關經驗：',
-    '・是否已有發表或專題成果：',
-    '',
-    '附件：履歷、歷年成績單、研究興趣說明（博士班可附一頁研究構想）',
-    '',
-    '謝謝您！',
-    '＿＿＿ 敬上',
-  ].join('\n')
-}
-
-/** Email subject for each kind of applicant, optionally naming a topic */
-export function applySubject(kind: ApplyKind, lang: Lang, topic?: string): string {
-  if (lang === 'en') {
-    return kind === 'undergrad'
-      ? `[Undergraduate project] ${topic ? `${topic} / ` : ''}Name / Department`
-      : `[Graduate application] ${topic ? `${topic} / ` : ''}Name / University`
-  }
-  return kind === 'undergrad'
-    ? `【專題${topic ? '詢問' : '生詢問'}】${topic ? `${topic}／` : ''}姓名／系級`
-    : `【研究生申請】${topic ? `${topic}／` : ''}姓名／學校科系`
-}
+/** Address of the contact form with the kind of enquiry chosen and, if given, a topic or technology named */
+export const contactAbout = (to: (path: string) => string, kind: ApplyKind | 'industry', about?: string) =>
+  `${to('/contact')}?type=${kind}${about ? `&about=${about}` : ''}`
 
 export const mailtoApply = (subject: string, body: string) =>
   `mailto:${LAB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -276,7 +197,16 @@ export const RecruitStatus: React.FC<{ kind: ApplyKind }> = ({ kind }) => {
         )}
       </div>
 
-      {kind === 'graduate' && r.advisor ? <p className="mt-4 text-sm text-ios-label2">{t(r.advisor)}</p> : null}
+      {kind === 'graduate' ? (
+        <p className="mt-4 text-sm text-ios-label2">
+          {t(
+            r.advisor ?? {
+              zh: '正式指導教授的安排依系所規定，面談時會先向你說明。',
+              en: 'Formal supervision follows the department’s rules; we explain the arrangement at the interview.',
+            },
+          )}
+        </p>
+      ) : null}
 
       <div className="mt-5 flex flex-wrap gap-3">
         <button
@@ -304,7 +234,7 @@ export const TwoSteps: React.FC = () => {
   const steps = [
     {
       n: '1',
-      title: { zh: '聯繫指導老師', en: 'Contact the advisor' },
+      title: { zh: '聯繫王冠勛博士', en: 'Contact Dr. Wang' },
       text: {
         zh: '報考前或錄取後來信，討論研究方向與可能的題目，也可以約時間參觀實驗室。這一步不影響正式招生結果。',
         en: 'Email before applying or after admission to discuss directions and possible topics, or to arrange a lab visit. This step does not affect the formal admission result.',
@@ -360,7 +290,7 @@ export const RowCard: React.FC<{
   const id = useId()
   return (
     <Reveal id={cardId} className="scroll-mt-28">
-      <article className="grid grid-cols-[1fr_60px] gap-x-3 rounded-card bg-ios-card p-4 md:grid-cols-[208px_1fr] md:gap-x-7 md:p-6">
+      <article className="grid grid-cols-[1fr_60px] gap-x-3 rounded-card bg-ios-card p-4 md:grid-cols-[208px_1fr] md:grid-rows-[auto_1fr] md:gap-x-7 md:p-6">
         <img
           src={image}
           alt=""
@@ -444,11 +374,6 @@ export const PaperLink: React.FC<{ paper: { label: string; doi: string } }> = ({
 /* Topics                                                              */
 /* ------------------------------------------------------------------ */
 
-const askAbout = (tp: Topic, kind: ApplyKind, lang: Lang) => {
-  const title = pick(tp.title, lang)
-  return mailtoApply(applySubject(kind, lang, title), applyBody(kind, lang, title))
-}
-
 /** The question, the work and the skills of a topic */
 const TopicFacts: React.FC<{ topic: Topic }> = ({ topic: tp }) => {
   const { t } = useLang()
@@ -470,7 +395,8 @@ const TopicFacts: React.FC<{ topic: Topic }> = ({ topic: tp }) => {
 
 /** An open topic, with everything visible */
 export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> = ({ topic: tp, kind, i }) => {
-  const { t, lang, to } = useLang()
+  const { t, to } = useLang()
+  const thrust = thrusts.find((th) => th.topics.includes(tp.id))
   return (
     <Reveal id={`topic-${tp.id}`} delay={(i % 2) * 0.08} className="h-full scroll-mt-28">
       <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
@@ -492,12 +418,12 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
             <TopicFacts topic={tp} />
           </dl>
           <div className="-mb-2 mt-auto flex flex-wrap items-center gap-x-6 pt-2 text-sm text-ios-blue">
-            <a href={askAbout(tp, kind, lang)} className="inline-flex items-center gap-1.5 py-2.5 font-semibold hover:opacity-70">
+            <a href={contactAbout(to, kind, tp.id)} className="inline-flex items-center gap-1.5 py-2.5 font-semibold hover:opacity-70">
               <Mail aria-hidden="true" className="h-4 w-4" /> {t({ zh: '寄信詢問這個題目', en: 'Ask about this topic' })}
             </a>
-            {tp.thrust ? (
-              <a href={`${to('/research')}#research-future`} className="pb-2.5 pt-1 hover:opacity-70">
-                {t(tp.thrust)} ›
+            {thrust ? (
+              <a href={`${to('/research')}#thrust-${thrust.id}`} className="pb-2.5 pt-1 hover:opacity-70">
+                {t(thrust.stage)}{t({ zh: '：', en: ': ' })}{t(thrust.field)} ›
               </a>
             ) : null}
           </div>
@@ -509,7 +435,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
 
 /** A topic built on a published paper, with the detail closed at first */
 export const PublishedTopic: React.FC<{ topic: Topic; kind: ApplyKind }> = ({ topic: tp, kind }) => {
-  const { t, lang } = useLang()
+  const { t, to } = useLang()
   return (
     <RowCard
       id={`topic-${tp.id}`}
@@ -521,7 +447,7 @@ export const PublishedTopic: React.FC<{ topic: Topic; kind: ApplyKind }> = ({ to
           <TopicFacts topic={tp} />
         </dl>
       }
-      action={{ label: { zh: '寄信詢問', en: 'Ask about this' }, href: askAbout(tp, kind, lang) }}
+      action={{ label: { zh: '寄信詢問', en: 'Ask about this' }, href: contactAbout(to, kind, tp.id) }}
     >
       <p className="text-sm leading-relaxed text-ios-label2 md:text-base">{t(tp.plain)}</p>
     </RowCard>
@@ -532,41 +458,29 @@ export const PublishedTopic: React.FC<{ topic: Topic; kind: ApplyKind }> = ({ to
 /* Application panel                                                   */
 /* ------------------------------------------------------------------ */
 
-export const ApplyPanel: React.FC<{
-  kind: ApplyKind
+/** Closing panel of a page: leads to the contact form, with the kind of enquiry already chosen */
+export const WritePanel: React.FC<{
+  id: string
+  kind: ApplyKind | 'industry'
   title: T
   text: T
-}> = ({ kind, title, text }) => {
-  const { t, lang } = useLang()
-  const subject = applySubject(kind, lang)
-  const body = applyBody(kind, lang)
+}> = ({ id, kind, title, text }) => {
+  const { t, to } = useLang()
   return (
-    <section id="join-apply" className="scroll-mt-28">
+    <section id={id} className="scroll-mt-28">
       <Reveal className="rounded-card bg-ios-navy p-6 text-white md:p-10">
         <h2 className="t-section">{t(title)}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">{t(text)}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={mailtoApply(subject, body)}
+            href={contactAbout(to, kind)}
             className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition-opacity hover:opacity-70"
           >
-            <Mail className="h-4 w-4" /> {t({ zh: '用信件範本寄信', en: 'Email with template' })}
+            <Mail className="h-4 w-4" /> {t({ zh: '寫信給我們', en: 'Write to us' })}
           </a>
           <CopyEmailButton className="bg-white/15 text-white ring-1 ring-inset ring-white/40" />
         </div>
-        <p className="mt-3 text-sm text-white/80">
-          {t({ zh: '收件信箱：', en: 'Email: ' })}
-          {LAB_EMAIL}
-        </p>
-
-        <details className="mt-6 rounded-[14px] bg-black/15 p-4">
-          <summary className="cursor-pointer text-sm font-semibold">
-            {t({ zh: '使用網頁信箱？展開信件範本自行複製', en: 'Using webmail? Show the template to copy' })}
-          </summary>
-          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-white/90">
-            {`${t({ zh: '主旨：', en: 'Subject: ' })}${subject}\n\n${body}`}
-          </pre>
-        </details>
+        <p className="mt-3 text-sm text-white/80">{LAB_EMAIL}</p>
       </Reveal>
     </section>
   )

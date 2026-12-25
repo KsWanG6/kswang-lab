@@ -7,6 +7,8 @@
  */
 import type { T } from '../lib/i18n'
 import imgCof from '../assets/illustrations/cof-photoelectrode-3d.jpg'
+import imgMip from '../assets/illustrations/mip.jpg'
+import imgBeetle from '../assets/illustrations/beetle-wing.jpg'
 import imgBiochip from '../assets/illustrations/ec-sers-biochip.jpg'
 import img2D from '../assets/illustrations/2d-nanohybrids.jpg'
 import imgDendrimer from '../assets/illustrations/dendrimer.jpg'
@@ -133,8 +135,6 @@ export interface Topic {
   image: string
   /** A paper Dr. Wang co-authored: the topic's own result, or closest related work for a new direction */
   paper?: { label: string; doi: string; related?: boolean }
-  /** Which future research thrust this belongs to (links to the Research page) */
-  thrust?: T
 }
 
 export const topics: Topic[] = [
@@ -163,7 +163,6 @@ export const topics: Topic[] = [
       { zh: '電化學阻抗頻譜（EIS）', en: 'Impedance spectroscopy (EIS)' },
     ],
     image: img2D,
-    thrust: { zh: '主軸一 · MXene@MIP 電化學感測', en: 'Thrust 1 · MXene@MIP electrochemical sensing' },
   },
   {
     id: 'mip-uremic',
@@ -188,13 +187,12 @@ export const topics: Topic[] = [
       { zh: '選擇性分析', en: 'Selectivity tests' },
       { zh: '回收率驗證', en: 'Recovery validation' },
     ],
-    image: imgBiochip,
+    image: imgMip,
     paper: {
       label: 'Hybrid MOF–Au EC-SERS detection of uremic toxins · J. Ind. Eng. Chem.',
       doi: '10.1016/j.jiec.2025.08.043',
       related: true,
     },
-    thrust: { zh: '主軸一 · MXene@MIP 電化學感測', en: 'Thrust 1 · MXene@MIP electrochemical sensing' },
   },
   {
     id: 'cof-pec',
@@ -225,7 +223,6 @@ export const topics: Topic[] = [
       doi: '10.1016/j.bios.2024.116021',
       related: true,
     },
-    thrust: { zh: '主軸二 · COF-MIP 光電化學陣列晶片', en: 'Thrust 2 · COF-MIP photoelectrochemical array chip' },
   },
   {
     id: 'cof-electrolyte',
@@ -256,7 +253,6 @@ export const topics: Topic[] = [
       doi: '10.1016/j.est.2025.116325',
       related: true,
     },
-    thrust: { zh: '主軸三 · COF 固態電解質', en: 'Thrust 3 · COF-based solid electrolytes' },
   },
 
   // —— 延伸自已發表研究的題目 ——
@@ -335,7 +331,7 @@ export const topics: Topic[] = [
       { zh: '接觸角', en: 'Contact angle' },
       { zh: '環境檢測', en: 'Environmental testing' },
     ],
-    image: imgNanoarray,
+    image: imgBeetle,
     paper: { label: 'Flexible PDMS SERS substrates replicated from beetle wings · Polymers', doi: '10.3390/polym15010191' },
   },
   {
@@ -393,7 +389,7 @@ export const firstWeeks: { title: T; text: T }[] = [
     },
   },
   {
-    title: { zh: '第 4 週｜組會短報告', en: 'Week 4 · Short group-meeting talk' },
+    title: { zh: '第 4 週｜實驗室會議短報告', en: 'Week 4 · Short group-meeting talk' },
     text: {
       zh: '用 5–10 分鐘報告讀到的文獻與第一批數據，和大家討論下一步。',
       en: 'Give a 5–10 minute talk on what you read and your first data, and discuss next steps with the group.',

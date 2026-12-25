@@ -64,8 +64,10 @@ export interface Thrust {
   /** Lab papers this direction starts from */
   priorWork: Paper[]
   /** Who can join: Join Us topics and Industry technologies built on this thrust */
-  studentTopics: number
-  industry: boolean
+  /** Open student topics, by their ids in recruitment.ts; the first one is what the link opens */
+  topics: string[]
+  /** Technology open to industry, by its id in industry.ts */
+  tech: string
   /** Progress note, e.g. 'MXene exfoliation optimized; MIP films under test (2027-03)' */
   progress: T | null
   /** Funding, e.g. 'NSTC project 115-2221-E-…' */
@@ -93,7 +95,7 @@ export const thrusts: Thrust[] = [
       { zh: 'DPV＋EIS 雙訊號讀取，搭配比率式內標', en: 'DPV + EIS dual readout with ratiometric internal standard' },
       { zh: '血清／透析液實測，與 LC-MS/MS 比對（回收率 90–110%）', en: 'Serum / dialysate validation vs. LC-MS/MS (recovery 90–110%)' },
     ],
-    buildsOn: ['sers', 'surface'],
+    buildsOn: ['sers', 'nanoarray', 'surface'],
     priorWork: [
       {
         title: 'Electric field-stimulated Raman scattering enhancing biochips fabricated by Au nano-islands deposited on laser-scribed 3D graphene for uremic toxins detection',
@@ -108,8 +110,8 @@ export const thrusts: Thrust[] = [
         doi: '10.1016/j.jiec.2025.08.043',
       },
     ],
-    studentTopics: 2,
-    industry: true,
+    topics: ['mxene-green', 'mip-uremic'],
+    tech: 'mip-sensor',
     progress: null,
     funding: null,
     partners: null,
@@ -132,7 +134,7 @@ export const thrusts: Thrust[] = [
       { zh: '四通道陣列晶片，以 AND 邏輯閘降低偽陽性', en: '4-channel array chip with AND-gate logic to cut false positives' },
       { zh: '標準化 450 nm 光電化學平台；與 ELISA 交叉驗證', en: 'Standardized 450 nm PEC platform; ELISA cross-validation' },
     ],
-    buildsOn: ['sers', 'polymer'],
+    buildsOn: ['sers', 'nanobio', 'polymer'],
     priorWork: [
       {
         title: 'Simultaneous detection of SARS-CoV-2 S1 protein by using flexible electrochemical and Raman enhancing biochip',
@@ -141,8 +143,8 @@ export const thrusts: Thrust[] = [
         doi: '10.1016/j.bios.2024.116021',
       },
     ],
-    studentTopics: 1,
-    industry: true,
+    topics: ['cof-pec'],
+    tech: 'mip-sensor',
     progress: null,
     funding: null,
     partners: null,
@@ -165,7 +167,7 @@ export const thrusts: Thrust[] = [
       { zh: 'CoTAPP-COF 氧還原／氧析出（ORR/OER）雙功能正極：充放電電壓差 < 0.8 V', en: 'CoTAPP-COF bifunctional ORR/OER cathode: charge–discharge voltage gap < 0.8 V' },
       { zh: '建立三種 COF 系統的合成–結構–性能關係圖', en: 'Synthesis–structure–performance map across three COF systems' },
     ],
-    buildsOn: ['polymer', 'nanoarray'],
+    buildsOn: ['polymer'],
     priorWork: [
       {
         title: 'Development of asphaltene-derived hierarchically activated carbon and carbon-coated Li4Ti5O12 for high-performance lithium-ion capacitors',
@@ -180,8 +182,8 @@ export const thrusts: Thrust[] = [
         doi: '10.1016/j.surfcoat.2026.133287',
       },
     ],
-    studentTopics: 1,
-    industry: true,
+    topics: ['cof-electrolyte'],
+    tech: 'cof-electrolyte',
     progress: null,
     funding: null,
     partners: null,
@@ -204,7 +206,7 @@ export const values: { title: T; text: T }[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* 3. Current research areas                                           */
+/* 3. Published groundwork                                             */
 /* ------------------------------------------------------------------ */
 
 export interface Area {

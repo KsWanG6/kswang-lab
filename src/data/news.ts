@@ -19,7 +19,7 @@ import type { T } from '../lib/i18n'
 
 export const newsMeta = {
   /** Shown as "Updated …" — change it whenever you edit this file */
-  updated: '2026-12-23',
+  updated: '2026-12-25',
 }
 
 export type NewsCategory = 'recruiting' | 'research' | 'publication' | 'patent' | 'award' | 'people'
@@ -71,7 +71,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2026',
     category: 'patent',
-    title: { zh: '兩項中華民國發明專利獲證', en: 'Two Taiwan invention patents granted' },
+    title: { zh: '王冠勛博士參與的兩項發明專利獲證', en: 'Two Taiwan invention patents co-invented by Dr. Wang granted' },
     description:
       { zh: 'TW I939135（具有機金屬框架之雙功能電化學與 SERS 感測元件）與 TW I939032（表面增強拉曼散射檢測基板、其製備方法及應用）。', en: 'TW I939135 (dual-function electrochemical and SERS sensing device with MOFs) and TW I939032 (SERS detection substrate, its preparation and applications).' },
     links: [{ label: { zh: '技術與專利', en: 'Technologies & patents' }, href: '/industry' }],
@@ -79,7 +79,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2026',
     category: 'publication',
-    title: { zh: '四篇論文刊登於 Spectrochimica Acta Part A 與 Surface and Coatings Technology', en: 'Four papers in Spectrochimica Acta Part A and Surface and Coatings Technology' },
+    title: { zh: '王冠勛博士參與的四篇論文刊登於 Spectrochimica Acta Part A 與 Surface and Coatings Technology', en: 'Four papers co-authored by Dr. Wang in Spectrochimica Acta Part A and Surface and Coatings Technology' },
     description:
       { zh: '包含陽極氧化鋁複製之聚醯胺奈米柱陣列尿毒素檢測、AuNPs@GO 紙基層析–SERS 平台、大氣電漿改質的 Au@MoS₂ SERS 基板，以及全釩液流電池（VRFB）電極的電漿改質。', en: 'Including AAO-replicated polyamide nanorod arrays for uremic toxins, an AuNPs@GO paper chromatography–SERS platform, atmospheric-plasma-modified Au@MoS₂ for SERS, and plasma-modified electrodes for vanadium redox flow batteries (VRFBs).' },
     links: [{ label: { zh: '發表列表', en: 'Publications' }, href: '/publications' }],
@@ -107,7 +107,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2024',
     category: 'award',
-    title: { zh: '獲 2024\u00a0年國家新創精進獎', en: '2024 National Innovation Award' },
+    title: { zh: '王冠勛博士參與的團隊獲 2024\u00a0年國家新創精進獎', en: 'Dr. Wang’s collaborative team receives a 2024 National Innovation Award' },
     description: { zh: '磁性金屬二維奈米片於磁分離及 SERS 快速生醫檢測平台技術。', en: 'Magnetic metal 2D nanoplatelets for magnetic separation and rapid SERS biomedical detection.' },
   },
   {
@@ -134,7 +134,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2023',
     category: 'award',
-    title: { zh: '獲 2023\u00a0年台灣創新技術博覽會金牌獎', en: 'Gold Medal, 2023 Taiwan Innotech Expo' },
+    title: { zh: '王冠勛博士參與的發明獲 2023\u00a0年台灣創新技術博覽會金牌獎', en: 'Invention co-developed by Dr. Wang wins a Gold Medal at the 2023 Taiwan Innotech Expo' },
     description: { zh: '用於表面增強拉曼光譜與電化學測試的可撓性感測元件。', en: 'Flexible sensing device for SERS and electrochemical testing.' },
   },
 ]

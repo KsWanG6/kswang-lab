@@ -74,7 +74,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 <JumpLinks
                   items={[
                     { id: 'research-future', label: { zh: '未來方向', en: 'Future directions' } },
-                    { id: 'research-areas', label: { zh: '現有研究領域', en: 'Current research areas' } },
+                    { id: 'research-areas', label: { zh: '已發表的研究基礎', en: 'Published groundwork' } },
                     { id: 'research-involved', label: { zh: '參與方式', en: 'Get involved' } },
                   ]}
                 />
@@ -84,7 +84,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                 <section id="research-areas" className="scroll-mt-28">
                   <Reveal>
                     <h2 className="t-section text-ios-label">
-                      {t({ zh: '現有研究領域', en: 'Current research areas' })}
+                      {t({ zh: '已發表的研究基礎', en: 'Published groundwork' })}
                     </h2>
                     <p className="t-lead mb-6 mt-2 text-ios-label2">
                       {t({ zh: `來自王冠勛博士參與發表的 ${stats.papers} 篇 SCI 論文`, en: `Drawn from the ${stats.papers} SCI papers Dr. Wang has co-authored` })}
@@ -131,7 +131,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                   items={[
                     { id: 'people-pi', label: { zh: '主持人', en: 'Principal investigator' } },
                     { id: 'people-team', label: { zh: '成員', en: 'Members' } },
-                    { id: 'people-join', label: { zh: '招募名額', en: 'Open positions' } },
+                    { id: 'people-join', label: { zh: '招募對象', en: 'Who can join' } },
                   ]}
                 />
                 <div className="space-y-16">
@@ -246,10 +246,10 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
             <div className="container mx-auto px-4 py-12">
               <div className="max-w-5xl mx-auto">
                 <SectionHeader
-                  title={t({ zh: '最新消息', en: 'Lab News' })}
+                  title={t({ zh: '最新消息', en: 'News' })}
                   subtitle={t({
-                    zh: '招生、新研究、論文、專利與獲獎，依時間由新到舊。',
-                    en: 'Recruiting, new research, papers, patents and awards — newest first.',
+                    zh: '實驗室的招生與研究消息，以及王冠勛博士參與的論文、專利與獲獎。',
+                    en: 'Recruiting and research news from the lab, and papers, patents and awards involving Dr. Wang.',
                   })}
                 />
                 <NewsFeed />

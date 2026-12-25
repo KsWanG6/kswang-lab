@@ -2,7 +2,8 @@
  * Contact page: who to write to and where the lab is, beside a form that prepares the email.
  * The site has no server, so the form never sends anything itself: it opens the visitor's own mail
  * program or Gmail with everything filled in, or copies the text.
- * /contact/?type=industry opens the form with that kind of enquiry chosen.
+ * /contact/?type=industry opens the form with that kind of enquiry chosen; &about=<id> also names a
+ * topic (data/recruitment.ts) or a technology (data/industry.ts).
  */
 import React, { useRef, useState } from 'react'
 import { Check, Copy, ExternalLink, Mail, MapPin } from 'lucide-react'
@@ -11,8 +12,10 @@ import SectionHeader from '../SectionHeader'
 import { Reveal } from '../motion/primitives'
 import { LAB_EMAIL } from '../audience/shared'
 import { CopyEmailButton, mailtoApply } from '../audience/JoinParts'
+import { technologies } from '../../data/industry'
 import { lab } from '../../data/lab'
-import { Bi, T, pick, useLang } from '../../lib/i18n'
+import { topics } from '../../data/recruitment'
+import { Bi, Lang, T, pick, useLang } from '../../lib/i18n'
 
 interface Kind {
   id: string
@@ -91,13 +94,33 @@ const KINDS: Kind[] = [
 const gmail = (subject: string, body: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${LAB_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
+/** What the visitor clicked on before coming here, when it belongs to this kind of enquiry */
+const askedAbout = (kind: Kind, id: string | null): Bi | null => {
+  const list: { id: string; title: T }[] = kind.id === 'industry' ? technologies : kind.id === 'undergrad' || kind.id === 'graduate' ? topics : []
+  const found = list.find((x) => x.id === id)
+  return found ? { zh: pick(found.title, 'zh'), en: pick(found.title, 'en') } : null
+}
+
+/** The outline, with the topic or technology filled in */
+const outlineOf = (kind: Kind, about: Bi | null, lang: Lang) => {
+  const lines = pick(kind.outline, lang).split('\n')
+  if (!about) return lines.join('\n')
+  const name = about[lang]
+  return (
+    lang === 'en'
+      ? [`- ${kind.id === 'industry' ? 'Technology' : 'Topic'} I am interested in: ${name}`, ...lines.filter((l) => !l.startsWith('- Topic'))]
+      : [`・感興趣的${kind.id === 'industry' ? '技術' : '題目'}：${name}`, ...lines.filter((l) => !l.startsWith('・感興趣的題目'))]
+  ).join('\n')
+}
+
 const FIELD =
   'mt-1.5 block w-full scroll-mt-32 rounded-[14px] border bg-ios-grouped px-4 py-3 text-[17px] text-ios-label placeholder:text-ios-label2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ios-blue'
 
 const EmailForm: React.FC = () => {
   const { t, lang, to } = useLang()
-  const asked = new URLSearchParams(useLocation().search).get('type')
-  const [kind, setKind] = useState(KINDS.find((k) => k.id === asked) ?? KINDS[0])
+  const asked = new URLSearchParams(useLocation().search)
+  const [kind, setKind] = useState(KINDS.find((k) => k.id === asked.get('type')) ?? KINDS[KINDS.length - 1])
+  const about = askedAbout(kind, asked.get('about'))
   const [name, setName] = useState('')
   const [from, setFrom] = useState('')
   /** null: still the outline of the chosen kind, in the page's language */
@@ -107,9 +130,9 @@ const EmailForm: React.FC = () => {
   const nameField = useRef<HTMLInputElement>(null)
   const messageField = useRef<HTMLTextAreaElement>(null)
 
-  const outline = pick(kind.outline, lang)
+  const outline = outlineOf(kind, about, lang)
   const message = typed ?? outline
-  const subject = `${pick(kind.subject, lang)}${lang === 'en' ? ' ' : ''}${[name.trim(), from.trim()].filter(Boolean).join(lang === 'en' ? ' / ' : '／')}`
+  const subject = `${pick(kind.subject, lang)}${lang === 'en' ? ' ' : ''}${[about?.[lang], name.trim(), from.trim()].filter(Boolean).join(lang === 'en' ? ' / ' : '／')}`
   const who = lang === 'en'
     ? `I am ${name.trim()}${from.trim() ? ` (${from.trim()})` : ''}.`
     : `我是${name.trim()}${from.trim() ? `（${from.trim()}）` : ''}。`
@@ -280,6 +303,7 @@ const EmailForm: React.FC = () => {
 
 const ContactPage: React.FC = () => {
   const { t } = useLang()
+  const { search } = useLocation()
   const facts: { label: T; value: React.ReactNode }[] = [
     { label: { zh: '聯絡人', en: 'Contact' }, value: <>{t(lab.pi)}<br /><span className="text-ios-label2">{t(lab.positions)}</span></> },
     { label: { zh: '單位', en: 'Affiliation' }, value: t(lab.affiliation) },
@@ -311,7 +335,7 @@ const ContactPage: React.FC = () => {
         />
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-12">
           <Reveal className="lg:order-2">
-            <EmailForm />
+            <EmailForm key={search} />
           </Reveal>
           <Reveal delay={0.08}>
             <dl className="space-y-6">

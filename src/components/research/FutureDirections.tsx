@@ -1,7 +1,7 @@
 /**
  * FutureDirections
- * The lab's forward research plan: one core theme, three guiding values and three staged
- * thrusts. Content lives in data/research.ts.
+ * The lab's forward research plan: one core theme, three staged thrusts and the three
+ * values they share. Content lives in data/research.ts.
  */
 import React from 'react'
 import { Reveal } from '../motion/primitives'
@@ -33,18 +33,18 @@ const FutureDirections: React.FC = () => {
       </p>
     </Reveal>
 
-    <div className="mt-8 grid gap-4 md:grid-cols-3">
+    <div className="mt-8 space-y-6">
+      {thrusts.map((t, i) => (
+        <ThrustCard key={t.id} t={t} i={i} />
+      ))}
+    </div>
+
+    <div className="mt-6 grid gap-4 md:grid-cols-3">
       {values.map((v, i) => (
         <Reveal key={t(v.title)} delay={i * 0.08} className="rounded-card bg-ios-card p-5">
           <h3 className="font-semibold text-ios-label">{t(v.title)}</h3>
           <p className="mt-2 text-sm leading-relaxed text-ios-label2">{t(v.text)}</p>
         </Reveal>
-      ))}
-    </div>
-
-    <div className="mt-8 space-y-6">
-      {thrusts.map((t, i) => (
-        <ThrustCard key={t.id} t={t} i={i} />
       ))}
     </div>
   </section>

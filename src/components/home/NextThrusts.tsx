@@ -8,18 +8,18 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import { THRUST_STATE_LABEL, thrusts } from '../../data/research'
 import { Bi, useLang } from '../../lib/i18n'
-import imgBiochip from '../../assets/illustrations/ec-sers-biochip.jpg'
+import imgMip from '../../assets/illustrations/mip.jpg'
 import imgPhotoelectrode from '../../assets/illustrations/cof-photoelectrode-3d.jpg'
 import imgElectrolyte from '../../assets/illustrations/cof-electrolyte-3d.jpg'
 
 /** Picture and plain-language text of each thrust, by its id in data/research.ts */
 const PLAIN: Record<string, { image: string; title: Bi; text: Bi }> = {
   'mxene-mip': {
-    image: imgBiochip,
+    image: imgMip,
     title: { zh: '量出血液裡的尿毒素', en: 'Measure uremic toxins in blood' },
     text: {
-      zh: '在電極上做出只認得特定分子的「模印」，直接從透析病人的血清量出尿毒素。',
-      en: 'Electrodes carrying molecular “moulds” that fit only one target, to read uremic toxins directly in dialysis patients’ serum.',
+      zh: '在電極上做出只認得特定分子的「模子」，目標是直接從透析病人的血清量出尿毒素。',
+      en: 'Electrodes carrying molecular “moulds” that fit only one target, aiming to read uremic toxins directly in dialysis patients’ serum.',
     },
   },
   'cof-pec': {
@@ -34,8 +34,8 @@ const PLAIN: Record<string, { image: string; title: Bi; text: Bi }> = {
     image: imgElectrolyte,
     title: { zh: '讓鋰離子在固態電池裡\u200b跑得更快', en: 'Move lithium ions faster in solid\u2060-\u2060state batteries' },
     text: {
-      zh: '用孔道整齊的材料當電解質，讓鋰離子快速通過，同時擋住會縮短電池壽命的分子。',
-      en: 'Electrolytes with ordered channels that let lithium ions through quickly and hold back the molecules that shorten battery life.',
+      zh: '用孔道整齊的材料當電解質，目標是讓鋰離子快速通過，同時擋住會縮短電池壽命的分子。',
+      en: 'Electrolytes with ordered channels, aiming to let lithium ions through quickly while holding back the molecules that shorten battery life.',
     },
   },
 }

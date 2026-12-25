@@ -90,8 +90,8 @@ export const pages = (stats) => [
     priority: '0.9',
     title: { zh: '大學部專題生招募 · KSWang Lab', en: 'Undergraduate Projects · KSWang Lab' },
     description: {
-      zh: '大學部專題生招募：適合誰、加入流程、開放題目、前四週安排與信件範本。',
-      en: 'Undergraduate research projects: who they suit, how to join, open topics, your first four weeks and an email template.',
+      zh: '大學部專題生招募：適合誰、加入流程、開放題目、前四週安排與聯絡方式。',
+      en: 'Undergraduate research projects: who they suit, how to join, open topics, your first four weeks and how to reach us.',
     },
   },
   {
@@ -117,8 +117,8 @@ export const pages = (stats) => [
     priority: '0.6',
     title: { zh: '最新消息 · KSWang Lab', en: 'News · KSWang Lab' },
     description: {
-      zh: '實驗室最新消息：招生、新研究方向、論文、專利與獲獎。',
-      en: 'Lab news: recruiting, new research, papers, patents and awards.',
+      zh: '實驗室招生與研究消息，以及王冠勛博士參與的論文、專利與獲獎。',
+      en: 'Recruiting and research news from the lab, and papers, patents and awards involving Dr. Wang.',
     },
   },
   {
