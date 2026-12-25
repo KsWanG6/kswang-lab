@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Pin } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import ChemText from '../typography/ChemText'
 import { Lang, pick, useLang } from '../../lib/i18n'
-import { NEWS_CATEGORIES, NewsCategory, NewsItem, labNews, newsMeta } from '../../data/news'
+import { NEWS_CATEGORIES, NewsCategory, NewsItem, labNews, newsId, newsMeta } from '../../data/news'
 
 const cat = (id: NewsCategory) => NEWS_CATEGORIES.find((c) => c.id === id)!
 
@@ -52,7 +52,7 @@ export const Badge: React.FC<{ id: NewsCategory }> = ({ id }) => {
 const NewsCard: React.FC<{ n: NewsItem; i: number }> = ({ n, i }) => {
   const { t, lang } = useLang()
   return (
-  <Reveal delay={(i % 3) * 0.05} y={20} className="relative pl-8">
+  <Reveal id={newsId(n)} delay={(i % 3) * 0.05} y={20} className="relative scroll-mt-28 pl-8">
     <span
       className="absolute left-0 top-2 h-3 w-3 rounded-full bg-ios-blue"
       aria-hidden="true"
@@ -104,7 +104,7 @@ const NewsFeed: React.FC = () => {
   return (
     <div className="space-y-10">
       {pinned.map((n) => (
-        <Reveal key={pick(n.title, 'en')} className="rounded-card border border-ios-sep bg-ios-card p-6">
+        <Reveal key={pick(n.title, 'en')} id={newsId(n)} className="scroll-mt-28 rounded-card border border-ios-sep bg-ios-card p-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-ios-fill px-2.5 py-0.5 text-xs font-semibold text-ios-label">
               <Pin className="h-3 w-3" /> {t({ zh: '置頂', en: 'Pinned' })}

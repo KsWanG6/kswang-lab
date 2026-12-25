@@ -176,7 +176,7 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
   const { t, lang, to } = useLang()
   const title = t(tc.title)
   return (
-    <Reveal delay={(i % 2) * 0.08} className="h-full">
+    <Reveal id={`tech-${tc.id}`} delay={(i % 2) * 0.08} className="h-full scroll-mt-28">
       <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
         <img src={tc.image} alt="" loading="lazy" decoding="async" className="h-40 w-full object-cover" />
         <div className="flex flex-1 flex-col p-6">

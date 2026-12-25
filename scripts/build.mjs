@@ -88,6 +88,7 @@ function pageHead(page, lang) {
   const tags = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
+    ...(page.noindex ? [`<meta name="robots" content="noindex, follow" />`] : []),
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${SITE_URL}${folder(page, l)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${folder(page, LANGS[0])}" />`,
@@ -188,7 +189,7 @@ async function writePages() {
 
   const today = new Date().toISOString().slice(0, 10)
   const urls = LANGS.flatMap((lang) =>
-    PAGES.map(
+    PAGES.filter((p) => !p.noindex).map(
       (p) => `  <url><loc>${SITE_URL}${folder(p, lang)}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`,
     ),
   )

@@ -81,7 +81,7 @@ export const ThrustCard: React.FC<{ t: Thrust; i: number }> = ({ t: th, i }) => 
   const flip = i % 2 === 1
   const roots = areas.filter((a) => th.buildsOn.includes(a.id))
   return (
-    <Reveal delay={0.04} y={24} className="overflow-hidden rounded-card bg-ios-card">
+    <Reveal id={`thrust-${th.id}`} delay={0.04} y={24} className="scroll-mt-28 overflow-hidden rounded-card bg-ios-card">
       <article className="grid md:grid-cols-5">
         <ScienceFigure scene={th.scene} className={`md:col-span-2 ${flip ? 'md:order-2' : ''}`} />
         <div className="p-6 md:col-span-3 md:p-8">

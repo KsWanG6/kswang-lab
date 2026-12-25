@@ -46,6 +46,7 @@ export const SITE = {
 /**
  * Every page of the site, each written once in Chinese (/research/) and once in English
  * (/en/research/). The first entry is the home page. `stats` comes from src/data/stats.ts.
+ * `noindex: true` keeps a page out of search engines and sitemap.xml.
  */
 export const pages = (stats) => [
   {
@@ -127,6 +128,15 @@ export const pages = (stats) => [
     description: {
       zh: '聯絡王冠勛博士：kuansyunwang@gmail.com。',
       en: 'Contact Dr. Kuan-Syun Wang: kuansyunwang@gmail.com.',
+    },
+  },
+  {
+    path: '/search',
+    noindex: true,
+    title: { zh: '搜尋 · KSWang Lab', en: 'Search · KSWang Lab' },
+    description: {
+      zh: '搜尋 KSWang Lab 網站：研究、論文、專利、學生題目與合作技術。',
+      en: 'Search the KSWang Lab site: research, papers, patents, student topics and technologies.',
     },
   },
 ]

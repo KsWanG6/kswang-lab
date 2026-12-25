@@ -58,7 +58,7 @@ const LangContext = createContext<LangContextValue>({
 })
 
 export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const navigate = useNavigate()
   const lang = langOfPath(pathname)
 
@@ -77,12 +77,12 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const root = document.documentElement
         root.style.setProperty('overflow-anchor', 'none')
         setTimeout(() => root.style.removeProperty('overflow-anchor'), 1500)
-        navigate(pathInLang(pathname, l), { replace: true })
+        navigate(pathInLang(pathname, l) + search, { replace: true })
       },
       t: (v) => pick(v, lang),
       to: (path) => BASE + pathInLang(path, lang),
     }),
-    [lang, pathname, navigate],
+    [lang, pathname, search, navigate],
   )
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

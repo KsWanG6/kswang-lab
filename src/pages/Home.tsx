@@ -16,6 +16,7 @@ import LangSuggestion from '../components/LangSuggestion'
 import NotFound from '../components/NotFound'
 import JoinSection from '../components/audience/JoinSection'
 import IndustrySection from '../components/audience/IndustrySection'
+import SearchPage from '../components/search/SearchPage'
 import { PageShown, useScrollMemory } from '../hooks/use-scroll-memory'
 import { JoinTrack, SECTION_TITLES, pageOfPath, pathInLang, sectionPath, stripBase, withSlash } from '../lib/sections'
 import { useLang } from '../lib/i18n'
@@ -26,7 +27,7 @@ const Home: React.FC = () => {
   const reduce = useReducedMotion()
   const { t, lang } = useLang()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search, hash } = useLocation()
 
   // The URL is the single source of truth for which page is shown
   const page = pageOfPath(pathname)
@@ -40,7 +41,8 @@ const Home: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSection, lang])
 
-  // In-site links (<a href="/kswang-lab/research">) switch pages without a full reload.
+  // In-site links (<a href="/kswang-lab/research">) switch pages without a full reload. For a link
+  // to a part of a page (/research/#area-sers), useScrollMemory scrolls there once it is shown.
   // Modified clicks (new tab/window), downloads and links to other sites behave normally.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -48,16 +50,17 @@ const Home: React.FC = () => {
       const a = (e.target as Element | null)?.closest?.('a')
       if (!a || a.target || a.hasAttribute('download')) return
       const url = new URL(a.href, window.location.href)
-      if (url.origin !== window.location.origin || url.hash) return
+      if (url.origin !== window.location.origin ) return
       const path = withSlash(stripBase(url.pathname))
       if (!pageOfPath(path)) return // e.g. an image or file in assets/
       e.preventDefault()
-      if (path === withSlash(pathname)) window.scrollTo({ top: 0, behavior: 'smooth' })
-      else navigate(path + url.search)
+      const same = path === withSlash(pathname) && url.search === search
+      if (same && !url.hash) window.scrollTo({ top: 0, behavior: 'smooth' })
+      else navigate(path + url.search + url.hash, { replace: same && url.hash === hash })
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
-  }, [navigate, pathname])
+  }, [navigate, pathname, search, hash])
 
   /** Switch section; 'join:<track>' also selects the student track */
   const handleNavigation = (target: string) => {
@@ -88,6 +91,7 @@ const Home: React.FC = () => {
             {currentSection === 'home' && <Hero onNavigate={handleNavigation} />}
             {currentSection === 'join' && <JoinSection track={joinTrack} onTrackChange={setJoinTrack} />}
             {currentSection === 'industry' && <IndustrySection />}
+            {currentSection === 'search' && <SearchPage />}
             {currentSection === 'notfound' && <NotFound />}
             <ContentSection currentSection={currentSection} />
           </motion.div>

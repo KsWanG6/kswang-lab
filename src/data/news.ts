@@ -44,6 +44,9 @@ export interface NewsItem {
   pinned?: boolean
 }
 
+/** Address of an item within the News page. Counted from the oldest, so new items do not change it */
+export const newsId = (n: NewsItem) => `news-${labNews.length - labNews.indexOf(n)}`
+
 export const labNews: NewsItem[] = [
   {
     date: '2026-12',

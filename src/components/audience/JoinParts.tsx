@@ -343,7 +343,7 @@ export const TopicCard: React.FC<{ topic: Topic; kind: ApplyKind; i: number }> =
   const open = tp.status === 'open'
   const title = t(tp.title)
   return (
-    <Reveal delay={(i % 2) * 0.08} className="h-full">
+    <Reveal id={`topic-${tp.id}`} delay={(i % 2) * 0.08} className="h-full scroll-mt-28">
       <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
         <img src={tp.image} alt="" loading="lazy" decoding="async" className="h-40 w-full object-cover" />
         <div className="flex flex-1 flex-col p-6">
