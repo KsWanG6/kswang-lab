@@ -4,10 +4,10 @@
  * Every label follows the site language (lib/i18n).
  */
 import React from 'react'
-import { ArrowRight, Award, ExternalLink, Mail } from 'lucide-react'
+import { ArrowRight, Mail } from 'lucide-react'
 import { Reveal } from '../motion/primitives'
 import { LAB_EMAIL } from './shared'
-import { CopyEmailButton, InfoLine, mailtoApply, scrollToId } from './JoinParts'
+import { Chips, CopyEmailButton, InfoLine, PaperLink, RowCard, Term, mailtoApply, scrollToId } from './JoinParts'
 import { Lang, useLang } from '../../lib/i18n'
 import {
   INDUSTRY_LABEL,
@@ -84,7 +84,7 @@ export const IndustryStatusPanel: React.FC = () => {
   return (
     <Reveal className="rounded-card border border-ios-sep p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h2 className="t-card text-ios-label">{t({ zh: '合作洽詢', en: 'Collaboration inquiries' })}</h2>
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STATE_STYLE[s.state]}`}>
             {t(INDUSTRY_STATE_LABEL[s.state])}
@@ -172,88 +172,76 @@ const MATURITY_STYLE: Record<Maturity, string> = {
   developing: 'tag-violet',
 }
 
-export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, i }) => {
+export const TechCard: React.FC<{ tech: Technology }> = ({ tech: tc }) => {
   const { t, lang, to } = useLang()
   const title = t(tc.title)
   return (
-    <Reveal delay={(i % 2) * 0.08} className="h-full">
-      <article className="flex h-full flex-col overflow-hidden rounded-card bg-ios-card">
-        <img src={tc.image} alt="" loading="lazy" decoding="async" className="h-40 w-full object-cover" />
-        <div className="flex flex-1 flex-col p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${MATURITY_STYLE[tc.maturity]}`}>
-              {t(MATURITY_LABEL[tc.maturity])}
+    <RowCard
+      image={tc.image}
+      title={title}
+      tags={
+        <>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${MATURITY_STYLE[tc.maturity]}`}>
+            {t(MATURITY_LABEL[tc.maturity])}
+          </span>
+          {tc.industries.map((x) => (
+            <span key={x} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
+              {t(INDUSTRY_LABEL[x])}
             </span>
-            {tc.industries.map((x) => (
-              <span key={x} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
-                {t(INDUSTRY_LABEL[x])}
-              </span>
-            ))}
-          </div>
-          <h3 className="t-card mt-3 text-ios-label">{title}</h3>
-          {tc.thrust ? (
-            <a href={to('/research')} className="mt-1 text-xs text-ios-blue hover:opacity-70">
-              {t({ zh: '未來研究', en: 'Future research · ' })}
-              {t(tc.thrust)} ›
-            </a>
+          ))}
+        </>
+      }
+      more={
+        tc.papers.length
+          ? { zh: '合作項目與成果', en: 'Offers and results' }
+          : { zh: '可以合作的項目', en: 'What we can offer' }
+      }
+      detail={
+        <dl className="space-y-3 text-sm leading-relaxed">
+          <Term label={{ zh: '可以合作的項目', en: 'What we can offer' }}>
+            <Chips items={tc.offers} />
+          </Term>
+          {tc.detail ? <Term label={{ zh: '技術細節', en: 'Technical detail' }}>{t(tc.detail)}</Term> : null}
+          {tc.papers.length ? (
+            <Term label={{ zh: '已驗證成果', en: 'Published results' }}>
+              {tc.papers.map((p) => (
+                <PaperLink key={p.doi} paper={p} />
+              ))}
+            </Term>
           ) : null}
-
-          <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '你可能遇到的問題', en: 'The problem' })}</dt>
-              <dd className="text-ios-label2">{t(tc.problem)}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '我們的做法', en: 'Our approach' })}</dt>
-              <dd className="text-ios-label2">{t(tc.approach)}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-ios-label">{t({ zh: '可以合作的項目', en: 'What we can offer' })}</dt>
-              <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                {tc.offers.map((o) => (
-                  <span key={t(o)} className="rounded-full bg-ios-fill px-2.5 py-0.5 text-xs text-ios-label2">
-                    {t(o)}
-                  </span>
-                ))}
-              </dd>
-            </div>
-            {tc.papers.length || tc.patents?.length ? (
-              <div>
-                <dt className="font-semibold text-ios-label">{t({ zh: '已驗證成果', en: 'Evidence' })}</dt>
-                <dd className="mt-1 space-y-1">
-                  {tc.papers.map((p) => (
-                    <a
-                      key={p.doi}
-                      href={`https://doi.org/${p.doi}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-start gap-1 text-ios-blue hover:opacity-70"
-                    >
-                      {p.label}
-                      <ExternalLink className="mt-1 h-3.5 w-3.5 flex-shrink-0" />
-                    </a>
-                  ))}
-                  {tc.patents?.length ? (
-                    <p className="flex items-center gap-1 text-ios-label2">
-                      <Award className="h-3.5 w-3.5 flex-shrink-0 text-ios-blue" />
-                      {t({ zh: '中華民國專利 ', en: 'Taiwan patent ' })}
-                      {tc.patents.join(t({ zh: '、', en: ', ' }))}
-                    </p>
-                  ) : null}
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-
-          <a
-            href={mailtoApply(inquirySubject(lang, title), inquiryBody(lang, title))}
-            className="mt-auto inline-flex items-center gap-2 self-start pt-5 text-sm font-semibold text-ios-blue hover:opacity-70"
-          >
-            <Mail className="h-4 w-4" /> {t({ zh: '洽詢這項技術', en: 'Ask about this technology' })}
-          </a>
-        </div>
-      </article>
-    </Reveal>
+          {tc.patents?.length ? (
+            <Term label={{ zh: '中華民國專利', en: 'Taiwan patents' }}>{tc.patents.join(t({ zh: '、', en: ', ' }))}</Term>
+          ) : null}
+          {tc.thrust ? (
+            <Term label={{ zh: '未來研究', en: 'Future research' }}>
+              <a href={to('/research')} className="text-ios-blue hover:opacity-70">
+                {t(tc.thrust)} ›
+              </a>
+            </Term>
+          ) : null}
+        </dl>
+      }
+      action={{
+        label: { zh: '洽詢這項技術', en: 'Ask about this' },
+        href: mailtoApply(inquirySubject(lang, title), inquiryBody(lang, title)),
+      }}
+    >
+      <dl className="grid gap-x-7 gap-y-2 text-sm leading-relaxed md:grid-cols-2">
+        {[
+          { label: { zh: '你可能遇到的問題', en: 'The problem' }, text: tc.problem },
+          { label: { zh: '我們的做法', en: 'Our approach' }, text: tc.approach },
+        ].map(({ label, text }) => (
+          // On phones the label starts the first line; on wider screens it stands above the text
+          <div key={label.en} className="[text-wrap:pretty]">
+            <dt className="inline font-semibold text-ios-label md:block">
+              {t(label)}
+              <span className="md:hidden">{t({ zh: '：', en: ': ' })}</span>
+            </dt>
+            <dd className="inline text-ios-label2 md:block">{t(text)}</dd>
+          </div>
+        ))}
+      </dl>
+    </RowCard>
   )
 }
 
@@ -264,14 +252,29 @@ export const TechCard: React.FC<{ tech: Technology; i: number }> = ({ tech: tc, 
 export const PatentList: React.FC = () => {
   const { t } = useLang()
   return (
-    <Reveal className="divide-y divide-ios-sep rounded-card bg-ios-card">
-      {industryPatents.map((p) => (
-        <div key={p.no} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-4">
-          <span className="w-28 flex-shrink-0 font-mono text-sm font-semibold text-ios-label">{p.no}</span>
-          <span className="flex-1 text-sm leading-relaxed text-ios-label2">{t(p.title)}</span>
-          <span className="text-xs text-ios-label2">{p.year}</span>
+    <Reveal className="rounded-card bg-ios-card">
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-ios-label md:px-6 [&::-webkit-details-marker]:hidden">
+          {t({ zh: '看專利名稱與證書號', en: 'Patent titles and numbers' })}
+          <span aria-hidden="true" className="text-xl leading-none text-ios-label3 transition-transform group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <div className="divide-y divide-ios-sep border-t border-ios-sep">
+          {industryPatents.map((p) => (
+            <div
+              key={p.no}
+              className="flex flex-wrap items-baseline justify-between gap-x-4 px-5 py-3.5 md:flex-nowrap md:px-6 md:py-4"
+            >
+              <span className="w-28 flex-shrink-0 text-sm font-semibold tabular-nums text-ios-label">{p.no}</span>
+              <span className="order-last w-full text-sm leading-relaxed text-ios-label2 md:order-none md:w-auto md:flex-1">
+                {t(p.title)}
+              </span>
+              <span className="text-xs tabular-nums text-ios-label2">{p.year}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      </details>
     </Reveal>
   )
 }
@@ -286,7 +289,7 @@ export const InquiryPanel: React.FC = () => {
   const body = inquiryBody(lang)
   return (
     <section id="industry-contact" className="scroll-mt-28">
-      <Reveal className="rounded-card bg-ios-navy p-8 text-white md:p-10">
+      <Reveal className="rounded-card bg-ios-navy p-6 text-white md:p-10">
         <h2 className="t-section">{t({ zh: '有合作想法？', en: 'Have a collaboration in mind?' })}</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
           {t({

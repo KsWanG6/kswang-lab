@@ -41,7 +41,7 @@ export interface GradTrackStatus extends TrackStatus {
 
 export const recruitment = {
   /** Shown as 「更新於 …」 — change it whenever you edit this file */
-  updated: '2026-12-23',
+  updated: '2026-12-25',
 
   /**
    * Who formally advises graduate students, e.g.
@@ -119,7 +119,9 @@ export const AUDIENCE_LABEL: Record<Audience, T> = {
 export interface Topic {
   id: string
   title: T
-  /** 'open' = 本期開放（新研究方向）· 'example' = 歷年題目範例（已發表研究） */
+  /** One sentence without technical terms, for a first-year student: what is made and what it is good for */
+  plain: T
+  /** 'open' = 本期開放（新研究方向）· 'example' = 延伸自已發表研究的題目 */
   status: 'open' | 'example'
   audience: Audience[]
   /** The research question in one sentence */
@@ -129,7 +131,7 @@ export interface Topic {
   /** Techniques the student will learn */
   skills: T[]
   image: string
-  /** A published paper of the lab: the topic's own result, or closest related work for a new direction */
+  /** A paper Dr. Wang co-authored: the topic's own result, or closest related work for a new direction */
   paper?: { label: string; doi: string; related?: boolean }
   /** Which future research thrust this belongs to (links to the Research page) */
   thrust?: T
@@ -140,6 +142,10 @@ export const topics: Topic[] = [
   {
     id: 'mxene-green',
     title: { zh: 'MXene 電化學蝕刻製備與電極修飾', en: 'Electrochemical etching of MXene and electrode modification' },
+    plain: {
+      zh: '把層狀材料剝成極薄的導電薄片，塗在電極上做成感測器；過程不直接使用危險的氫氟酸。',
+      en: 'Peel a layered material into ultrathin conductive sheets and coat them onto electrodes for sensors, without using hazardous hydrofluoric acid directly.',
+    },
     status: 'open',
     audience: ['undergrad', 'master'],
     question: {
@@ -147,8 +153,8 @@ export const topics: Topic[] = [
       en: 'Can high-quality Ti₃C₂Tₓ MXene nanosheets be made reliably by electrochemical etching, without direct use of hydrofluoric acid?',
     },
     tasks: {
-      zh: '在 NaBF₄／HCl 電解液中以脈衝電化學蝕刻 Ti₃AlC₂，經剝層與離心分離後以 XRD、SEM 確認結構，再滴鑄成修飾電極，量測導電度與電化學行為。',
-      en: 'Etch Ti₃AlC₂ by pulsed electrolysis in NaBF₄/HCl, delaminate and centrifuge the product, confirm the structure by XRD and SEM, then drop-cast modified electrodes and measure their conductivity and electrochemistry.',
+      zh: '在 NaBF₄／HCl 中以脈衝電化學蝕刻 Ti₃AlC₂，剝層、離心後用 XRD、SEM 確認結構，再滴鑄成電極，量測導電度與電化學行為。',
+      en: 'Etch Ti₃AlC₂ by pulsed electrolysis in NaBF₄/HCl, delaminate and centrifuge it, check the structure by XRD and SEM, then drop-cast electrodes and measure their conductivity and electrochemistry.',
     },
     skills: [
       { zh: 'MXene 合成', en: 'MXene synthesis' },
@@ -162,6 +168,10 @@ export const topics: Topic[] = [
   {
     id: 'mip-uremic',
     title: { zh: '分子拓印電極檢測蛋白質結合型尿毒素', en: 'Molecularly imprinted electrodes for protein-bound uremic toxins' },
+    plain: {
+      zh: '在電極上做出只和特定分子吻合的微小凹洞，用來找出腎臟功能不佳時血液中累積的毒素。',
+      en: 'Give an electrode tiny cavities shaped to fit one kind of molecule, so it can find toxins that build up in the blood when the kidneys are not working well.',
+    },
     status: 'open',
     audience: ['undergrad', 'master'],
     question: {
@@ -169,8 +179,8 @@ export const topics: Topic[] = [
       en: 'Can electropolymerized imprinted films selectively recognize p-cresyl sulfate and indoxyl sulfate in the presence of serum interferents?',
     },
     tasks: {
-      zh: '以吡咯或鄰苯二胺電聚合拓印薄膜，同步製作非拓印對照組計算拓印因子，以 DPV／EIS 建立檢量線並進行干擾物與回收率測試。',
-      en: 'Electropolymerize pyrrole or o-phenylenediamine imprinted films with non-imprinted controls to obtain the imprinting factor, build calibration curves by DPV/EIS, and run interference and recovery tests.',
+      zh: '以吡咯或鄰苯二胺電聚合拓印薄膜，和非拓印對照組比較拓印因子，再以 DPV／EIS 建立檢量線，測試干擾物與回收率。',
+      en: 'Electropolymerize imprinted films from pyrrole or o-phenylenediamine, compare them with non-imprinted controls (imprinting factor), then build DPV/EIS calibration curves and test interference and recovery.',
     },
     skills: [
       { zh: '分子拓印', en: 'Molecular imprinting' },
@@ -189,6 +199,10 @@ export const topics: Topic[] = [
   {
     id: 'cof-pec',
     title: { zh: 'COF 可見光光電化學腫瘤標記晶片', en: 'COF visible-light photoelectrochemical chip for tumor markers' },
+    plain: {
+      zh: '做出照到可見光就會產生電流的晶片，用電流的變化偵測極微量、與癌症有關的蛋白質。',
+      en: 'Build a chip that produces a current under visible light, and use changes in that current to detect tiny amounts of cancer-related proteins.',
+    },
     status: 'open',
     audience: ['master', 'phd'],
     question: {
@@ -216,6 +230,10 @@ export const topics: Topic[] = [
   {
     id: 'cof-electrolyte',
     title: { zh: 'COF 複合固態電解質與固態鋰電池', en: 'COF composite solid electrolytes for solid-state lithium batteries' },
+    plain: {
+      zh: '做出能讓鋰離子通過的固態薄膜，取代鋰電池裡易燃的液體，目標是更安全的電池。',
+      en: 'Make a solid film that lithium ions can pass through, to replace the flammable liquid in lithium batteries and work toward safer ones.',
+    },
     status: 'open',
     audience: ['master', 'phd'],
     question: {
@@ -223,8 +241,8 @@ export const topics: Topic[] = [
       en: 'Can sulfonated COFs lift the room-temperature ionic conductivity of solid polymer electrolytes above 10⁻⁴ S·cm⁻¹?',
     },
     tasks: {
-      zh: '合成磺酸化 COF，與 PVDF-HFP 以溶液澆鑄法製成自支撐薄膜；以 EIS 量測離子導電度，以計時電流法搭配 EIS 求得鋰離子遷移數，以線性掃描伏安法（LSV）測定電化學穩定窗口，並在手套箱組裝對稱電池測試循環穩定性。',
-      en: 'Synthesize sulfonated COFs, solution-cast free-standing films with PVDF-HFP, measure ionic conductivity by EIS, the Li⁺ transference number by chronoamperometry combined with EIS and the electrochemical stability window by linear sweep voltammetry (LSV), and assemble symmetric cells in a glovebox for cycling tests.',
+      zh: '合成磺酸化 COF，與 PVDF-HFP 以溶液澆鑄法製成自支撐薄膜；量測離子導電度（EIS）、鋰離子遷移數（計時電流法搭配 EIS）與電化學穩定窗口（LSV），並在手套箱組裝對稱電池測試循環穩定性。',
+      en: 'Synthesize sulfonated COFs, solution-cast free-standing films with PVDF-HFP, measure ionic conductivity (EIS), the Li⁺ transference number (chronoamperometry with EIS) and the electrochemical stability window (LSV), and assemble symmetric cells in a glovebox for cycling tests.',
     },
     skills: [
       { zh: 'COF 合成', en: 'COF synthesis' },
@@ -241,10 +259,14 @@ export const topics: Topic[] = [
     thrust: { zh: '主軸三 · COF 固態電解質', en: 'Thrust 3 · COF-based solid electrolytes' },
   },
 
-  // —— 歷年題目範例：已發表研究 ——
+  // —— 延伸自已發表研究的題目 ——
   {
     id: 'au-island',
     title: { zh: '金奈米島 SERS 基板', en: 'Au nano-island SERS substrates' },
+    plain: {
+      zh: '在基板上長出奈米大小的金顆粒，放大分子微弱的光訊號，並讓每個位置的訊號都一樣穩定。',
+      en: 'Grow nanometer-sized gold particles on a surface to amplify the faint light signal of molecules, and make every spot equally reliable.',
+    },
     status: 'example',
     audience: ['undergrad'],
     question: {
@@ -267,6 +289,10 @@ export const topics: Topic[] = [
   {
     id: 'lig-chip',
     title: { zh: '雷射誘導石墨烯電化學–SERS 晶片', en: 'Laser-scribed graphene EC-SERS chips' },
+    plain: {
+      zh: '用雷射直接寫出碳電極、再鍍上金，做成能用電和光兩種訊號檢測腎病相關毒素的晶片。',
+      en: 'Write carbon electrodes with a laser and add gold, to make a chip that detects kidney-disease toxins with both electrical and light signals.',
+    },
     status: 'example',
     audience: ['undergrad', 'master'],
     question: {
@@ -289,6 +315,10 @@ export const topics: Topic[] = [
   {
     id: 'biomimetic',
     title: { zh: '仿生可撓性 SERS 基板', en: 'Biomimetic flexible SERS substrates' },
+    plain: {
+      zh: '複製甲蟲翅膀的表面紋路，做成可彎折、不沾水的薄片，用來檢測水中的汙染物。',
+      en: 'Copy the surface texture of beetle wings onto a bendable, water-repelling sheet that detects pollutants in water.',
+    },
     status: 'example',
     audience: ['undergrad'],
     question: {
@@ -311,6 +341,10 @@ export const topics: Topic[] = [
   {
     id: 'nanocapsule',
     title: { zh: '溫度應答型 SERS 奈米膠囊', en: 'Thermo-responsive SERS nanocapsules' },
+    plain: {
+      zh: '做出包著金屬顆粒的微小膠囊，用溫度調整它檢測生物分子時的訊號強弱。',
+      en: 'Make tiny capsules that hold metal particles, and use temperature to turn their signal up or down when detecting biomolecules.',
+    },
     status: 'example',
     audience: ['undergrad', 'master'],
     question: {
