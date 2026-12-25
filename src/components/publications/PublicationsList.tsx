@@ -5,7 +5,6 @@
  */
 import { Reveal } from '../motion/primitives'
 import React, { useMemo, useState } from 'react'
-import { Button } from '../ui/button'
 import { Check, Copy, ExternalLink, Search, X } from 'lucide-react'
 import ChemText from '../typography/ChemText'
 import { T, useLang } from '../../lib/i18n'
@@ -20,9 +19,13 @@ const ROLE_FILTERS: { id: RoleFilter; label: T }[] = [
   { id: 'cover', label: { zh: '期刊封面', en: 'Cover article' } },
 ]
 
+/** Journal, volume and pages, without the notes that are shown as labels */
+const journalLine = (p: Publication) =>
+  p.journalMeta.replace(/\s*[([](SCI|Co-first author|Cover Image|Representative work)[)\]]/gi, '')
+
 /** Plain-text citation for the clipboard */
 const citation = (p: Publication) =>
-  `${p.authors.replace(/\*/g, '')}. ${p.title}. ${p.journalMeta.replace(/\s*[([](SCI|Co-first author|Cover Image|Representative work)[)\]]/gi, '')} (${p.year}).${
+  `${p.authors.replace(/\*/g, '')}. ${p.title}. ${journalLine(p)} (${p.year}).${
     p.doi ? ` https://doi.org/${p.doi}` : ''
   }`
 
@@ -106,7 +109,7 @@ export const PaperCard: React.FC<{ p: Publication; i?: number; heading?: 'h3' | 
         )}
       </Heading>
       <p className="mb-1 text-sm text-ios-label2">
-        <ChemText text={p.journalMeta} />
+        <ChemText text={journalLine(p)} />
       </p>
       <p className="text-sm text-ios-label2">
         <Authors text={p.authors} />
@@ -191,6 +194,7 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
   const [visibleYearCount, setVisibleYearCount] = useState(initialYearsToShow)
   const canLoadMore = !filtering && visibleYearCount < yearsDesc.length
   const visibleYears = filtering ? yearsDesc : yearsDesc.slice(0, visibleYearCount)
+  const hiddenCount = filtered.filter((p) => !visibleYears.includes(p.year)).length
 
   const reset = () => {
     setQuery('')
@@ -287,12 +291,13 @@ const PublicationsList: React.FC<PublicationsListProps> = ({ items, initialYears
 
       {canLoadMore ? (
         <div className="flex justify-center">
-          <Button
+          <button
+            type="button"
             onClick={() => setVisibleYearCount((c) => Math.min(c + loadMoreYears, yearsDesc.length))}
-            aria-label={t({ zh: '載入更多論文', en: 'Load more publications' })}
+            className="rounded-full bg-ios-blue px-6 py-3 font-semibold text-white hover:opacity-80"
           >
-            {t({ zh: '載入更多', en: 'Load more' })}
-          </Button>
+            {t({ zh: `看更早的論文（還有 ${hiddenCount} 篇）`, en: `Show earlier papers (${hiddenCount} more)` })}
+          </button>
         </div>
       ) : null}
     </div>

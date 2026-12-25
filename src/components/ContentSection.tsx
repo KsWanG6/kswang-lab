@@ -219,7 +219,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({ currentSection }) => {
                   <Reveal>
                     <h2 className="t-section mb-4 text-ios-label">{t({ zh: '期刊論文', en: 'Journal papers' })}</h2>
                   </Reveal>
-                  <PublicationsList items={publications} initialYearsToShow={3} loadMoreYears={3} />
+                  <PublicationsList items={publications} initialYearsToShow={2} loadMoreYears={3} />
                 </section>
 
                 <AchievementList id="pub-patents" title={{ zh: '專利', en: 'Patents' }} items={patents} />

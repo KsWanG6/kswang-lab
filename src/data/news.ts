@@ -104,7 +104,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2024',
     category: 'award',
-    title: { zh: '獲 2024 年國家新創精進獎', en: '2024 National Innovation Award' },
+    title: { zh: '獲 2024\u00a0年國家新創精進獎', en: '2024 National Innovation Award' },
     description: { zh: '磁性金屬二維奈米片於磁分離及 SERS 快速生醫檢測平台技術。', en: 'Magnetic metal 2D nanoplatelets for magnetic separation and rapid SERS biomedical detection.' },
   },
   {
@@ -131,7 +131,7 @@ export const labNews: NewsItem[] = [
   {
     date: '2023',
     category: 'award',
-    title: { zh: '獲 2023 年台灣創新技術博覽會金牌獎', en: 'Gold Medal, 2023 Taiwan Innotech Expo' },
+    title: { zh: '獲 2023\u00a0年台灣創新技術博覽會金牌獎', en: 'Gold Medal, 2023 Taiwan Innotech Expo' },
     description: { zh: '用於表面增強拉曼光譜與電化學測試的可撓性感測元件。', en: 'Flexible sensing device for SERS and electrochemical testing.' },
   },
 ]
