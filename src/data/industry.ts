@@ -397,8 +397,8 @@ export const collaborationModes: { id: string; title: T; fit: T; deliverables: T
     title: { zh: '專利技術授權', en: 'Patent licensing' },
     fit: { zh: '想直接導入王冠勛博士參與發明的專利技術。', en: 'Adopting a patented technology that Dr. Wang co-invented.' },
     deliverables: {
-      zh: '授權條件依專利權人（學校）規定洽談。',
-      en: 'Terms are negotiated under the patent holder’s (university’s) rules.',
+      zh: '授權條件依專利權人規定洽談。',
+      en: 'Terms are negotiated under the patent holder’s rules.',
     },
     duration: null,
   },

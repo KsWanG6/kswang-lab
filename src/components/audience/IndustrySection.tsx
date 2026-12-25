@@ -40,7 +40,7 @@ const IndustrySection: React.FC = () => {
 
   return (
     <AudiencePage
-      title={{ zh: '把感測與材料技術帶進你的產品', en: 'Bring sensing and materials technology into your products' }}
+      title={{ zh: '把感測與材料技術帶\u2060進你的產品', en: 'Bring sensing and materials technology into your products' }}
       lead={{
         zh: '感測晶片、檢測基板、功能性塗層與儲能材料，都以王冠勛博士參與發表的論文與專利為基礎。下面依序是技術項目、專利、合作方式與洽詢方式。',
         en: 'Sensing chips, test substrates, functional coatings and energy materials, all built on papers and patents Dr. Wang has contributed to. Below: technologies, patents, ways to work together and how to reach us.',
@@ -119,8 +119,8 @@ const IndustrySection: React.FC = () => {
       <Block
         title={{ zh: '專利', en: 'Patents' }}
         note={{
-          zh: `王冠勛博士參與發明 ${stats.patents} 項中華民國專利，第一發明人皆為劉定宇。專利權人為學校，授權條件依學校規定洽談。`,
-          en: `Dr. Wang is a co-inventor on ${stats.patents} Taiwan patents; the first inventor on all of them is Ting-Yu Liu. The university holds the patents, and licensing follows its rules.`,
+          zh: `王冠勛博士參與發明 ${stats.patents} 項中華民國專利，第一發明人皆為劉定宇。授權條件依專利權人規定洽談。`,
+          en: `Dr. Wang is a co-inventor on ${stats.patents} Taiwan patents; the first inventor on all of them is Ting-Yu Liu. Licensing terms follow the patent holder’s rules.`,
         }}
       >
         <PatentList />

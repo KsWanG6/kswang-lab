@@ -89,8 +89,8 @@ export const pages = (stats) => [
     priority: '0.9',
     title: { zh: '大學部專題生招募 · KSWang Lab', en: 'Undergraduate Projects · KSWang Lab' },
     description: {
-      zh: '大學部專題生招募：開放題目、前四週安排、常見問題與信件範本。',
-      en: 'Undergraduate research projects: open topics, your first four weeks, FAQ and an email template.',
+      zh: '大學部專題生招募：適合誰、加入流程、開放題目、前四週安排與信件範本。',
+      en: 'Undergraduate research projects: who they suit, how to join, open topics, your first four weeks and an email template.',
     },
   },
   {
@@ -107,8 +107,8 @@ export const pages = (stats) => [
     priority: '0.8',
     title: { zh: '產學合作 · KSWang Lab', en: 'Industry Collaboration · KSWang Lab' },
     description: {
-      zh: '產學合作：SERS／電化學快篩晶片、檢測基板、功能性塗層與儲能材料，均有論文或專利支持。',
-      en: 'Industry collaboration: SERS/electrochemical test chips, sensing substrates, functional coatings and energy materials, backed by papers and patents.',
+      zh: '產學合作：SERS／電化學快篩晶片、檢測基板、功能性塗層與儲能材料，以及合作方式與洽詢流程。',
+      en: 'Industry collaboration: SERS/electrochemical test chips, sensing substrates, functional coatings and energy materials, plus ways to work together.',
     },
   },
   {
