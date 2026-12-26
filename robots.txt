@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kswang6.github.io/kswang-lab/sitemap.xml
